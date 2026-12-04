@@ -1,0 +1,2310 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  background-color: white; /* Ensure the iframe has a white background */
+                }
+
+                /* styles.css */
+/* ===== base ===== */
+:root{
+  --bg:#f6f4ef;
+  --card:#ffffff;
+  --ink:#1f2a37;
+  --muted:#5b6472;
+  --line:#e3ded4;
+  --brand:#0f766e;
+  --brand-dark:#0b5a54;
+  --brand-soft:#e2f2f0;
+  --accent:#e8734a;
+  --accent-soft:#fdeade;
+  --ok-bg:#e7f6ec; --ok-ink:#1e7d43; --ok-line:#9fd8b2;
+  --bad-bg:#fdecea; --bad-ink:#b23a2f; --bad-line:#f0b6ae;
+  --shown-bg:#fdf3d7; --shown-ink:#8a5a08; --shown-line:#ecd49a;
+  --focus:#2563eb;
+  --radius:14px;
+  --shadow:0 2px 10px rgba(31,42,55,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  font-size:17px; line-height:1.55;
+}
+body.no-scroll{overflow:hidden}
+h1,h2,h3{line-height:1.25}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#f0ede5;border-radius:4px;padding:1px 5px}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+
+/* ===== topbar ===== */
+.topbar{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+.topbar-inner{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.brand-title{margin:0;font-weight:700;font-size:18px;color:var(--brand-dark)}
+.brand-sub{margin:0;font-size:12.5px;color:var(--muted)}
+.topbar-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.progress{display:flex;align-items:center;gap:8px;min-width:200px}
+.progress-track{flex:1;height:8px;background:#e8e4da;border-radius:99px;overflow:hidden;min-width:90px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:99px;transition:width .35s ease}
+#progress-label{font-size:12px;color:var(--muted);white-space:nowrap}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);border:1px solid #cde5e2;color:var(--brand-dark);border-radius:10px;padding:7px 11px;cursor:pointer;font-size:14px;font-weight:600;transition:background .15s,transform .1s}
+.icon-btn:hover{background:#d2ebe8}
+.icon-btn:active{transform:scale(.97)}
+.icon-btn span{display:inline}
+@media (max-width:640px){ .icon-btn span{display:none} .progress{min-width:140px} }
+
+/* ===== stage nav ===== */
+.stagenav{max-width:1080px;margin:0 auto;padding:6px 12px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.stagechip{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px;cursor:pointer;color:var(--muted);font-size:13px;transition:all .15s}
+.stagechip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.stagechip-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#ece8de;color:var(--ink);font-weight:700;font-size:12px}
+.stagechip-time{font-size:11px;opacity:.75}
+.stagechip-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.stagechip-active .stagechip-n{background:#fff;color:var(--brand-dark)}
+
+/* ===== screens & layout ===== */
+.screen{display:block;padding:22px 16px 30px}
+.screen[hidden]{display:none}
+.screen-inner{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.kicker{margin:0;text-transform:uppercase;letter-spacing:.09em;font-size:12.5px;font-weight:700;color:var(--accent)}
+.screen-title{margin:2px 0 0;font-size:clamp(26px,4vw,36px);color:var(--brand-dark)}
+.section-h{margin:0 0 6px;font-size:20px;color:var(--brand-dark)}
+.instruction{margin:0}
+.hint{margin:6px 0;color:var(--muted);font-size:14.5px}
+.note{margin:10px 0;padding:9px 12px;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:8px;font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.overview p{margin:8px 0}
+.overview-meta{font-size:13.5px;color:var(--muted)}
+.ex-line{background:var(--brand-soft);border-radius:10px;padding:10px 12px;font-size:15.5px}
+.reminder{border-left:5px solid var(--brand);background:var(--brand-soft)}
+.taskcard{border-top:5px solid var(--accent)}
+
+/* ===== images ===== */
+.imgwrap{margin:0;position:relative;background:#efece3;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.imgwrap img{display:block;width:100%;height:100%;object-fit:cover}
+.imgwrap.hero{aspect-ratio:16/9}
+.imgwrap.wide{aspect-ratio:3/2;max-height:380px}
+.imgwrap.tile{aspect-ratio:1/1}
+.imgwrap figcaption{padding:8px 12px;font-size:13.5px;color:var(--muted);background:var(--card)}
+.img-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;width:100%;height:100%;min-height:190px;padding:18px;background:repeating-linear-gradient(45deg,#f3f0e8,#f3f0e8 14px,#ece8dd 14px,#ece8dd 28px);color:var(--muted);font-size:14px}
+.imgwrap.hero .img-fallback{min-height:300px}
+.img-fallback-id{display:inline-block;background:var(--brand);color:#fff;font-weight:700;border-radius:8px;padding:3px 10px;font-size:13px;letter-spacing:.05em}
+.img-fallback-desc{font-weight:600;color:var(--ink);max-width:46ch}
+.img-fallback-path{font-size:12.5px}
+
+/* ===== reference cards (screen 1) ===== */
+.refcards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.refcards{grid-template-columns:1fr}}
+.refcard{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:16px;cursor:pointer;transition:border-color .15s, transform .1s, box-shadow .15s;box-shadow:var(--shadow)}
+.refcard:hover{border-color:var(--brand);transform:translateY(-2px)}
+.refcard-active{border-color:var(--brand);background:var(--brand-soft)}
+.refcard-icon{font-size:26px}
+.refcard-label{font-size:18px;font-weight:700;color:var(--brand-dark)}
+.refcard-desc{font-size:13.5px;color:var(--muted)}
+.refpanel h3{margin:14px 0 6px;color:var(--brand-dark)}
+
+/* ===== vocabulary list ===== */
+.vocab-list{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.vocab-item{display:inline-flex;align-items:center;gap:8px;background:#fbfaf6;border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;font-size:15px;transition:all .15s}
+.vocab-item:hover{border-color:var(--brand);background:var(--brand-soft)}
+.v-word{font-weight:600}
+.v-ipa{color:var(--muted);font-size:13px}
+
+/* ===== tables ===== */
+.gtable{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+.gtable th,.gtable td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.gtable thead th{background:var(--brand-soft);color:var(--brand-dark)}
+.gtable tbody tr:nth-child(even){background:#faf8f2}
+.hint-inline{color:var(--muted);font-size:13px}
+.soundtable td:first-child{width:42%}
+
+/* ===== say buttons ===== */
+.say-btn{background:var(--brand-soft);border:1px solid #cde5e2;border-radius:8px;padding:3px 9px;cursor:pointer;font-size:13.5px;color:var(--brand-dark);margin:2px 3px 2px 0;transition:background .15s}
+.say-btn:hover{background:#d2ebe8}
+
+/* ===== buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:#fff;border:none;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;font-size:15px;transition:background .15s,transform .1s}
+.btn:hover{background:var(--brand-dark)}
+.btn:active{transform:scale(.98)}
+.btn.small{padding:6px 12px;font-size:13.5px;border-radius:8px}
+.btn.ghost{background:transparent;color:var(--brand-dark);border:1.5px solid var(--brand)}
+.btn.ghost:hover{background:var(--brand-soft)}
+.btn.primary{background:var(--accent)}
+.btn.primary:hover{background:#cf5f38}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.inline-btn{padding:3px 10px;font-size:13px;vertical-align:baseline}
+.send{min-width:44px;justify-content:center}
+
+/* ===== discussion / phrases / checklists ===== */
+.discuss-q{margin:10px 0;padding-left:24px;display:flex;flex-direction:column;gap:10px}
+.discuss-q li{padding-left:4px}
+.phrasebox{background:var(--brand-soft);border-radius:12px;padding:12px 16px;margin-top:12px}
+.phrasebox h3{margin:0 0 6px;color:var(--brand-dark);font-size:16px}
+.phrasebox ul{margin:0;padding-left:20px}
+.phrasebox li{margin:3px 0}
+.steps{margin:10px 0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.support-grid{grid-template-columns:1fr}}
+.promptbox h3{margin:0 0 8px;font-size:16px;color:var(--brand-dark)}
+.promptbox ul{margin:0;padding-left:20px}
+.promptbox li{margin:4px 0}
+.chipline{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
+.vchip{background:#fbfaf6;border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:14px}
+.checklist{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checklist input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--brand);flex:0 0 auto}
+.ta-label{display:block;font-weight:600;margin:12px 0 4px}
+.notes{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:#fdfcf8;resize:vertical}
+.notes:focus{border-color:var(--brand);outline:3px solid rgba(15,118,110,.2)}
+
+/* ===== activities ===== */
+.activity{display:flex;flex-direction:column;gap:12px}
+.act-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.act-title{margin:0;font-weight:700;color:var(--brand-dark);font-size:16.5px}
+.act-feedback,.act-summary{margin:0;min-height:1.2em;font-size:14.5px;font-weight:600}
+.act-summary{padding:9px 12px;border-radius:10px;background:var(--brand-soft);color:var(--brand-dark)}
+.act-summary[hidden]{display:none}
+.act-complete .act-head .act-title::after{content:" · done ✓";color:var(--ok-ink)}
+.fb-ok{color:var(--ok-ink)}
+.fb-bad{color:var(--bad-ink)}
+.fb-shown{color:var(--shown-ink)}
+
+/* items */
+.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fdfcf9;display:flex;flex-direction:column;gap:8px}
+.item-q{margin:0}
+.qn{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);font-weight:700;font-size:13px;margin-right:8px}
+.gap{letter-spacing:1px;color:var(--brand-dark);font-weight:700}
+.basehint{color:var(--muted);font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:15px;transition:all .13s;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--brand);background:var(--brand-soft)}
+.opt:disabled{cursor:default}
+.opt-correct{background:var(--ok-bg)!important;border-color:var(--ok-line)!important;color:var(--ok-ink);font-weight:600}
+.opt-correct::after{content:" ✓ correct"}
+.opt-wrong{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad-ink)}
+.opt-wrong::after{content:" ✗"}
+.opt-revealed{background:var(--shown-bg)!important;border-color:var(--shown-line)!important;color:var(--shown-ink);font-weight:600}
+.opt-revealed::after{content:" · answer shown"}
+.item-locked{background:#fafaf6}
+.item-feedback{margin:0;min-height:1.1em;font-size:14px;font-weight:600}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.item-shake{animation:shake .4s ease}
+
+/* typing */
+.type-item label{cursor:text}
+.type-row{display:flex;gap:8px;align-items:center}
+.type-row input[type=text]{flex:1;max-width:280px;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;background:#fff}
+.type-row input:focus{border-color:var(--brand);outline:3px solid rgba(15,118,110,.2)}
+.input-correct{background:var(--ok-bg)!important;border-color:var(--ok-line)!important;color:var(--ok-ink);font-weight:600}
+.input-revealed{background:var(--shown-bg)!important;border-color:var(--shown-line)!important;color:var(--shown-ink);font-weight:600}
+@keyframes ishave{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.input-shake{animation:ishave .3s ease;border-color:var(--bad-line)!important}
+
+/* ===== matching ===== */
+.match-bank{display:flex;flex-wrap:wrap;gap:9px;padding:12px;background:#fbfaf6;border:1.5px dashed var(--line);border-radius:12px;min-height:56px}
+.chip{background:var(--card);border:2px solid var(--brand);color:var(--brand-dark);border-radius:99px;padding:8px 16px;font-weight:600;font-size:15px;cursor:grab;transition:all .13s;user-select:none}
+.chip:hover{background:var(--brand-soft)}
+.chip-selected{background:var(--brand);color:#fff;box-shadow:0 0 0 3px rgba(15,118,110,.3);transform:scale(1.05)}
+.chip.dragging{opacity:.5}
+.chip.placed{cursor:default}
+.placed-correct{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-ink)}
+.placed-correct::after{content:" ✓"}
+.placed-revealed{background:var(--shown-bg);border-color:var(--shown-line);color:var(--shown-ink)}
+.placed-revealed::after{content:" · answer shown"}
+.match-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.slot-card{background:#fdfcf9;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,background .15s;cursor:pointer}
+.slot-card:hover{border-color:var(--brand)}
+.slot-over{border-color:var(--brand);background:var(--brand-soft)}
+@keyframes slotshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.slot-wrong{border-color:var(--bad-line)!important;background:var(--bad-bg)!important;animation:slotshake .35s ease}
+.slot-answer,.bin-area{min-height:46px;border-radius:10px;background:#f3f0e8;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px;flex-wrap:wrap}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.bins{grid-template-columns:1fr}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:10px;background:#fdfcf9;cursor:pointer;transition:border-color .15s,background .15s}
+.bin:hover{border-color:var(--brand)}
+.bin-title{margin:0 0 8px;font-size:19px;color:var(--brand-dark);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bin-hint{font-size:13px;color:var(--muted);font-weight:400}
+
+/* ===== postcard ===== */
+.postcard{background:#fffdf5;border:1px solid #e8dfc4;border-radius:12px;padding:16px 18px;margin:10px 0;font-size:16.5px;box-shadow:inset 0 0 0 6px #fffdf5, inset 0 0 0 7px #efe6cd}
+.postcard-hi{font-weight:700;margin:0 0 8px}
+.postcard-sign{margin:10px 0 0;text-align:right;font-style:italic}
+.pastv,.pastvneg{border-radius:4px;padding:0 2px}
+.past-on .pastv{background:#fde9c9;box-shadow:inset 0 -2px 0 var(--accent)}
+.past-on .pastvneg{background:#dcefe9;box-shadow:inset 0 -2px 0 var(--brand)}
+
+/* ===== audio & transcript ===== */
+.audio-card audio{width:100%;margin:8px 0;border-radius:10px}
+.asset-note{font-size:13px;color:var(--muted);margin:4px 0}
+.audio-fallback{background:var(--shown-bg);border:1px solid var(--shown-line);border-radius:10px;padding:12px;margin:8px 0;color:var(--shown-ink)}
+.audio-fallback[hidden]{display:none}
+.tts-row,.ttrans-row{margin:8px 0}
+.transcript{background:#fbfaf6;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:8px;font-size:15.5px}
+.transcript p{margin:8px 0}
+.transcript[hidden]{display:none}
+
+/* ===== terms (inline support buttons) ===== */
+.term{background:var(--brand-soft);border:none;border-bottom:2px dotted var(--brand);color:var(--brand-dark);font:inherit;font-weight:600;padding:0 2px;cursor:pointer;border-radius:4px}
+.term:hover{background:#cfe9e5}
+
+/* ===== bottom nav ===== */
+.bottomnav{position:sticky;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:100%}
+.bottomnav .btn{max-width:200px}
+#bottomnav-label{font-size:13.5px;color:var(--muted);text-align:center;flex:1}
+.pagefoot{max-width:880px;margin:18px auto 40px;padding:0 16px;font-size:12.5px;color:var(--muted)}
+
+/* ===== drawer ===== */
+#ref-drawer{position:fixed;inset:0;z-index:60}
+#ref-drawer[hidden]{display:none}
+.drawer-overlay{position:absolute;inset:0;background:rgba(20,26,34,.45)}
+.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(440px,94vw);background:var(--card);box-shadow:-6px 0 24px rgba(0,0,0,.18);display:flex;flex-direction:column;animation:slidein .22s ease}
+@keyframes slidein{from{transform:translateX(40px);opacity:.6}to{transform:none;opacity:1}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.drawer-tabs{display:flex;gap:6px}
+.drawer-tab{background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:7px 13px;cursor:pointer;font-weight:600;color:var(--muted)}
+.drawer-tab.tab-active{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark)}
+.drawer-body{padding:14px 16px 30px;overflow-y:auto}
+.drawer-body h3{color:var(--brand-dark);margin:14px 0 6px}
+
+/* ===== support card modal ===== */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(20,26,34,.5);display:flex;align-items:center;justify-content:center;padding:18px}
+.overlay[hidden]{display:none}
+.support-card{position:relative;background:var(--card);border-radius:16px;max-width:480px;width:100%;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);max-height:88vh;overflow-y:auto;animation:pop .18s ease}
+@keyframes pop{from{transform:scale(.96);opacity:.5}to{transform:none;opacity:1}}
+.support-card h3{margin:0 0 4px;font-size:24px;color:var(--brand-dark);padding-right:40px}
+.sc-close-btn{position:absolute;top:12px;right:12px;background:#f1eee6;border:1px solid var(--line)}
+.sc-ipa-row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.sc-ipa{font-size:18px;color:var(--muted)}
+.sc-pos{margin:2px 0;text-transform:uppercase;letter-spacing:.07em;font-size:12px;font-weight:700;color:var(--accent)}
+.sc-def{margin:6px 0 10px;font-size:16px}
+.sc-ex ul{margin:0 0 12px;padding-left:20px}
+.sc-ex li{margin:5px 0;font-style:italic;color:#3b4655}
+.sc-trans{margin:10px 0 0;padding:10px 12px;background:var(--brand-soft);border-radius:10px;font-size:16px}
+
+/* ===== toast ===== */
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:90;background:#1f2a37;color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:90vw}
+.toast[hidden]{display:none}
+
+/* ===== small screens ===== */
+@media (max-width:560px){
+  body{font-size:16px}
+  .match-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  .bottomnav .btn{padding:8px 10px;font-size:13.5px}
+  .type-row input[type=text]{max-width:none}
+}
+
+
+              </style>
+                        </head>
+                        <body>
+                            <!-- index.html -->
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive ESL lesson: A new life in the USA. Past Simple with regular verbs.">
+<title>A New Life in the USA · Past Simple — ESL Lesson</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-600-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-700-normal.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <p class="brand-title">A New Life in the USA</p>
+      <p class="brand-sub">Past Simple · regular verbs · A1+/A2 · 1 student</p>
+    </div>
+    <div class="topbar-controls">
+      <div class="progress" role="status" aria-label="Lesson progress">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:9%"></div></div>
+        <span id="progress-label">Stage 1 of 11</span>
+      </div>
+      <button type="button" id="btn-sound" class="icon-btn" aria-pressed="true" title="Feedback sounds on/off">🔊 <span>Sound on</span></button>
+      <button type="button" class="icon-btn" data-open-drawer="vocab" title="Open the vocabulary reference">📖 <span>Vocabulary</span></button>
+      <button type="button" class="icon-btn" data-open-drawer="grammar" title="Open the grammar reference">🧩 <span>Grammar</span></button>
+    </div>
+  </div>
+  <nav class="stagenav" id="stagenav" aria-label="Lesson stages"></nav>
+</header>
+
+<main id="app">
+
+  <!-- ============ SCREEN 1 · INTRODUCTION & REFERENCES ============ -->
+  <section class="screen" id="screen-intro" aria-labelledby="h-intro">
+    <div class="screen-inner">
+      <p class="kicker">Introduction · about 4 minutes</p>
+      <h1 class="screen-title" id="h-intro">A new life in the USA</h1>
+
+      <figure class="imgwrap hero">
+        <img data-asset="IMG-01" src="assets/images/img-01-new-life-usa-hero.png"
+             alt="A woman with two suitcases arrives on a sunny American city street"
+             data-desc="A woman with two suitcases leaves the airport onto a sunny American street; a plane climbs into the sky, a flag stands on a pole">
+        <figcaption>A new country, a new everyday life — and lots of finished actions to talk about.</figcaption>
+      </figure>
+
+      <div class="overview card">
+        <p>Hello! In this lesson you will talk about <strong>starting a new life in another country</strong>. You will learn twelve regular verbs about everyday life in the USA, and you will use the <strong>Past Simple</strong> to talk about finished actions — what people <em>did</em>, <em>didn’t do</em>, and what they <em>asked</em>. By the end of the lesson you will tell your own short story in the past.</p>
+        <p class="overview-meta">Live lesson: about 73 minutes · 11 stages · Homework: about 25 minutes (done separately). Your answers are saved in this browser.</p>
+      </div>
+
+      <h2 class="section-h">References</h2>
+      <p class="hint">Open a card any time — the same two references are also available from the buttons at the top of every screen. Opening them never erases your progress.</p>
+
+      <div class="refcards">
+        <button type="button" class="refcard" id="card-vocab" aria-expanded="false" aria-controls="ref-vocab">
+          <span class="refcard-icon" aria-hidden="true">📖</span>
+          <span class="refcard-label">Vocabulary</span>
+          <span class="refcard-desc">12 regular verbs for a new life + useful words</span>
+        </button>
+        <button type="button" class="refcard" id="card-grammar" aria-expanded="false" aria-controls="ref-grammar">
+          <span class="refcard-icon" aria-hidden="true">🧩</span>
+          <span class="refcard-label">Grammar: Past Simple (regular verbs)</span>
+          <span class="refcard-desc">Form, spelling, questions, negatives, pronunciation of -ed</span>
+        </button>
+      </div>
+
+      <section class="refpanel card" id="ref-vocab" hidden aria-label="Vocabulary reference">
+        <h3>Target verbs — click any word to open its card</h3>
+        <p class="hint">Each card shows the British transcription, a simple definition, examples and a translation (hidden until you press “View translation”). 🔊 uses your device voice — British English (en-GB) if available.</p>
+        <div class="vocab-list">
+          <button type="button" class="vocab-item" data-term="arrive"><span class="v-word">arrive</span><span class="v-ipa">/əˈraɪv/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="move"><span class="v-word">move</span><span class="v-ipa">/muːv/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="rent"><span class="v-word">rent</span><span class="v-ipa">/rent/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="start"><span class="v-word">start</span><span class="v-ipa">/stɑːt/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="work"><span class="v-word">work</span><span class="v-ipa">/wɜːk/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="study"><span class="v-word">study</span><span class="v-ipa">/ˈstʌdi/</span><span aria-hidden="true">🔊</span></button>
+        </div>
+        <div id="vocab-more" hidden>
+          <div class="vocab-list">
+            <button type="button" class="vocab-item" data-term="travel"><span class="v-word">travel</span><span class="v-ipa">/ˈtrævl/</span><span aria-hidden="true">🔊</span></button>
+            <button type="button" class="vocab-item" data-term="visit"><span class="v-word">visit</span><span class="v-ipa">/ˈvɪzɪt/</span><span aria-hidden="true">🔊</span></button>
+            <button type="button" class="vocab-item" data-term="call"><span class="v-word">call</span><span class="v-ipa">/kɔːl/</span><span aria-hidden="true">🔊</span></button>
+            <button type="button" class="vocab-item" data-term="cook"><span class="v-word">cook</span><span class="v-ipa">/kʊk/</span><span aria-hidden="true">🔊</span></button>
+            <button type="button" class="vocab-item" data-term="clean"><span class="v-word">clean</span><span class="v-ipa">/kliːn/</span><span aria-hidden="true">🔊</span></button>
+            <button type="button" class="vocab-item" data-term="practise"><span class="v-word">practise</span><span class="v-ipa">/ˈpræktɪs/</span><span aria-hidden="true">🔊</span></button>
+          </div>
+          <h3>Useful words and phrases</h3>
+          <div class="vocab-list">
+            <button type="button" class="vocab-item" data-term="apartment"><span class="v-word">apartment</span><span class="v-ipa">/əˈpɑːtmənt/</span><span aria-hidden="true">🔊</span></button>
+            <button type="button" class="vocab-item" data-term="flat"><span class="v-word">flat</span><span class="v-ipa">/flæt/</span><span aria-hidden="true">🔊</span></button>
+            <button type="button" class="vocab-item" data-term="colleague"><span class="v-word">colleague</span><span class="v-ipa">/ˈkɒliːɡ/</span><span aria-hidden="true">🔊</span></button>
+            <button type="button" class="vocab-item" data-term="neighbour"><span class="v-word">neighbour</span><span class="v-ipa">/ˈneɪbə/</span><span aria-hidden="true">🔊</span></button>
+            <button type="button" class="vocab-item" data-term="nurse"><span class="v-word">nurse</span><span class="v-ipa">/nɜːs/</span><span aria-hidden="true">🔊</span></button>
+            <button type="button" class="vocab-item" data-term="postcard"><span class="v-word">postcard</span><span class="v-ipa">/ˈpəʊstkɑːd/</span><span aria-hidden="true">🔊</span></button>
+            <button type="button" class="vocab-item" data-term="museum"><span class="v-word">museum</span><span class="v-ipa">/mjuˈziːəm/</span><span aria-hidden="true">🔊</span></button>
+            <button type="button" class="vocab-item" data-term="guest"><span class="v-word">guest</span><span class="v-ipa">/ɡest/</span><span aria-hidden="true">🔊</span></button>
+            <button type="button" class="vocab-item" data-term="at first"><span class="v-word">at first</span><span class="v-ipa">/ət ˈfɜːst/</span><span aria-hidden="true">🔊</span></button>
+            <button type="button" class="vocab-item" data-term="make friends"><span class="v-word">make friends</span><span class="v-ipa">/meɪk frendz/</span><span aria-hidden="true">🔊</span></button>
+            <button type="button" class="vocab-item" data-term="work long hours"><span class="v-word">work long hours</span><span class="v-ipa">/wɜːk lɒŋ ˈaʊəz/</span><span aria-hidden="true">🔊</span></button>
+          </div>
+        </div>
+        <button type="button" class="btn small ghost" id="btn-full-list">Show full list (12 verbs + useful words)</button>
+      </section>
+
+      <section class="refpanel card" id="ref-grammar" hidden aria-label="Grammar reference: Past Simple">
+        <h3>When do we use the Past Simple?</h3>
+        <p>For <strong>finished actions</strong> at a specific time in the past: <em>yesterday, last week, in 2021, three years ago, on Monday, at the weekend</em>.</p>
+        <p class="ex-line">Marina <strong>moved</strong> to Boston three years ago. She <strong>didn’t call</strong> her old boss. <strong>Did</strong> you <strong>rent</strong> a flat?</p>
+
+        <h3>How do we form it?</h3>
+        <table class="gtable">
+          <thead><tr><th scope="col">Form</th><th scope="col">Rule</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>+</strong></td><td>verb + <strong>-ed</strong></td><td>I <strong>worked</strong> on Saturday. She <strong>arrived</strong> in March.</td></tr>
+            <tr><td><strong>−</strong></td><td><strong>didn’t</strong> + base verb</td><td>I <strong>didn’t work</strong> on Sunday. <span class="hint-inline">(no -ed after didn’t!)</span></td></tr>
+            <tr><td><strong>?</strong></td><td><strong>Did</strong> + person + base verb?</td><td><strong>Did</strong> you <strong>work</strong> yesterday? — Yes, I did. / No, I didn’t.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Spelling of -ed</h3>
+        <table class="gtable">
+          <tbody>
+            <tr><td>most verbs: + <strong>-ed</strong></td><td>work → worked · clean → cleaned · call → called</td></tr>
+            <tr><td>verb ends in <strong>-e</strong>: + <strong>-d</strong></td><td>arrive → arrived · move → moved · practise → practised</td></tr>
+            <tr><td>consonant + <strong>y</strong>: y → <strong>-ied</strong></td><td>study → studied · try → tried</td></tr>
+            <tr><td>short vowel + consonant: double the consonant; British English doubles the L in <em>travel</em></td><td>plan → planned · travel → travelled</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Pronunciation of -ed</h3>
+        <table class="gtable soundtable">
+          <tbody>
+            <tr>
+              <td><strong>/t/</strong> after voiceless sounds (k, p, s, ch, sh, f)</td>
+              <td>
+                <button type="button" class="say-btn" data-say="worked">🔊 worked</button>
+                <button type="button" class="say-btn" data-say="cooked">🔊 cooked</button>
+                <button type="button" class="say-btn" data-say="helped">🔊 helped</button>
+                <button type="button" class="say-btn" data-say="watched">🔊 watched</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>/d/</strong> after voiced sounds and vowels</td>
+              <td>
+                <button type="button" class="say-btn" data-say="cleaned">🔊 cleaned</button>
+                <button type="button" class="say-btn" data-say="called">🔊 called</button>
+                <button type="button" class="say-btn" data-say="arrived">🔊 arrived</button>
+                <button type="button" class="say-btn" data-say="studied">🔊 studied</button>
+                <button type="button" class="say-btn" data-say="travelled">🔊 travelled</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>/ɪd/</strong> after the sounds t or d</td>
+              <td>
+                <button type="button" class="say-btn" data-say="started">🔊 started</button>
+                <button type="button" class="say-btn" data-say="visited">🔊 visited</button>
+                <button type="button" class="say-btn" data-say="wanted">🔊 wanted</button>
+                <button type="button" class="say-btn" data-say="needed">🔊 needed</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="hint">-ed adds an extra syllable <em>only</em> when the verb already ends in the sound /t/ or /d/ (start-ed, vis-it-ed).</p>
+        <p class="note">Irregular verbs (<em>was, went, ate…</em>) have their own forms — that is a different lesson. Today we focus on regular verbs.</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 2 · WARM-UP ============ -->
+  <section class="screen" id="screen-warmup" hidden aria-labelledby="h-warmup">
+    <div class="screen-inner">
+      <p class="kicker">Warm-up · about 7 minutes · speaking with your teacher</p>
+      <h1 class="screen-title" id="h-warmup">A new home, a new life</h1>
+
+      <figure class="imgwrap wide">
+        <img data-asset="IMG-02" src="assets/images/img-02-warmup-empty-apartment.png"
+             alt="A woman stands in a bright empty apartment among cardboard moving boxes and looks out of the window"
+             data-desc="A woman among moving boxes in an empty apartment, looking out of the window at the city">
+        <figcaption>Where is she? What happened before this moment?</figcaption>
+      </figure>
+
+      <div class="card taskcard">
+        <h2 class="section-h">Talk with your teacher</h2>
+        <p class="hint">There are no wrong answers here — just speak. If you don’t know a word, click it, or open the <button type="button" class="btn small ghost inline-btn" data-open-drawer="vocab">📖 Vocabulary reference</button>.</p>
+        <ol class="discuss-q">
+          <li>Look at the picture. What is happening? Where is the woman?</li>
+          <li>How do you think she feels? Why?</li>
+          <li>Would you like to live in another city or another country? Why / Why not?</li>
+          <li>What is difficult in the first weeks in a new place? What is good?</li>
+          <li>What do people usually do first when they <button type="button" class="term" data-term="move">move</button> to a new home?</li>
+        </ol>
+        <div class="phrasebox">
+          <h3>Useful phrases</h3>
+          <ul>
+            <li>I think (that)…</li>
+            <li>For me, …</li>
+            <li>In my experience, …</li>
+            <li>It’s difficult when…</li>
+            <li>It’s good because…</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 3 · VOCABULARY LEAD-IN (MATCHING) ============ -->
+  <section class="screen" id="screen-vocab-match" hidden aria-labelledby="h-vocab1">
+    <div class="screen-inner">
+      <p class="kicker">Vocabulary · about 8 minutes</p>
+      <h1 class="screen-title" id="h-vocab1">Six verbs for a new life</h1>
+      <p class="instruction">Match each verb with the correct picture. <strong>Drag</strong> a verb onto a picture, or <strong>select the verb, then select the picture</strong> (press Esc to cancel a selection). You have two tries for each verb — after that the answer is shown.</p>
+      <p class="hint">First look at the pictures and guess: what is happening? Not sure about a word? Open the <button type="button" class="btn small ghost inline-btn" data-open-drawer="vocab">📖 Vocabulary reference</button> — your progress stays safe.</p>
+
+      <div class="activity card" data-act="s3match" data-type="match" data-pairs='{"arrive":"p-arrive","move":"p-move","rent":"p-rent","start":"p-start","study":"p-study","visit":"p-visit"}'>
+        <div class="act-head">
+          <p class="act-title">Verbs and pictures · 6 items</p>
+          <button type="button" class="btn small" data-reset-for="s3match">Reset activity</button>
+        </div>
+        <p class="act-feedback" aria-live="polite"></p>
+
+        <div class="match-bank" role="group" aria-label="Verbs to place">
+          <button type="button" class="chip" data-word="arrive" draggable="true" aria-pressed="false">arrive</button>
+          <button type="button" class="chip" data-word="move" draggable="true" aria-pressed="false">move</button>
+          <button type="button" class="chip" data-word="rent" draggable="true" aria-pressed="false">rent</button>
+          <button type="button" class="chip" data-word="start" draggable="true" aria-pressed="false">start</button>
+          <button type="button" class="chip" data-word="study" draggable="true" aria-pressed="false">study</button>
+          <button type="button" class="chip" data-word="visit" draggable="true" aria-pressed="false">visit</button>
+        </div>
+
+        <div class="match-grid">
+          <div class="slot-card match-slot" data-slot="p-arrive">
+            <div class="imgwrap tile">
+              <img data-asset="IMG-03" src="assets/images/img-03-verb-arrive.png" alt="A traveller with a suitcase walks out of an airport building towards the viewer" data-desc="A traveller leaves the airport with a suitcase; a plane is parked behind the glass">
+            </div>
+            <div class="dropzone slot-answer" aria-label="Place for the verb"></div>
+          </div>
+          <div class="slot-card match-slot" data-slot="p-move">
+            <div class="imgwrap tile">
+              <img data-asset="IMG-04" src="assets/images/img-04-verb-move.png" alt="Two people carry a large cardboard box towards the front door of a house next to a removal van" data-desc="Two people carry a box into a house; a removal van waits outside">
+            </div>
+            <div class="dropzone slot-answer" aria-label="Place for the verb"></div>
+          </div>
+          <div class="slot-card match-slot" data-slot="p-rent">
+            <div class="imgwrap tile">
+              <img data-asset="IMG-05" src="assets/images/img-05-verb-rent.png" alt="An agent hands a set of keys to a woman in front of a small apartment building" data-desc="An agent hands house keys to a woman in front of an apartment building">
+            </div>
+            <div class="dropzone slot-answer" aria-label="Place for the verb"></div>
+          </div>
+          <div class="slot-card match-slot" data-slot="p-start">
+            <div class="imgwrap tile">
+              <img data-asset="IMG-06" src="assets/images/img-06-verb-start-work.png" alt="A person sits at an office desk with a computer while a smiling colleague offers a handshake" data-desc="First day at a new job: a colleague welcomes a person at an office desk">
+            </div>
+            <div class="dropzone slot-answer" aria-label="Place for the verb"></div>
+          </div>
+          <div class="slot-card match-slot" data-slot="p-study">
+            <div class="imgwrap tile">
+              <img data-asset="IMG-07" src="assets/images/img-07-verb-study.png" alt="A woman studies at home in the evening with an open notebook, a dictionary and a laptop" data-desc="A woman studies at a table in the evening: notebook, dictionary, cup of tea, laptop">
+            </div>
+            <div class="dropzone slot-answer" aria-label="Place for the verb"></div>
+          </div>
+          <div class="slot-card match-slot" data-slot="p-visit">
+            <div class="imgwrap tile">
+              <img data-asset="IMG-08" src="assets/images/img-08-verb-visit.png" alt="A guest with flowers is welcomed at the open door by two smiling friends" data-desc="A guest brings flowers; two friends welcome her at the door">
+            </div>
+            <div class="dropzone slot-answer" aria-label="Place for the verb"></div>
+          </div>
+        </div>
+
+        <p class="act-summary" aria-live="polite" hidden></p>
+      </div>
+
+      <p class="hint">Finished? Say one true sentence about yourself with two of these verbs, e.g. “I often cook at the weekend.” Your teacher will help.</p>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 4 · VOCABULARY IN CONTEXT ============ -->
+  <section class="screen" id="screen-vocab-context" hidden aria-labelledby="h-vocab2">
+    <div class="screen-inner">
+      <p class="kicker">Vocabulary · about 6 minutes</p>
+      <h1 class="screen-title" id="h-vocab2">Choose the right verb</h1>
+      <p class="instruction">Read each sentence and click the verb that completes it. Your answer is checked immediately; you have two tries for each item.</p>
+      <p class="hint">These sentences use the verbs in forms you already know (present / base). We meet the past on the next screens. Need help? <button type="button" class="btn small ghost inline-btn" data-open-drawer="vocab">📖 Open the vocabulary reference</button>.</p>
+
+      <div class="activity card" data-act="s4choice" data-type="choice">
+        <div class="act-head">
+          <p class="act-title">Verbs in context · 9 items</p>
+          <button type="button" class="btn small" data-reset-for="s4choice">Reset activity</button>
+        </div>
+
+        <div class="item choice-item" data-item="1" data-answer="0">
+          <p class="item-q"><span class="qn">1</span> When you <span class="gap">______</span> a <button type="button" class="term" data-term="flat">flat</button>, you pay the owner every month.</p>
+          <div class="opts" role="group" aria-label="Answer options for item 1">
+            <button type="button" class="opt">rent</button>
+            <button type="button" class="opt">move</button>
+            <button type="button" class="opt">visit</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="2" data-answer="1">
+          <p class="item-q"><span class="qn">2</span> Nurses <span class="gap">______</span> in hospitals and look after sick people.</p>
+          <div class="opts" role="group" aria-label="Answer options for item 2">
+            <button type="button" class="opt">cook</button>
+            <button type="button" class="opt">work</button>
+            <button type="button" class="opt">travel</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="3" data-answer="1">
+          <p class="item-q"><span class="qn">3</span> Every Sunday I <span class="gap">______</span> my grandmother — I phone her.</p>
+          <div class="opts" role="group" aria-label="Answer options for item 3">
+            <button type="button" class="opt">travel</button>
+            <button type="button" class="opt">call</button>
+            <button type="button" class="opt">arrive</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="4" data-answer="1">
+          <p class="item-q"><span class="qn">4</span> When you <span class="gap">______</span> to a new city, you leave your old home and live in a new one.</p>
+          <div class="opts" role="group" aria-label="Answer options for item 4">
+            <button type="button" class="opt">study</button>
+            <button type="button" class="opt">move</button>
+            <button type="button" class="opt">cook</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="5" data-answer="2">
+          <p class="item-q"><span class="qn">5</span> We often <span class="gap">______</span> to other countries by plane or by train.</p>
+          <div class="opts" role="group" aria-label="Answer options for item 5">
+            <button type="button" class="opt">clean</button>
+            <button type="button" class="opt">rent</button>
+            <button type="button" class="opt">travel</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="6" data-answer="1">
+          <p class="item-q"><span class="qn">6</span> To learn English well, you need to <span class="gap">______</span> a little every day.</p>
+          <div class="opts" role="group" aria-label="Answer options for item 6">
+            <button type="button" class="opt">arrive</button>
+            <button type="button" class="opt">practise</button>
+            <button type="button" class="opt">rent</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="7" data-answer="0">
+          <p class="item-q"><span class="qn">7</span> My brother <span class="gap">______</span> dinner for us on Saturdays — he makes great pasta!</p>
+          <div class="opts" role="group" aria-label="Answer options for item 7">
+            <button type="button" class="opt">cooks</button>
+            <button type="button" class="opt">cleans</button>
+            <button type="button" class="opt">travels</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="8" data-answer="1">
+          <p class="item-q"><span class="qn">8</span> When a train <span class="gap">______</span>, it comes into the station and the passengers get off.</p>
+          <div class="opts" role="group" aria-label="Answer options for item 8">
+            <button type="button" class="opt">moves</button>
+            <button type="button" class="opt">arrives</button>
+            <button type="button" class="opt">studies</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="9" data-answer="0">
+          <p class="item-q"><span class="qn">9</span> On Saturday we <span class="gap">______</span> our friends — we go to their house, drink tea and talk.</p>
+          <div class="opts" role="group" aria-label="Answer options for item 9">
+            <button type="button" class="opt">visit</button>
+            <button type="button" class="opt">rent</button>
+            <button type="button" class="opt">start</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <p class="act-summary" aria-live="polite" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 5 · GRAMMAR: DISCOVERY + RULES + PRONUNCIATION ============ -->
+  <section class="screen" id="screen-grammar" hidden aria-labelledby="h-grammar">
+    <div class="screen-inner">
+      <p class="kicker">Grammar · about 10 minutes</p>
+      <h1 class="screen-title" id="h-grammar">Anna’s first month</h1>
+
+      <div class="card taskcard">
+        <h2 class="section-h">1 · Read the postcard</h2>
+        <p class="instruction">Anna moved to San Diego last month. Read her <button type="button" class="term" data-term="postcard">postcard</button> to her mum. Then answer the three questions below.</p>
+        <div class="postcard" id="postcard">
+          <p class="postcard-hi">Hi Mum!</p>
+          <p>My first month in San Diego was great. I <span class="pastv">arrived</span> on 3rd March. I <span class="pastv">rented</span> a small <button type="button" class="term" data-term="apartment">apartment</button> near the beach, and I <span class="pastv">cleaned</span> it in one day! I <span class="pastv">started</span> my new job on Monday, and my <button type="button" class="term" data-term="colleague">colleagues</button> <span class="pastv">helped</span> me a lot. In the evening I <span class="pastv">studied</span> English online. At the weekend I <span class="pastv">visited</span> the famous zoo and <span class="pastv">travelled</span> to Los Angeles with my new friend Rosa. I <span class="pastv">called</span> you on Sunday evening, but you <span class="pastvneg">didn’t answer</span>!</p>
+          <p class="postcard-sign">Love,<br>Anna</p>
+        </div>
+        <button type="button" class="btn small" id="btn-highlight" aria-pressed="false">Highlight the past verbs</button>
+      </div>
+
+      <div class="activity card" data-act="s5notice" data-type="choice">
+        <div class="act-head">
+          <p class="act-title">2 · What do you notice? · 3 questions</p>
+          <button type="button" class="btn small" data-reset-for="s5notice">Reset activity</button>
+        </div>
+
+        <div class="item choice-item" data-item="1" data-answer="1">
+          <p class="item-q"><span class="qn">1</span> The verbs in the postcard talk about…</p>
+          <div class="opts" role="group" aria-label="Answer options for item 1">
+            <button type="button" class="opt">actions happening now</button>
+            <button type="button" class="opt">finished actions in the past</button>
+            <button type="button" class="opt">plans for the future</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="2" data-answer="0">
+          <p class="item-q"><span class="qn">2</span> Most of these past verbs end with…</p>
+          <div class="opts" role="group" aria-label="Answer options for item 2">
+            <button type="button" class="opt">-ed</button>
+            <button type="button" class="opt">-ing</button>
+            <button type="button" class="opt">-s</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="3" data-answer="2">
+          <p class="item-q"><span class="qn">3</span> Look at “you didn’t answer”. The verb after <em>didn’t</em>…</p>
+          <div class="opts" role="group" aria-label="Answer options for item 3">
+            <button type="button" class="opt">ends with -ed</button>
+            <button type="button" class="opt">ends with -ing</button>
+            <button type="button" class="opt">has no -ed — it is the base verb</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <p class="act-summary" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="card refpanel" id="rules-panel">
+        <h2 class="section-h">3 · Past Simple: the rules</h2>
+        <p>We use the Past Simple for <strong>finished actions</strong> at a specific time: <em>yesterday, last week, in 2021, three years ago, on Monday</em>.</p>
+        <table class="gtable">
+          <thead><tr><th scope="col">Form</th><th scope="col">Rule</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>+</strong></td><td>verb + <strong>-ed</strong></td><td>I <strong>worked</strong> on Saturday. She <strong>arrived</strong> in March.</td></tr>
+            <tr><td><strong>−</strong></td><td><strong>didn’t</strong> + base verb</td><td>I <strong>didn’t work</strong> on Sunday. <span class="hint-inline">(no -ed after didn’t!)</span></td></tr>
+            <tr><td><strong>?</strong></td><td><strong>Did</strong> + person + base verb?</td><td><strong>Did</strong> you <strong>rent</strong> a flat? — Yes, I did. / No, I didn’t.</td></tr>
+          </tbody>
+        </table>
+        <table class="gtable">
+          <tbody>
+            <tr><td>most verbs: + <strong>-ed</strong></td><td>work → worked · clean → cleaned · call → called</td></tr>
+            <tr><td>ends in <strong>-e</strong>: + <strong>-d</strong></td><td>arrive → arrived · move → moved · practise → practised</td></tr>
+            <tr><td>consonant + <strong>y</strong>: y → <strong>-ied</strong></td><td>study → studied · try → tried</td></tr>
+            <tr><td>short vowel + consonant: double it; BrE: travel → travel<strong>l</strong>ed</td><td>plan → planned · travel → travelled</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Irregular verbs (<em>was, went, ate…</em>) are a different lesson. Today: regular verbs only.</p>
+      </div>
+
+      <div class="activity card" data-act="s5sort" data-type="match" data-pairs='{"cooked":"bin-t","helped":"bin-t","cleaned":"bin-d","called":"bin-d","started":"bin-id","visited":"bin-id"}'>
+        <div class="act-head">
+          <p class="act-title">4 · The three sounds of -ed · sort 6 words</p>
+          <button type="button" class="btn small" data-reset-for="s5sort">Reset activity</button>
+        </div>
+        <p class="instruction">Listen to the example in each box (🔊), then put the six words into the correct sound group. Drag a word into a box, or select the word and then select the box. Two tries for each word.</p>
+        <p class="act-feedback" aria-live="polite"></p>
+
+        <div class="match-bank" role="group" aria-label="Words to sort">
+          <button type="button" class="chip" data-word="cooked" draggable="true" aria-pressed="false">cooked</button>
+          <button type="button" class="chip" data-word="helped" draggable="true" aria-pressed="false">helped</button>
+          <button type="button" class="chip" data-word="cleaned" draggable="true" aria-pressed="false">cleaned</button>
+          <button type="button" class="chip" data-word="called" draggable="true" aria-pressed="false">called</button>
+          <button type="button" class="chip" data-word="started" draggable="true" aria-pressed="false">started</button>
+          <button type="button" class="chip" data-word="visited" draggable="true" aria-pressed="false">visited</button>
+        </div>
+
+        <div class="bins">
+          <div class="bin match-slot" data-slot="bin-t" role="group" aria-label="Sound box /t/">
+            <h3 class="bin-title">/t/ <span class="bin-hint">like work<b>ed</b></span> <button type="button" class="say-btn" data-say="worked">🔊</button></h3>
+            <div class="dropzone bin-area"></div>
+          </div>
+          <div class="bin match-slot" data-slot="bin-d" role="group" aria-label="Sound box /d/">
+            <h3 class="bin-title">/d/ <span class="bin-hint">like clean<b>ed</b></span> <button type="button" class="say-btn" data-say="cleaned">🔊</button></h3>
+            <div class="dropzone bin-area"></div>
+          </div>
+          <div class="bin match-slot" data-slot="bin-id" role="group" aria-label="Sound box /id/">
+            <h3 class="bin-title">/ɪd/ <span class="bin-hint">like start<b>ed</b></span> <button type="button" class="say-btn" data-say="started">🔊</button></h3>
+            <div class="dropzone bin-area"></div>
+          </div>
+        </div>
+
+        <p class="act-summary" aria-live="polite" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 6 · CONTROLLED PRACTICE: WRITE PAST FORMS ============ -->
+  <section class="screen" id="screen-practice-ed" hidden aria-labelledby="h-practice1">
+    <div class="screen-inner">
+      <p class="kicker">Grammar practice · about 7 minutes</p>
+      <h1 class="screen-title" id="h-practice1">What happened? Write the past form</h1>
+      <p class="instruction">Complete each sentence with the Past Simple form of the verb in brackets. Type your answer and press <strong>Enter</strong> (or the ➜ button). You have two tries for each item.</p>
+      <p class="hint">Spelling matters — but British <em>and</em> American spellings are both accepted (<em>travelled / traveled</em>, <em>practised / practiced</em>).</p>
+
+      <div class="activity card" data-act="s6type" data-type="type">
+        <div class="act-head">
+          <p class="act-title">Past forms · 8 items</p>
+          <button type="button" class="btn small" data-reset-for="s6type">Reset activity</button>
+        </div>
+
+        <form class="item type-item" data-item="1" data-answers="arrived">
+          <label for="s6-i1"><span class="qn">1</span> We <span class="basehint">(arrive)</span> <span class="gap">______</span> at the airport at six in the morning.</label>
+          <span class="type-row">
+            <input type="text" id="s6-i1" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="past form…">
+            <button type="submit" class="btn small send" aria-label="Check answer for item 1">➜</button>
+          </span>
+          <p class="item-feedback" aria-live="polite"></p>
+        </form>
+
+        <form class="item type-item" data-item="2" data-answers="studied">
+          <label for="s6-i2"><span class="qn">2</span> Ivan <span class="basehint">(study)</span> <span class="gap">______</span> English every day last year.</label>
+          <span class="type-row">
+            <input type="text" id="s6-i2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="past form…">
+            <button type="submit" class="btn small send" aria-label="Check answer for item 2">➜</button>
+          </span>
+          <p class="item-feedback" aria-live="polite"></p>
+        </form>
+
+        <form class="item type-item" data-item="3" data-answers="travelled|traveled">
+          <label for="s6-i3"><span class="qn">3</span> They <span class="basehint">(travel)</span> <span class="gap">______</span> to Texas by car.</label>
+          <span class="type-row">
+            <input type="text" id="s6-i3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="past form…">
+            <button type="submit" class="btn small send" aria-label="Check answer for item 3">➜</button>
+          </span>
+          <p class="item-feedback" aria-live="polite"></p>
+        </form>
+
+        <form class="item type-item" data-item="4" data-answers="cleaned">
+          <label for="s6-i4"><span class="qn">4</span> She <span class="basehint">(clean)</span> <span class="gap">______</span> her new flat on Saturday.</label>
+          <span class="type-row">
+            <input type="text" id="s6-i4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="past form…">
+            <button type="submit" class="btn small send" aria-label="Check answer for item 4">➜</button>
+          </span>
+          <p class="item-feedback" aria-live="polite"></p>
+        </form>
+
+        <form class="item type-item" data-item="5" data-answers="started">
+          <label for="s6-i5"><span class="qn">5</span> He <span class="basehint">(start)</span> <span class="gap">______</span> work in March.</label>
+          <span class="type-row">
+            <input type="text" id="s6-i5" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="past form…">
+            <button type="submit" class="btn small send" aria-label="Check answer for item 5">➜</button>
+          </span>
+          <p class="item-feedback" aria-live="polite"></p>
+        </form>
+
+        <form class="item type-item" data-item="6" data-answers="cooked">
+          <label for="s6-i6"><span class="qn">6</span> You <span class="basehint">(cook)</span> <span class="gap">______</span> a great dinner yesterday!</label>
+          <span class="type-row">
+            <input type="text" id="s6-i6" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="past form…">
+            <button type="button" class="btn small send" aria-label="Check answer for item 6">➜</button>
+          </span>
+          <p class="item-feedback" aria-live="polite"></p>
+        </form>
+
+        <form class="item type-item" data-item="7" data-answers="practised|practiced">
+          <label for="s6-i7"><span class="qn">7</span> Marta <span class="basehint">(practise)</span> <span class="gap">______</span> the dialogue many times.</label>
+          <span class="type-row">
+            <input type="text" id="s6-i7" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="past form…">
+            <button type="submit" class="btn small send" aria-label="Check answer for item 7">➜</button>
+          </span>
+          <p class="item-feedback" aria-live="polite"></p>
+        </form>
+
+        <form class="item type-item" data-item="8" data-answers="visited">
+          <label for="s6-i8"><span class="qn">8</span> We <span class="basehint">(visit)</span> <span class="gap">______</span> the <button type="button" class="term" data-term="museum">museum</button> last weekend.</label>
+          <span class="type-row">
+            <input type="text" id="s6-i8" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="past form…">
+            <button type="submit" class="btn small send" aria-label="Check answer for item 8">➜</button>
+          </span>
+          <p class="item-feedback" aria-live="polite"></p>
+        </form>
+
+        <p class="act-summary" aria-live="polite" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 7 · CONTROLLED PRACTICE: NEGATIVES & QUESTIONS ============ -->
+  <section class="screen" id="screen-practice-negq" hidden aria-labelledby="h-practice2">
+    <div class="screen-inner">
+      <p class="kicker">Grammar practice · about 6 minutes</p>
+      <h1 class="screen-title" id="h-practice2">Didn’t… and Did…?</h1>
+
+      <div class="card reminder">
+        <p><strong>Remember:</strong> negative = <strong>didn’t + base verb</strong> (I didn’t call). Question = <strong>Did + person + base verb?</strong> (Did you call?). After <em>did / didn’t</em> there is <strong>no -ed</strong>!</p>
+      </div>
+
+      <p class="instruction">Click the correct option in each sentence. Two tries for each item.</p>
+
+      <div class="activity card" data-act="s7choice" data-type="choice">
+        <div class="act-head">
+          <p class="act-title">Negatives and questions · 8 items</p>
+          <button type="button" class="btn small" data-reset-for="s7choice">Reset activity</button>
+        </div>
+
+        <div class="item choice-item" data-item="1" data-answer="1">
+          <p class="item-q"><span class="qn">1</span> He <span class="gap">______</span> late for his first job.</p>
+          <div class="opts" role="group" aria-label="Answer options for item 1">
+            <button type="button" class="opt">didn’t arrived</button>
+            <button type="button" class="opt">didn’t arrive</button>
+            <button type="button" class="opt">not arrive</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="2" data-answer="0">
+          <p class="item-q"><span class="qn">2</span> <span class="gap">______</span> you study English yesterday?</p>
+          <div class="opts" role="group" aria-label="Answer options for item 2">
+            <button type="button" class="opt">Did</button>
+            <button type="button" class="opt">Do</button>
+            <button type="button" class="opt">Are</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="3" data-answer="2">
+          <p class="item-q"><span class="qn">3</span> They didn’t <span class="gap">______</span> a big flat.</p>
+          <div class="opts" role="group" aria-label="Answer options for item 3">
+            <button type="button" class="opt">rented</button>
+            <button type="button" class="opt">renting</button>
+            <button type="button" class="opt">rent</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="4" data-answer="1">
+          <p class="item-q"><span class="qn">4</span> “Did you call your sister?” — “Yes, I <span class="gap">______</span>.”</p>
+          <div class="opts" role="group" aria-label="Answer options for item 4">
+            <button type="button" class="opt">do</button>
+            <button type="button" class="opt">did</button>
+            <button type="button" class="opt">called</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="5" data-answer="2">
+          <p class="item-q"><span class="qn">5</span> Where <span class="gap">______</span> you work before Boston?</p>
+          <div class="opts" role="group" aria-label="Answer options for item 5">
+            <button type="button" class="opt">do</button>
+            <button type="button" class="opt">were</button>
+            <button type="button" class="opt">did</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="6" data-answer="0">
+          <p class="item-q"><span class="qn">6</span> We <span class="gap">______</span> dinner at home last night — we ate in a café.</p>
+          <div class="opts" role="group" aria-label="Answer options for item 6">
+            <button type="button" class="opt">didn’t cook</button>
+            <button type="button" class="opt">don’t cook</button>
+            <button type="button" class="opt">didn’t cooked</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="7" data-answer="1">
+          <p class="item-q"><span class="qn">7</span> “Did they visit the museum?” — “No, they <span class="gap">______</span>.”</p>
+          <div class="opts" role="group" aria-label="Answer options for item 7">
+            <button type="button" class="opt">don’t</button>
+            <button type="button" class="opt">didn’t</button>
+            <button type="button" class="opt">did</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="8" data-answer="2">
+          <p class="item-q"><span class="qn">8</span> <span class="gap">______</span> she travel by bus or by train?</p>
+          <div class="opts" role="group" aria-label="Answer options for item 8">
+            <button type="button" class="opt">Does</button>
+            <button type="button" class="opt">Was</button>
+            <button type="button" class="opt">Did</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <p class="act-summary" aria-live="polite" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 8 · LISTENING ============ -->
+  <section class="screen" id="screen-listening" hidden aria-labelledby="h-listening">
+    <div class="screen-inner">
+      <p class="kicker">Listening · about 8 minutes</p>
+      <h1 class="screen-title" id="h-listening">Marina’s story: a new life in Boston</h1>
+
+      <figure class="imgwrap wide">
+        <img data-asset="IMG-09" src="assets/images/img-09-listening-speaker.png"
+             alt="Two women in a cosy café: one holds a small microphone, the other answers with a coffee cup in her hand"
+             data-desc="A podcast interview in a café: the host holds a microphone, the guest Marina holds a coffee">
+        <figcaption>“New Lives” — a podcast about fresh starts. Today’s <button type="button" class="term" data-term="guest">guest</button>: Marina.</figcaption>
+      </figure>
+
+      <div class="card taskcard">
+        <h2 class="section-h">Before you listen</h2>
+        <p>Look at the picture. Where are the women? What do you think they are talking about? (Just speak — no checking here.)</p>
+      </div>
+
+      <div class="card audio-card">
+        <h2 class="section-h">Listen (1–2 times)</h2>
+        <p class="asset-note">🎧 AUD-01 · <code>assets/audio/aud-01-marina-interview.mp3</code> · about 1 minute 50 seconds</p>
+        <audio id="aud-01" controls preload="metadata">
+          <source src="assets/audio/aud-01-marina-interview.mp3" type="audio/mpeg">
+          Your browser does not support audio playback.
+        </audio>
+        <div class="audio-fallback" id="audio-fallback" hidden>
+          <p><strong>Audio file not available yet (AUD-01).</strong> The task still works: listen with your device voice using the button below, or ask your teacher to read the dialogue aloud.</p>
+        </div>
+        <p class="tts-row">
+          <button type="button" class="btn small" data-tts-transcript>🔊 Read the dialogue aloud (device voice, en-GB)</button>
+        </p>
+        <p class="hint">This stage uses AUD-01. If the file is missing, the device-voice alternative above is enough to complete all questions.</p>
+        <p class="ttrans-row">
+          <button type="button" class="btn small ghost" id="btn-transcript" aria-expanded="false" aria-controls="transcript">Show transcript</button>
+        </p>
+        <div id="transcript" class="transcript" hidden>
+          <p><strong>Sam:</strong> Welcome to “New Lives”, the podcast about fresh starts. Today our guest is Marina. Marina, you moved to Boston three years ago. Why did you go there?</p>
+          <p><strong>Marina:</strong> Well, I travelled a lot for my old job, and I loved the city. So one day I called my friend Anna — she lived in Boston — and I asked her about jobs.</p>
+          <p><strong>Sam:</strong> And what happened next?</p>
+          <p><strong>Marina:</strong> I arrived in March. It was very cold! First, I rented a small apartment near the station. Then I started work in a hospital — I’m a <button type="button" class="term" data-term="nurse">nurse</button>.</p>
+          <p><strong>Sam:</strong> Was it difficult <button type="button" class="term" data-term="at first">at first</button>?</p>
+          <p><strong>Marina:</strong> Yes, it was. I <button type="button" class="term" data-term="work long hours">worked long hours</button>, and I studied English every evening. But I also cooked dinner for my <button type="button" class="term" data-term="neighbour">neighbours</button> — food is a great way to <button type="button" class="term" data-term="make friends">make friends</button>!</p>
+          <p><strong>Sam:</strong> What did you do at the weekend?</p>
+          <p><strong>Marina:</strong> I visited <button type="button" class="term" data-term="museum">museums</button>, I walked in the parks, and I called my family every Sunday. After six months, I travelled to New York with my new friends.</p>
+          <p><strong>Sam:</strong> And what about now?</p>
+          <p><strong>Marina:</strong> Now I love my life here. Last month my sister moved to Boston too. We cleaned her apartment together and cooked a big dinner.</p>
+          <p><strong>Sam:</strong> What a great story! Thank you, Marina.</p>
+        </div>
+      </div>
+
+      <div class="activity card" data-act="s8t1" data-type="choice">
+        <div class="act-head">
+          <p class="act-title">Task 1 · Choose the correct answer · 5 items</p>
+          <button type="button" class="btn small" data-reset-for="s8t1">Reset activity</button>
+        </div>
+
+        <div class="item choice-item" data-item="1" data-answer="1">
+          <p class="item-q"><span class="qn">1</span> Why did Marina travel a lot in the past?</p>
+          <div class="opts" role="group" aria-label="Answer options for item 1">
+            <button type="button" class="opt">She liked aeroplanes.</button>
+            <button type="button" class="opt">It was part of her old job.</button>
+            <button type="button" class="opt">Her family lived far away.</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="2" data-answer="0">
+          <p class="item-q"><span class="qn">2</span> What did Marina do first after she arrived in Boston?</p>
+          <div class="opts" role="group" aria-label="Answer options for item 2">
+            <button type="button" class="opt">She rented an apartment.</button>
+            <button type="button" class="opt">She started work in a hospital.</button>
+            <button type="button" class="opt">She visited a museum.</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="3" data-answer="2">
+          <p class="item-q"><span class="qn">3</span> Where did Marina work?</p>
+          <div class="opts" role="group" aria-label="Answer options for item 3">
+            <button type="button" class="opt">in a school</button>
+            <button type="button" class="opt">in a café</button>
+            <button type="button" class="opt">in a hospital</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="4" data-answer="2">
+          <p class="item-q"><span class="qn">4</span> What did Marina do every evening?</p>
+          <div class="opts" role="group" aria-label="Answer options for item 4">
+            <button type="button" class="opt">She cooked for her neighbours.</button>
+            <button type="button" class="opt">She walked in the parks.</button>
+            <button type="button" class="opt">She studied English.</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="5" data-answer="1">
+          <p class="item-q"><span class="qn">5</span> Who moved to Boston last month?</p>
+          <div class="opts" role="group" aria-label="Answer options for item 5">
+            <button type="button" class="opt">her friend Anna</button>
+            <button type="button" class="opt">her sister</button>
+            <button type="button" class="opt">her colleague</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <p class="act-summary" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="activity card" data-act="s8t2" data-type="choice">
+        <div class="act-head">
+          <p class="act-title">Task 2 · True or False? · 3 items (listen again if you need to)</p>
+          <button type="button" class="btn small" data-reset-for="s8t2">Reset activity</button>
+        </div>
+
+        <div class="item choice-item" data-item="1" data-answer="0">
+          <p class="item-q"><span class="qn">6</span> Marina called her friend Anna before she moved.</p>
+          <div class="opts" role="group" aria-label="Answer options for item 6">
+            <button type="button" class="opt">True</button>
+            <button type="button" class="opt">False</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="2" data-answer="1">
+          <p class="item-q"><span class="qn">7</span> At the weekend Marina always stayed at home.</p>
+          <div class="opts" role="group" aria-label="Answer options for item 7">
+            <button type="button" class="opt">True</button>
+            <button type="button" class="opt">False</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="3" data-answer="0">
+          <p class="item-q"><span class="qn">8</span> After six months she travelled to New York with her new friends.</p>
+          <div class="opts" role="group" aria-label="Answer options for item 8">
+            <button type="button" class="opt">True</button>
+            <button type="button" class="opt">False</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <p class="act-summary" aria-live="polite" hidden></p>
+      </div>
+
+      <p class="hint">After listening: open the transcript and find all the past verbs with -ed. How many are there? Which sounds do they end with — /t/, /d/ or /ɪd/?</p>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 9 · SPEAKING ============ -->
+  <section class="screen" id="screen-speaking" hidden aria-labelledby="h-speaking">
+    <div class="screen-inner">
+      <p class="kicker">Speaking · about 9 minutes</p>
+      <h1 class="screen-title" id="h-speaking">Tell me your story</h1>
+
+      <figure class="imgwrap wide">
+        <img data-asset="IMG-10" src="assets/images/img-10-speaking-first-week.png"
+             alt="A woman sits in an armchair at home, smiling at photos on her smartphone, a cup of tea beside her"
+             data-desc="A woman relaxes in an armchair and looks at photos on her phone, remembering her first weeks">
+      </figure>
+
+      <div class="card taskcard">
+        <h2 class="section-h">Role-play: an old friend in a café</h2>
+        <p class="instruction">Your teacher is an old friend. You meet in a café after a long time. Tell your friend about <strong>your first month in a new place</strong> — a new city, a new job or a new home. It can be real or imagined!</p>
+        <ol class="steps">
+          <li><strong>Plan (2 minutes).</strong> Write 3–5 key words in the box below — don’t write full sentences.</li>
+          <li><strong>Tell your story (4–5 minutes).</strong> Use five or more past verbs. Your friend listens and asks questions.</li>
+          <li><strong>Be a friend too.</strong> Ask your friend one question with “Did you…?” and listen to the answer.</li>
+        </ol>
+        <label class="ta-label" for="plan-notes">My plan — key words only</label>
+        <textarea id="plan-notes" class="notes" rows="3" data-note="plan" placeholder="e.g. March · airport · small flat · first day at work · Sunday calls"></textarea>
+      </div>
+
+      <div class="support-grid">
+        <div class="card promptbox">
+          <h3>Time phrases</h3>
+          <p class="chipline">First, … · Then … · After that … · In the evening … · At the weekend … · Finally … · In 2019 / Last year … · Three months later …</p>
+        </div>
+        <div class="card promptbox">
+          <h3>Verb prompts (say them in the past!)</h3>
+          <p class="chipline">
+            <span class="vchip">arrive → arrived</span><span class="vchip">move → moved</span><span class="vchip">rent → rented</span><span class="vchip">start → started</span><span class="vchip">work → worked</span><span class="vchip">study → studied</span><span class="vchip">call → called</span><span class="vchip">cook → cooked</span><span class="vchip">clean → cleaned</span><span class="vchip">visit → visited</span><span class="vchip">travel → travelled</span><span class="vchip">practise → practised</span>
+          </p>
+        </div>
+        <div class="card promptbox">
+          <h3>Useful language</h3>
+          <ul>
+            <li>At first, it was…</li>
+            <li>Then I decided to…</li>
+            <li>I didn’t …, because…</li>
+            <li>I really enjoyed…</li>
+            <li>It was difficult when…</li>
+          </ul>
+        </div>
+        <div class="card promptbox">
+          <h3>Your friend (your teacher) may ask</h3>
+          <ul>
+            <li>When did you arrive?</li>
+            <li>Where did you live?</li>
+            <li>What did you do first?</li>
+            <li>Who did you call?</li>
+            <li>Did you enjoy it? Why?</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card promptbox">
+        <h3>Success criteria — tick while you speak</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-check="crit:1"> I used five or more verbs in the past.</label></li>
+          <li><label><input type="checkbox" data-check="crit:2"> My -ed endings were clear: /t/, /d/, /ɪd/.</label></li>
+          <li><label><input type="checkbox" data-check="crit:3"> I used time phrases (first, then, at the weekend…).</label></li>
+          <li><label><input type="checkbox" data-check="crit:4"> I asked my friend a “Did you…?” question.</label></li>
+        </ul>
+        <p class="hint">This is a speaking task — it is not marked right or wrong. Your teacher will give friendly feedback afterwards.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 10 · REVIEW ============ -->
+  <section class="screen" id="screen-review" hidden aria-labelledby="h-review">
+    <div class="screen-inner">
+      <p class="kicker">Review · about 5 minutes</p>
+      <h1 class="screen-title" id="h-review">Quick check: what do you remember?</h1>
+      <p class="instruction">Six fast questions from today’s lesson. Click an answer — it is checked immediately.</p>
+
+      <div class="activity card" data-act="s10rev" data-type="choice">
+        <div class="act-head">
+          <p class="act-title">Mixed review · 6 items</p>
+          <button type="button" class="btn small" data-reset-for="s10rev">Reset activity</button>
+        </div>
+
+        <div class="item choice-item" data-item="1" data-answer="1">
+          <p class="item-q"><span class="qn">1</span> What is the Past Simple form of “study”?</p>
+          <div class="opts" role="group" aria-label="Answer options for item 1">
+            <button type="button" class="opt">studyed</button>
+            <button type="button" class="opt">studied</button>
+            <button type="button" class="opt">studiend</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="2" data-answer="1">
+          <p class="item-q"><span class="qn">2</span> Choose the correct sentence.</p>
+          <div class="opts" role="group" aria-label="Answer options for item 2">
+            <button type="button" class="opt">Yesterday I didn’t cleaned my flat.</button>
+            <button type="button" class="opt">Yesterday I didn’t clean my flat.</button>
+            <button type="button" class="opt">Yesterday I not clean my flat.</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="3" data-answer="2">
+          <p class="item-q"><span class="qn">3</span> <span class="gap">______</span> you call your mum last night?</p>
+          <div class="opts" role="group" aria-label="Answer options for item 3">
+            <button type="button" class="opt">Do</button>
+            <button type="button" class="opt">Are</button>
+            <button type="button" class="opt">Did</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="4" data-answer="1">
+          <p class="item-q"><span class="qn">4</span> Which word ends with the sound <strong>/ɪd/</strong>?</p>
+          <div class="opts" role="group" aria-label="Answer options for item 4">
+            <button type="button" class="opt">cooked</button>
+            <button type="button" class="opt">started</button>
+            <button type="button" class="opt">cleaned</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="5" data-answer="0">
+          <p class="item-q"><span class="qn">5</span> The British English past form of “travel” is…</p>
+          <div class="opts" role="group" aria-label="Answer options for item 5">
+            <button type="button" class="opt">travelled</button>
+            <button type="button" class="opt">traveld</button>
+            <button type="button" class="opt">travelling</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="item choice-item" data-item="6" data-answer="2">
+          <p class="item-q"><span class="qn">6</span> Last month she <span class="gap">______</span> a small apartment near the beach.</p>
+          <div class="opts" role="group" aria-label="Answer options for item 6">
+            <button type="button" class="opt">rent</button>
+            <button type="button" class="opt">rents</button>
+            <button type="button" class="opt">rented</button>
+          </div>
+          <p class="item-feedback" aria-live="polite"></p>
+        </div>
+
+        <p class="act-summary" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="card promptbox">
+        <h3>Can-do check — be honest with yourself</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-check="cando:1"> I can talk about finished actions with regular -ed verbs.</label></li>
+          <li><label><input type="checkbox" data-check="cando:2"> I can say -ed endings clearly: /t/, /d/, /ɪd/.</label></li>
+          <li><label><input type="checkbox" data-check="cando:3"> I can make negative sentences and questions with did / didn’t.</label></li>
+        </ul>
+        <p class="hint">Tell your teacher which box is not ticked — that is your practice for next week.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 11 · HOMEWORK ============ -->
+  <section class="screen" id="screen-homework" hidden aria-labelledby="h-homework">
+    <div class="screen-inner">
+      <p class="kicker">Homework · about 3 minutes in class · about 25 minutes at home</p>
+      <h1 class="screen-title" id="h-homework">Your story continues</h1>
+      <p class="instruction">Do this homework after the lesson, on paper or in this browser — the text you type here is saved. Bring your writing to the next lesson: you will read it aloud.</p>
+
+      <div class="card taskcard">
+        <h2 class="section-h">Task A · Past forms (about 10 minutes)</h2>
+        <p>Write the Past Simple form of each verb. Type it and press <strong>Enter</strong> — the app checks it for you.</p>
+
+        <div class="activity" data-act="hwa" data-type="type">
+          <div class="act-head">
+            <p class="act-title">Write the past form · 8 items</p>
+            <button type="button" class="btn small" data-reset-for="hwa">Reset activity</button>
+          </div>
+
+          <form class="item type-item" data-item="1" data-answers="rented">
+            <label for="hw-i1"><span class="qn">1</span> rent → <span class="gap">______</span></label>
+            <span class="type-row">
+              <input type="text" id="hw-i1" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="past form…">
+              <button type="submit" class="btn small send" aria-label="Check answer for homework item 1">➜</button>
+            </span>
+            <p class="item-feedback" aria-live="polite"></p>
+          </form>
+
+          <form class="item type-item" data-item="2" data-answers="studied">
+            <label for="hw-i2"><span class="qn">2</span> study → <span class="gap">______</span></label>
+            <span class="type-row">
+              <input type="text" id="hw-i2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="past form…">
+              <button type="submit" class="btn small send" aria-label="Check answer for homework item 2">➜</button>
+            </span>
+            <p class="item-feedback" aria-live="polite"></p>
+          </form>
+
+          <form class="item type-item" data-item="3" data-answers="travelled|traveled">
+            <label for="hw-i3"><span class="qn">3</span> travel → <span class="gap">______</span></label>
+            <span class="type-row">
+              <input type="text" id="hw-i3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="past form…">
+              <button type="submit" class="btn small send" aria-label="Check answer for homework item 3">➜</button>
+            </span>
+            <p class="item-feedback" aria-live="polite"></p>
+          </form>
+
+          <form class="item type-item" data-item="4" data-answers="cooked">
+            <label for="hw-i4"><span class="qn">4</span> cook → <span class="gap">______</span></label>
+            <span class="type-row">
+              <input type="text" id="hw-i4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="past form…">
+              <button type="submit" class="btn small send" aria-label="Check answer for homework item 4">➜</button>
+            </span>
+            <p class="item-feedback" aria-live="polite"></p>
+          </form>
+
+          <form class="item type-item" data-item="5" data-answers="started">
+            <label for="hw-i5"><span class="qn">5</span> start → <span class="gap">______</span></label>
+            <span class="type-row">
+              <input type="text" id="hw-i5" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="past form…">
+              <button type="submit" class="btn small send" aria-label="Check answer for homework item 5">➜</button>
+            </span>
+            <p class="item-feedback" aria-live="polite"></p>
+          </form>
+
+          <form class="item type-item" data-item="6" data-answers="cleaned">
+            <label for="hw-i6"><span class="qn">6</span> clean → <span class="gap">______</span></label>
+            <span class="type-row">
+              <input type="text" id="hw-i6" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="past form…">
+              <button type="submit" class="btn small send" aria-label="Check answer for homework item 6">➜</button>
+            </span>
+            <p class="item-feedback" aria-live="polite"></p>
+          </form>
+
+          <form class="item type-item" data-item="7" data-answers="called">
+            <label for="hw-i7"><span class="qn">7</span> call → <span class="gap">______</span></label>
+            <span class="type-row">
+              <input type="text" id="hw-i7" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="past form…">
+              <button type="submit" class="btn small send" aria-label="Check answer for homework item 7">➜</button>
+            </span>
+            <p class="item-feedback" aria-live="polite"></p>
+          </form>
+
+          <form class="item type-item" data-item="8" data-answers="moved">
+            <label for="hw-i8"><span class="qn">8</span> move → <span class="gap">______</span></label>
+            <span class="type-row">
+              <input type="text" id="hw-i8" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="past form…">
+              <button type="submit" class="btn small send" aria-label="Check answer for homework item 8">➜</button>
+            </span>
+            <p class="item-feedback" aria-live="polite"></p>
+          </form>
+
+          <p class="act-summary" aria-live="polite" hidden></p>
+        </div>
+      </div>
+
+      <div class="card taskcard">
+        <h2 class="section-h">Task B · My first week (about 15 minutes)</h2>
+        <p class="instruction">Write <strong>5–8 sentences</strong>: “My first week in a new place” (a new city, a new job, a new home — real or imagined). Use Past Simple verbs and time words.</p>
+        <p class="hint">Questions to help you: Where did you go? When did you arrive? What did you do first? Who did you call? What did you cook or clean? Did you enjoy it? Why?</p>
+        <label class="ta-label" for="hw-text">My text (saved in this browser)</label>
+        <textarea id="hw-text" class="notes" rows="7" data-note="hwtext" placeholder="Last year I moved to…"></textarea>
+        <p class="ttrans-row">
+          <button type="button" class="btn small ghost" id="btn-model" aria-expanded="false" aria-controls="model-text">Show model text</button>
+        </p>
+        <div id="model-text" class="transcript" hidden>
+          <p><em>Look at your model only after you write your own text!</em></p>
+          <p>“Last year I moved to a new city. I arrived on Friday evening. On Saturday I cleaned my new flat and cooked dinner. On Sunday I called my sister and studied English. In the evening I walked in the park near my house. It was a busy but happy week!”</p>
+        </div>
+        <h3>Before you finish — checklist</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-check="hw:1"> I wrote 5–8 sentences.</label></li>
+          <li><label><input type="checkbox" data-check="hw:2"> My verbs are in the past with -ed.</label></li>
+          <li><label><input type="checkbox" data-check="hw:3"> I used time words (first, then, on Saturday…).</label></li>
+          <li><label><input type="checkbox" data-check="hw:4"> I checked the spelling: studied, travelled, cleaned…</label></li>
+          <li><label><input type="checkbox" data-check="hw:5"> I can read my text aloud with clear -ed endings.</label></li>
+        </ul>
+      </div>
+
+      <div class="card reminder">
+        <p>That’s all! Next lesson you will read your story aloud and meet some <strong>irregular</strong> past verbs. Good luck! 🌟</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="bottomnav">
+  <button type="button" class="btn" id="btn-prev">← Previous stage</button>
+  <span id="bottomnav-label" aria-live="polite"></span>
+  <button type="button" class="btn primary" id="btn-next">Next stage →</button>
+</div>
+
+<footer class="pagefoot">
+  <p>Progress and answers are saved in this browser only (local storage). Feedback sounds are synthesised in the browser — no audio files needed. Pronunciation uses your device voice; a British English (en-GB) voice is requested when available. This lesson works offline once the media files are saved in <code>assets/</code>.</p>
+</footer>
+
+<!-- ============ REFERENCES DRAWER (available on every screen) ============ -->
+<aside id="ref-drawer" hidden aria-label="Lesson references">
+  <div class="drawer-overlay"></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Vocabulary and grammar references">
+    <div class="drawer-head">
+      <div class="drawer-tabs" role="tablist" aria-label="Reference tabs">
+        <button type="button" class="drawer-tab tab-active" data-tab="vocab" role="tab" aria-selected="true">📖 Vocabulary</button>
+        <button type="button" class="drawer-tab" data-tab="grammar" role="tab" aria-selected="false">🧩 Grammar</button>
+      </div>
+      <button type="button" class="icon-btn" id="drawer-close" aria-label="Close references">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div id="drawer-vocab">
+        <h3>Target verbs — click a word</h3>
+        <div class="vocab-list">
+          <button type="button" class="vocab-item" data-term="arrive"><span class="v-word">arrive</span><span class="v-ipa">/əˈraɪv/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="move"><span class="v-word">move</span><span class="v-ipa">/muːv/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="rent"><span class="v-word">rent</span><span class="v-ipa">/rent/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="start"><span class="v-word">start</span><span class="v-ipa">/stɑːt/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="work"><span class="v-word">work</span><span class="v-ipa">/wɜːk/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="study"><span class="v-word">study</span><span class="v-ipa">/ˈstʌdi/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="travel"><span class="v-word">travel</span><span class="v-ipa">/ˈtrævl/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="visit"><span class="v-word">visit</span><span class="v-ipa">/ˈvɪzɪt/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="call"><span class="v-word">call</span><span class="v-ipa">/kɔːl/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="cook"><span class="v-word">cook</span><span class="v-ipa">/kʊk/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="clean"><span class="v-word">clean</span><span class="v-ipa">/kliːn/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="practise"><span class="v-word">practise</span><span class="v-ipa">/ˈpræktɪs/</span><span aria-hidden="true">🔊</span></button>
+        </div>
+        <h3>Useful words and phrases</h3>
+        <div class="vocab-list">
+          <button type="button" class="vocab-item" data-term="apartment"><span class="v-word">apartment</span><span class="v-ipa">/əˈpɑːtmənt/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="flat"><span class="v-word">flat</span><span class="v-ipa">/flæt/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="colleague"><span class="v-word">colleague</span><span class="v-ipa">/ˈkɒliːɡ/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="neighbour"><span class="v-word">neighbour</span><span class="v-ipa">/ˈneɪbə/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="nurse"><span class="v-word">nurse</span><span class="v-ipa">/nɜːs/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="postcard"><span class="v-word">postcard</span><span class="v-ipa">/ˈpəʊstkɑːd/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="museum"><span class="v-word">museum</span><span class="v-ipa">/mjuˈziːəm/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="guest"><span class="v-word">guest</span><span class="v-ipa">/ɡest/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="at first"><span class="v-word">at first</span><span class="v-ipa">/ət ˈfɜːst/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="make friends"><span class="v-word">make friends</span><span class="v-ipa">/meɪk frendz/</span><span aria-hidden="true">🔊</span></button>
+          <button type="button" class="vocab-item" data-term="work long hours"><span class="v-word">work long hours</span><span class="v-ipa">/wɜːk lɒŋ ˈaʊəz/</span><span aria-hidden="true">🔊</span></button>
+        </div>
+      </div>
+      <div id="drawer-grammar" hidden>
+        <h3>Past Simple (regular verbs)</h3>
+        <p><strong>Use:</strong> finished actions at a specific past time — <em>yesterday, last week, in 2021, three years ago</em>.</p>
+        <table class="gtable">
+          <tbody>
+            <tr><td><strong>+</strong></td><td>verb + <strong>-ed</strong></td><td>She <strong>arrived</strong> in March.</td></tr>
+            <tr><td><strong>−</strong></td><td><strong>didn’t</strong> + base verb</td><td>I <strong>didn’t work</strong> on Sunday.</td></tr>
+            <tr><td><strong>?</strong></td><td><strong>Did</strong> + person + base verb?</td><td><strong>Did</strong> you <strong>call</strong>? — Yes, I did.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Spelling:</strong> +ed (worked) · -e → +d (arrived) · consonant+y → -ied (studied) · double consonant (planned; BrE travelled).</p>
+        <p><strong>Pronunciation of -ed:</strong></p>
+        <p class="chipline">
+          <span class="vchip">/t/ worked <button type="button" class="say-btn" data-say="worked">🔊</button></span>
+          <span class="vchip">/d/ cleaned <button type="button" class="say-btn" data-say="cleaned">🔊</button></span>
+          <span class="vchip">/ɪd/ started <button type="button" class="say-btn" data-say="started">🔊</button></span>
+        </p>
+        <p class="hint">/ɪd/ only after the sounds t or d. Full explanation: Stage 1 → “Grammar” card.</p>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ SHARED SUPPORT CARD ============ -->
+<div id="support-overlay" class="overlay" hidden>
+  <div class="support-card" role="dialog" aria-modal="true" aria-labelledby="sc-word">
+    <button type="button" class="icon-btn sc-close-btn" id="sc-close" aria-label="Close word card">✕</button>
+    <h3 id="sc-word"></h3>
+    <p class="sc-ipa-row"><span id="sc-ipa" class="sc-ipa"></span> <button type="button" class="btn small" id="sc-say" data-say="">🔊 Say it</button></p>
+    <p id="sc-pos" class="sc-pos"></p>
+    <p id="sc-def" class="sc-def"></p>
+    <div id="sc-ex" class="sc-ex"></div>
+    <button type="button" class="btn small ghost" id="sc-trans-toggle" aria-expanded="false" aria-controls="sc-trans">View translation</button>
+    <p id="sc-trans" class="sc-trans" lang="ru" hidden></p>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+              <script>
+                              // script.js
+'use strict';
+/* script.js — "A New Life in the USA" · Past Simple (regular verbs) · interactive ESL lesson */
+
+/* ================= support-card data (TERMS) ================= */
+const TERMS = {
+  arrive:  { hw:'arrive', ipa:'/əˈraɪv/', pos:'verb', def:'to reach a place, to get to a place', ex:['Our plane arrived in the evening.','We usually arrive at work before nine.'], ru:'приезжать, прибывать' },
+  move:    { hw:'move', ipa:'/muːv/', pos:'verb', def:'to start living or working in a new place', ex:['They moved to Boston three years ago.','We move house quite often.'], ru:'переезжать' },
+  rent:    { hw:'rent', ipa:'/rent/', pos:'verb', def:'to pay money every month to live in a flat or house that is not yours', ex:['I rent a small apartment near the station.','They rented a car for the weekend.'], ru:'снимать, арендовать (жильё, машину)' },
+  start:   { hw:'start', ipa:'/stɑːt/', pos:'verb', def:'to begin something', ex:['I start work at nine o’clock.','She started a new job in March.'], ru:'начинать' },
+  work:    { hw:'work', ipa:'/wɜːk/', pos:'verb', def:'to do a job, to spend time doing a job', ex:['He works in a hospital.','I worked late on Friday.'], ru:'работать' },
+  study:   { hw:'study', ipa:'/ˈstʌdi/', pos:'verb', def:'to spend time learning about a subject', ex:['I study English twice a week.','They studied the map for ten minutes.'], ru:'учиться, изучать' },
+  travel:  { hw:'travel', ipa:'/ˈtrævl/', pos:'verb', def:'to go on a journey, usually to a place that is far away', ex:['We travel to work by train.','She travelled to New York last summer.'], ru:'путешествовать' },
+  visit:   { hw:'visit', ipa:'/ˈvɪzɪt/', pos:'verb', def:'to go to see a person or a place', ex:['We often visit our friends at the weekend.','He visited the museum on Sunday.'], ru:'посещать, навещать' },
+  call:    { hw:'call', ipa:'/kɔːl/', pos:'verb', def:'to telephone somebody', ex:['I call my mum every Sunday.','He called a taxi.'], ru:'звонить (по телефону)' },
+  cook:    { hw:'cook', ipa:'/kʊk/', pos:'verb', def:'to prepare food, to make a meal', ex:['My husband cooks dinner on Fridays.','She cooked soup for her neighbours.'], ru:'готовить (еду)' },
+  clean:   { hw:'clean', ipa:'/kliːn/', pos:'verb', def:'to remove dirt from a place or thing', ex:['I clean the kitchen every evening.','We cleaned the whole flat on Saturday.'], ru:'убирать, чистить' },
+  practise:{ hw:'practise', ipa:'/ˈpræktɪs/', pos:'verb', def:'to do something many times to get better at it (British spelling; American English: practice)', ex:['She practises the guitar every day.','I practised the dialogue with my teacher.'], ru:'практиковаться, тренироваться' },
+  apartment:{ hw:'apartment', ipa:'/əˈpɑːtmənt/', pos:'noun', def:'a set of rooms where people live, inside a bigger building (American English; British English: flat)', ex:['They rent a small apartment near the park.'], ru:'квартира' },
+  flat:    { hw:'flat', ipa:'/flæt/', pos:'noun', def:'a set of rooms where people live, inside a bigger building (British English; American English: apartment)', ex:['We cleaned the flat on Saturday.'], ru:'квартира' },
+  colleague:{ hw:'colleague', ipa:'/ˈkɒliːɡ/', pos:'noun', def:'a person you work with', ex:['My new colleagues are very friendly.'], ru:'коллега' },
+  neighbour:{ hw:'neighbour', ipa:'/ˈneɪbə/', pos:'noun', def:'a person who lives next to you or near you', ex:['Our neighbours cooked dinner for us.'], ru:'сосед' },
+  nurse:   { hw:'nurse', ipa:'/nɜːs/', pos:'noun', def:'a person whose job is to look after sick people, usually in a hospital', ex:['Marina is a nurse. She works in a hospital.'], ru:'медсестра; медбрат' },
+  postcard:{ hw:'postcard', ipa:'/ˈpəʊstkɑːd/', pos:'noun', def:'a card with a picture that you send by post with a short message', ex:['Anna wrote a postcard to her mum.'], ru:'открытка' },
+  museum:  { hw:'museum', ipa:'/mjuːˈziːəm/', pos:'noun', def:'a building where you can see old, rare or interesting objects', ex:['We visited a museum of modern art.'], ru:'музей' },
+  guest:   { hw:'guest', ipa:'/ɡest/', pos:'noun', def:'a person you invite to your home, or a person who speaks in a radio or TV programme', ex:['Today our guest is Marina.'], ru:'гость' },
+  'at first':{ hw:'at first', ipa:'/ət ˈfɜːst/', pos:'phrase', def:'in the beginning, before other things happened', ex:['At first it was difficult, but then I liked my job.'], ru:'сначала, поначалу' },
+  'make friends':{ hw:'make friends', ipa:'/meɪk frendz/', pos:'phrase', def:'to meet new people and become friendly with them', ex:['Food is a great way to make friends.'], ru:'заводить друзей' },
+  'work long hours':{ hw:'work long hours', ipa:'/wɜːk lɒŋ ˈaʊəz/', pos:'phrase', def:'to work many hours every day', ex:['I worked long hours in my first month.'], ru:'работать подолгу, много часов' }
+};
+window.TERMS = TERMS;
+
+/* ================= helpers ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+/* ================= storage (with memory fallback) ================= */
+let memoryStore = null;
+const LS_KEY = 'anlu-progress-v1';
+function storageGet(k){
+  try { return window.localStorage.getItem(k); }
+  catch(e){ return (memoryStore && Object.prototype.hasOwnProperty.call(memoryStore,k)) ? memoryStore[k] : null; }
+}
+function storageSet(k,v){
+  try { window.localStorage.setItem(k,v); }
+  catch(e){ memoryStore = memoryStore || {}; memoryStore[k] = v; }
+}
+function defaultState(){ return { screen:'screen-intro', visited:['screen-intro'], sound:true, acts:{}, notes:{}, checks:{} }; }
+let state = defaultState();
+try {
+  const raw = storageGet(LS_KEY);
+  if(raw){ state = Object.assign(defaultState(), JSON.parse(raw)); }
+} catch(e){ state = defaultState(); }
+function save(){ storageSet(LS_KEY, JSON.stringify(state)); }
+function getItemState(actId, itemId){
+  if(!state.acts[actId]) state.acts[actId] = {};
+  if(!state.acts[actId][itemId]) state.acts[actId][itemId] = { at:0, st:'open', ans:null, raw:null };
+  return state.acts[actId][itemId];
+}
+
+/* ================= toast ================= */
+let toastTimer = null;
+function setTransientMessage(msg){
+  const t = $('#toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ t.hidden = true; }, 4000);
+}
+
+/* ================= feedback sounds (synthesised — no media files) ================= */
+let actx = null;
+function ensureAudioCtx(){
+  if(!actx){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(AC){ try { actx = new AC(); } catch(e){ actx = null; } }
+  }
+  if(actx && actx.state === 'suspended'){ actx.resume().catch(()=>{}); }
+  return actx;
+}
+function tone(freq, start, dur, type, vol){
+  type = type || 'sine'; vol = vol || 0.06;
+  const ctx = ensureAudioCtx();
+  if(!ctx) return;
+  const t0 = ctx.currentTime + start;
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t0); o.stop(t0 + dur + 0.05);
+}
+function playTone(kind){
+  if(!state.sound) return;
+  ensureAudioCtx();
+  if(kind === 'correct'){ tone(523.25, 0, 0.12); tone(783.99, 0.10, 0.18); }
+  else { tone(196, 0, 0.22, 'triangle', 0.05); }
+}
+
+/* ================= text-to-speech (browser voice, en-GB requested) ================= */
+let cachedVoices = [];
+function loadVoices(){ if('speechSynthesis' in window){ cachedVoices = window.speechSynthesis.getVoices() || []; } }
+if('speechSynthesis' in window){ loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+let ttsActive = false;
+function getTtsButtons(){ return $$('[data-tts-transcript]'); }
+function updateTtsButtons(){
+  getTtsButtons().forEach(b=>{ b.textContent = ttsActive ? '⏹ Stop reading' : b.dataset.label; });
+}
+function speak(text){
+  if(!text) return false;
+  if(!('speechSynthesis' in window)){ setTransientMessage('Device voice is not available in this browser.'); return false; }
+  loadVoices();
+  const gb = cachedVoices.find(v=>/^en[-_]GB/i.test(v.lang)) || cachedVoices.find(v=>/^en/i.test(v.lang));
+  const u = new SpeechSynthesisUtterance(text);
+  if(gb){ u.voice = gb; u.lang = gb.lang; } else { u.lang = 'en-GB'; }
+  u.rate = 0.9;
+  u.onend = function(){ ttsActive = false; updateTtsButtons(); };
+  u.onerror = function(){ ttsActive = false; updateTtsButtons(); };
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+  ttsActive = true;
+  updateTtsButtons();
+  return true;
+}
+function stopSpeak(){
+  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  ttsActive = false;
+  updateTtsButtons();
+}
+
+/* ================= item / activity feedback helpers ================= */
+function setFb(item, text, kind){
+  const fb = $('.item-feedback', item);
+  if(fb){ fb.textContent = text || ''; fb.className = 'item-feedback' + (kind ? ' fb-' + kind : ''); }
+}
+function setActFb(act, text, kind){
+  const fb = $('.act-feedback', act);
+  if(fb){ fb.textContent = text || ''; fb.className = 'act-feedback' + (kind ? ' fb-' + kind : ''); }
+}
+function lockItem(item){
+  item.classList.add('item-locked');
+  $$('.opt', item).forEach(o=>{ o.disabled = true; });
+}
+function updateSummary(act){
+  const actId = act.dataset.act;
+  const type = act.dataset.type;
+  let total = 0;
+  if(type === 'match'){ total = $$('.chip', act).length; }
+  else { total = $$('.item', act).length; }
+  const items = state.acts[actId] || {};
+  let correct = 0, shown = 0;
+  Object.keys(items).forEach(k=>{
+    const s = items[k];
+    if(s.st === 'correct') correct++;
+    if(s.st === 'revealed') shown++;
+  });
+  const sum = $('.act-summary', act);
+  if(!sum) return;
+  if(total > 0 && correct + shown >= total){
+    sum.textContent = correct + ' answered correctly · ' + shown + ' answers shown.';
+    sum.hidden = false;
+    act.classList.add('act-complete');
+  } else {
+    sum.textContent = '';
+    sum.hidden = true;
+    act.classList.remove('act-complete');
+  }
+}
+
+/* ================= choice engine ================= */
+function handleChoice(act, item, opt){
+  const actId = act.dataset.act;
+  const itemId = item.dataset.item;
+  const s = getItemState(actId, itemId);
+  if(s.st !== 'open') return;
+  const opts = $$('.opt', item);
+  const idx = opts.indexOf(opt);
+  const correct = Number(item.dataset.answer);
+  if(idx === correct){
+    s.st = 'correct'; s.ans = idx;
+    opt.classList.add('opt-correct');
+    lockItem(item);
+    setFb(item, 'Correct!', 'ok');
+    playTone('correct');
+  } else {
+    s.at++;
+    opt.classList.add('opt-wrong');
+    playTone('error');
+    if(s.at >= 2){
+      s.st = 'revealed'; s.ans = correct;
+      if(opts[correct]) opts[correct].classList.add('opt-revealed');
+      lockItem(item);
+      setFb(item, 'Answer shown.', 'shown');
+    } else {
+      setFb(item, 'Not quite — try again.', 'bad');
+      item.classList.remove('item-shake');
+      void item.offsetWidth;
+      item.classList.add('item-shake');
+    }
+  }
+  save();
+  updateSummary(act);
+}
+
+/* ================= typing engine ================= */
+function normalise(v){
+  return (v || '').toLowerCase().trim().replace(/\s+/g, ' ').replace(/[.!?,;:]+$/, '');
+}
+function handleType(form){
+  const item = form;
+  const act = item.closest('[data-act]');
+  if(!act) return;
+  const actId = act.dataset.act;
+  const itemId = item.dataset.item;
+  const s = getItemState(actId, itemId);
+  const input = $('input[type="text"]', item);
+  if(s.st !== 'open') return;
+  const val = normalise(input.value);
+  if(!val){ setFb(item, 'Type your answer, then press Enter.', 'bad'); return; }
+  const answers = item.dataset.answers.split('|').map(normalise);
+  if(answers.indexOf(val) > -1){
+    s.st = 'correct'; s.ans = val; s.raw = input.value;
+    input.classList.add('input-correct');
+    input.readOnly = true;
+    setFb(item, 'Correct!', 'ok');
+    playTone('correct');
+  } else {
+    s.at++;
+    playTone('error');
+    if(s.at >= 2){
+      s.st = 'revealed'; s.ans = answers[0];
+      input.value = answers[0];
+      input.classList.add('input-revealed');
+      input.readOnly = true;
+      setFb(item, 'Answer shown.', 'shown');
+    } else {
+      setFb(item, 'Check the spelling and try again.', 'bad');
+      input.classList.remove('input-shake');
+      void input.offsetWidth;
+      input.classList.add('input-shake');
+    }
+  }
+  save();
+  updateSummary(act);
+}
+
+/* ================= matching engine (drag & drop + select-then-select) ================= */
+let selectedChip = null;
+function clearSelection(){
+  if(selectedChip){
+    selectedChip.classList.remove('chip-selected');
+    selectedChip.setAttribute('aria-pressed', 'false');
+  }
+  selectedChip = null;
+}
+function selectChip(chip){
+  if(selectedChip === chip){ clearSelection(); return; }
+  clearSelection();
+  selectedChip = chip;
+  chip.classList.add('chip-selected');
+  chip.setAttribute('aria-pressed', 'true');
+}
+function attachChip(chip, slotEl, cls){
+  const dz = $('.dropzone', slotEl) || slotEl;
+  dz.appendChild(chip);
+  chip.classList.add('placed', cls, 'locked');
+  chip.setAttribute('draggable', 'false');
+  chip.setAttribute('aria-pressed', 'false');
+}
+function placeMatchWord(act, word, slotEl){
+  const actId = act.dataset.act;
+  let pairs = {};
+  try { pairs = JSON.parse(act.dataset.pairs); } catch(e){ return; }
+  const s = getItemState(actId, word);
+  if(s.st !== 'open'){ clearSelection(); return; }
+  if($('.dropzone .chip', slotEl)){ setActFb(act, 'This box already has a verb.', 'bad'); return; }
+  const chip = $('.match-bank .chip[data-word="' + word + '"]', act);
+  if(!chip) return;
+  if(pairs[word] === slotEl.dataset.slot){
+    s.st = 'correct'; s.ans = slotEl.dataset.slot;
+    attachChip(chip, slotEl, 'placed-correct');
+    setActFb(act, 'Yes! “' + word + '” — correct.', 'ok');
+    playTone('correct');
+  } else {
+    s.at++;
+    playTone('error');
+    slotEl.classList.add('slot-wrong');
+    setTimeout(()=>{ slotEl.classList.remove('slot-wrong'); }, 600);
+    if(s.at >= 2){
+      s.st = 'revealed'; s.ans = pairs[word];
+      const correctSlot = $('.match-slot[data-slot="' + pairs[word] + '"]', act);
+      if(correctSlot && !$('.dropzone .chip', correctSlot)){
+        attachChip(chip, correctSlot, 'placed-revealed');
+      }
+      setActFb(act, 'Answer shown: “' + word + '” goes with another picture.', 'shown');
+    } else {
+      setActFb(act, 'Not this one — try again.', 'bad');
+    }
+  }
+  clearSelection();
+  save();
+  updateSummary(act);
+}
+
+/* ================= reset ================= */
+function resetActivity(actId){
+  const act = $('[data-act="' + actId + '"]');
+  if(!act) return;
+  state.acts[actId] = {};
+  const type = act.dataset.type;
+  if(type === 'choice'){
+    $$('.item', act).forEach(item=>{
+      item.classList.remove('item-locked', 'item-shake');
+      $$('.opt', item).forEach(o=>{ o.disabled = false; o.classList.remove('opt-correct', 'opt-wrong', 'opt-revealed'); });
+      setFb(item, '', '');
+    });
+  }
+  if(type === 'type'){
+    $$('.item', act).forEach(item=>{
+      const input = $('input[type="text"]', item);
+      if(input){
+        input.value = ''; input.readOnly = false;
+        input.classList.remove('input-correct', 'input-revealed', 'input-shake');
+      }
+      setFb(item, '', '');
+    });
+  }
+  if(type === 'match'){
+    const bank = $('.match-bank', act);
+    $$('.chip', act).forEach(chip=>{
+      chip.classList.remove('placed', 'placed-correct', 'placed-revealed', 'locked', 'chip-selected');
+      chip.setAttribute('draggable', 'true');
+      chip.setAttribute('aria-pressed', 'false');
+      if(bank) bank.appendChild(chip);
+    });
+    selectedChip = null;
+  }
+  setActFb(act, '', '');
+  updateSummary(act);
+  save();
+}
+
+/* ================= restore ================= */
+function restoreActivity(act){
+  const actId = act.dataset.act;
+  const data = state.acts[actId];
+  if(data){
+    const type = act.dataset.type;
+    Object.keys(data).forEach(id=>{
+      const s = data[id];
+      if(type === 'choice'){
+        const item = $('.item[data-item="' + id + '"]', act);
+        if(!item) return;
+        const opts = $$('.opt', item);
+        if(s.st === 'correct' || s.st === 'revealed'){
+          if(opts[s.ans]) opts[s.ans].classList.add(s.st === 'correct' ? 'opt-correct' : 'opt-revealed');
+          lockItem(item);
+          setFb(item, s.st === 'correct' ? 'Correct!' : 'Answer shown.', s.st === 'correct' ? 'ok' : 'shown');
+        }
+      } else if(type === 'type'){
+        const item = $('.item[data-item="' + id + '"]', act);
+        if(!item) return;
+        const input = $('input[type="text"]', item);
+        if(!input) return;
+        if(s.st === 'correct'){
+          if(s.raw) input.value = s.raw; else if(s.ans) input.value = s.ans;
+          input.classList.add('input-correct');
+          input.readOnly = true;
+          setFb(item, 'Correct!', 'ok');
+        } else if(s.st === 'revealed'){
+          input.value = s.ans || '';
+          input.classList.add('input-revealed');
+          input.readOnly = true;
+          setFb(item, 'Answer shown.', 'shown');
+        }
+      } else if(type === 'match'){
+        if((s.st === 'correct' || s.st === 'revealed') && s.ans){
+          const chip = $('.chip[data-word="' + id + '"]', act);
+          const slot = $('.match-slot[data-slot="' + s.ans + '"]', act);
+          if(chip && slot) attachChip(chip, slot, s.st === 'correct' ? 'placed-correct' : 'placed-revealed');
+        }
+      }
+    });
+  }
+  updateSummary(act);
+}
+
+/* ================= navigation ================= */
+const SCREENS = [
+  { id:'screen-intro',          label:'Start',        time:'≈4 min'  },
+  { id:'screen-warmup',         label:'Warm-up',      time:'≈7 min'  },
+  { id:'screen-vocab-match',    label:'Vocabulary 1', time:'≈8 min'  },
+  { id:'screen-vocab-context',  label:'Vocabulary 2', time:'≈6 min'  },
+  { id:'screen-grammar',        label:'Grammar',      time:'≈10 min' },
+  { id:'screen-practice-ed',    label:'Practice 1',   time:'≈7 min'  },
+  { id:'screen-practice-negq',  label:'Practice 2',   time:'≈6 min'  },
+  { id:'screen-listening',      label:'Listening',    time:'≈8 min'  },
+  { id:'screen-speaking',       label:'Speaking',     time:'≈9 min'  },
+  { id:'screen-review',         label:'Review',       time:'≈5 min'  },
+  { id:'screen-homework',       label:'Homework',     time:'≈3 min'  }
+];
+function buildStageNav(){
+  const nav = $('#stagenav');
+  if(!nav) return;
+  nav.innerHTML = '';
+  SCREENS.forEach((sc, i)=>{
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'stagechip';
+    b.dataset.go = sc.id;
+    b.title = sc.label + ' · ' + sc.time;
+    b.innerHTML = '<span class="stagechip-n">' + (i + 1) + '</span>' +
+                  '<span class="stagechip-label">' + sc.label + '</span>' +
+                  '<span class="stagechip-time">' + sc.time + '</span>';
+    nav.appendChild(b);
+  });
+}
+function goTo(id){
+  const idx = SCREENS.findIndex(s => s.id === id);
+  if(idx < 0) return;
+  $$('.screen').forEach(s=>{ s.hidden = (s.id !== id); });
+  state.screen = id;
+  if(state.visited.indexOf(id) < 0) state.visited.push(id);
+  $$('.stagechip').forEach(c=>{
+    const on = (c.dataset.go === id);
+    c.classList.toggle('stagechip-active', on);
+    if(on){ c.setAttribute('aria-current', 'step'); } else { c.removeAttribute('aria-current'); }
+    if(on && c.scrollIntoView){ try { c.scrollIntoView({ inline:'nearest', block:'nearest' }); } catch(e){} }
+  });
+  const pct = Math.round(state.visited.length / SCREENS.length * 100);
+  const fill = $('#progress-fill'); if(fill) fill.style.width = pct + '%';
+  const lbl = $('#progress-label');
+  if(lbl) lbl.textContent = 'Stage ' + (idx + 1) + ' of ' + SCREENS.length + ' · ' + state.visited.length + '/' + SCREENS.length + ' visited';
+  const prev = $('#btn-prev'), next = $('#btn-next'), bnl = $('#bottomnav-label');
+  if(prev) prev.disabled = (idx === 0);
+  if(next) next.disabled = (idx === SCREENS.length - 1);
+  if(bnl) bnl.textContent = SCREENS[idx].label + ' · ' + SCREENS[idx].time;
+  try { window.scrollTo({ top:0, behavior:'auto' }); } catch(e){ window.scrollTo(0,0); }
+  save();
+}
+
+/* ================= references drawer ================= */
+let drawerOpener = null;
+function openDrawer(tab){
+  drawerOpener = document.activeElement;
+  const d = $('#ref-drawer');
+  if(!d) return;
+  d.hidden = false;
+  document.body.classList.add('no-scroll');
+  switchTab(tab || 'vocab');
+  const c = $('#drawer-close'); if(c) c.focus();
+}
+function closeDrawer(){
+  const d = $('#ref-drawer');
+  if(!d) return;
+  d.hidden = true;
+  const so = $('#support-overlay');
+  if(!so || so.hidden) document.body.classList.remove('no-scroll');
+  if(drawerOpener && drawerOpener.focus) drawerOpener.focus();
+}
+function switchTab(tab){
+  $$('.drawer-tab').forEach(t=>{
+    const on = (t.dataset.tab === tab);
+    t.classList.toggle('tab-active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const dv = $('#drawer-vocab'), dg = $('#drawer-grammar');
+  if(dv) dv.hidden = (tab !== 'vocab');
+  if(dg) dg.hidden = (tab !== 'grammar');
+}
+
+/* ================= support card ================= */
+let cardOpener = null;
+function openSupport(termKey){
+  const t = window.TERMS ? window.TERMS[termKey] : null;
+  if(!t) return;
+  cardOpener = document.activeElement;
+  $('#sc-word').textContent = t.hw;
+  $('#sc-ipa').textContent = t.ipa;
+  $('#sc-pos').textContent = t.pos;
+  $('#sc-def').textContent = t.def;
+  const exBox = $('#sc-ex');
+  exBox.innerHTML = '';
+  const ul = document.createElement('ul');
+  t.ex.forEach(s=>{ const li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
+  exBox.appendChild(ul);
+  $('#sc-trans').textContent = t.ru;
+  $('#sc-trans').hidden = true;
+  const tt = $('#sc-trans-toggle');
+  tt.textContent = 'View translation';
+  tt.setAttribute('aria-expanded', 'false');
+  $('#sc-say').dataset.say = t.hw;
+  $('#support-overlay').hidden = false;
+  document.body.classList.add('no-scroll');
+  $('#sc-close').focus();
+}
+function closeSupport(){
+  $('#support-overlay').hidden = true;
+  const d = $('#ref-drawer');
+  if(!d || d.hidden) document.body.classList.remove('no-scroll');
+  if(cardOpener && cardOpener.focus) cardOpener.focus();
+}
+
+/* ================= media fallbacks ================= */
+function initImageFallbacks(){
+  $$('img[data-asset]').forEach(img=>{
+    const fail = ()=>{
+      if(img.dataset.failed === '1') return;
+      img.dataset.failed = '1';
+      img.style.display = 'none';
+      const wrap = img.closest('.imgwrap') || img.parentElement;
+      const d = document.createElement('div');
+      d.className = 'img-fallback';
+      d.setAttribute('role', 'img');
+      d.setAttribute('aria-label', img.alt || '');
+      d.innerHTML = '<span class="img-fallback-id">' + img.dataset.asset + '</span>' +
+                    '<span class="img-fallback-desc">' + (img.dataset.desc || img.alt || 'Illustration') + '</span>' +
+                    '<span class="img-fallback-path">Image pending — save the file as <code>' + img.getAttribute('src') + '</code></span>';
+      wrap.appendChild(d);
+    };
+    img.addEventListener('error', fail);
+    if(img.complete && img.naturalWidth === 0) fail();
+  });
+}
+function initAudioFallback(){
+  const audio = $('#aud-01');
+  if(!audio) return;
+  const fail = ()=>{
+    const fb = $('#audio-fallback');
+    if(fb) fb.hidden = false;
+    audio.style.display = 'none';
+    audio.hidden = true;
+  };
+  audio.addEventListener('error', fail);
+  const src = audio.querySelector('source');
+  if(src) src.addEventListener('error', fail);
+}
+
+/* ================= global click delegation ================= */
+document.addEventListener('click', function(e){
+  const sayBtn = e.target.closest('[data-say]');
+  if(sayBtn){ if(sayBtn.dataset.say) speak(sayBtn.dataset.say); return; }
+
+  const go = e.target.closest('[data-go]');
+  if(go){ goTo(go.dataset.go); return; }
+
+  const odb = e.target.closest('[data-open-drawer]');
+  if(odb){ openDrawer(odb.dataset.openDrawer); return; }
+
+  const opt = e.target.closest('.opt');
+  if(opt){
+    if(opt.disabled) return;
+    const item = opt.closest('.item');
+    const act = item ? item.closest('[data-act]') : null;
+    if(act) handleChoice(act, item, opt);
+    return;
+  }
+
+  const chip = e.target.closest('.chip');
+  if(chip){
+    if(chip.classList.contains('locked')) return;
+    if(chip.closest('.dropzone')) return;
+    selectChip(chip);
+    return;
+  }
+
+  const slot = e.target.closest('.match-slot');
+  if(slot){
+    if(selectedChip){
+      const act = slot.closest('[data-act]');
+      if(act) placeMatchWord(act, selectedChip.dataset.word, slot);
+    }
+    return;
+  }
+
+  const term = e.target.closest('.term, .vocab-item');
+  if(term){ openSupport(term.dataset.term); return; }
+
+  const rst = e.target.closest('[data-reset-for]');
+  if(rst){ resetActivity(rst.dataset.resetFor); return; }
+});
+
+/* drag & drop */
+document.addEventListener('dragstart', function(e){
+  const chip = e.target.closest('.chip');
+  if(chip && !chip.classList.contains('locked') && e.dataTransfer){
+    e.dataTransfer.setData('text/plain', chip.dataset.word);
+    chip.classList.add('dragging');
+  }
+});
+document.addEventListener('dragend', function(e){
+  const chip = e.target.closest('.chip');
+  if(chip) chip.classList.remove('dragging');
+});
+document.addEventListener('dragover', function(e){
+  const slot = e.target.closest('.match-slot');
+  if(slot){ e.preventDefault(); slot.classList.add('slot-over'); }
+});
+document.addEventListener('dragleave', function(e){
+  const slot = e.target.closest('.match-slot');
+  if(slot) slot.classList.remove('slot-over');
+});
+document.addEventListener('drop', function(e){
+  const slot = e.target.closest('.match-slot');
+  if(slot){
+    e.preventDefault();
+    slot.classList.remove('slot-over');
+    if(!e.dataTransfer) return;
+    const word = e.dataTransfer.getData('text/plain');
+    if(word){
+      const act = slot.closest('[data-act]');
+      if(act) placeMatchWord(act, word, slot);
+    }
+  }
+});
+
+/* typing submit (Enter or ➜ button) */
+document.addEventListener('submit', function(e){
+  const form = e.target.closest('form.type-item');
+  if(form){ e.preventDefault(); handleType(form); }
+});
+
+/* keyboard */
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    const so = $('#support-overlay');
+    const dr = $('#ref-drawer');
+    if(so && !so.hidden){ closeSupport(); return; }
+    if(dr && !dr.hidden){ closeDrawer(); return; }
+    clearSelection();
+  }
+});
+
+/* ================= one-off bindings on load ================= */
+document.addEventListener('DOMContentLoaded', function(){
+  /* stage nav + bottom nav */
+  buildStageNav();
+  const prev = $('#btn-prev'), next = $('#btn-next');
+  if(prev) prev.addEventListener('click', function(){
+    const idx = SCREENS.findIndex(s=>s.id===state.screen);
+    if(idx > 0) goTo(SCREENS[idx-1].id);
+  });
+  if(next) next.addEventListener('click', function(){
+    const idx = SCREENS.findIndex(s=>s.id===state.screen);
+    if(idx > -1 && idx < SCREENS.length-1) goTo(SCREENS[idx+1].id);
+  });
+
+  /* sound toggle */
+  const snd = $('#btn-sound');
+  function paintSound(){
+    if(!snd) return;
+    snd.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
+    snd.innerHTML = state.sound ? '🔊 <span>Sound on</span>' : '🔇 <span>Sound off</span>';
+  }
+  if(snd) snd.addEventListener('click', function(){
+    state.sound = !state.sound;
+    paintSound();
+    save();
+    if(state.sound){ ensureAudioCtx(); playTone('correct'); }
+  });
+  paintSound();
+
+  /* reference cards on Screen 1 (only one open at a time; re-click keeps it open) */
+  const cardV = $('#card-vocab'), cardG = $('#card-grammar');
+  function openRef(which){
+    const voc = $('#ref-vocab'), gra = $('#ref-grammar');
+    if(which === 'vocab'){
+      voc.hidden = false; gra.hidden = true;
+      cardV.classList.add('refcard-active'); cardG.classList.remove('refcard-active');
+      cardV.setAttribute('aria-expanded','true'); cardG.setAttribute('aria-expanded','false');
+    } else {
+      gra.hidden = false; voc.hidden = true;
+      cardG.classList.add('refcard-active'); cardV.classList.remove('refcard-active');
+      cardG.setAttribute('aria-expanded','true'); cardV.setAttribute('aria-expanded','false');
+    }
+  }
+  if(cardV) cardV.addEventListener('click', ()=>openRef('vocab'));
+  if(cardG) cardG.addEventListener('click', ()=>openRef('grammar'));
+
+  /* show full vocabulary list */
+  const bfl = $('#btn-full-list');
+  if(bfl) bfl.addEventListener('click', function(){
+    const more = $('#vocab-more');
+    if(more){ more.hidden = false; }
+    bfl.hidden = true;
+  });
+
+  /* drawer */
+  const dclose = $('#drawer-close');
+  if(dclose) dclose.addEventListener('click', closeDrawer);
+  const dover = $('.drawer-overlay');
+  if(dover) dover.addEventListener('click', closeDrawer);
+  $$('.drawer-tab').forEach(t=>{ t.addEventListener('click', ()=>switchTab(t.dataset.tab)); });
+
+  /* support card modal */
+  const scClose = $('#sc-close');
+  if(scClose) scClose.addEventListener('click', closeSupport);
+  const so = $('#support-overlay');
+  if(so) so.addEventListener('click', function(e){ if(e.target === so) closeSupport(); });
+  const scT = $('#sc-trans-toggle');
+  if(scT) scT.addEventListener('click', function(){
+    const p = $('#sc-trans');
+    p.hidden = !p.hidden;
+    scT.textContent = p.hidden ? 'View translation' : 'Hide translation';
+    scT.setAttribute('aria-expanded', p.hidden ? 'false' : 'true');
+  });
+
+  /* highlight past verbs toggle */
+  const hl = $('#btn-highlight');
+  if(hl) hl.addEventListener('click', function(){
+    const pc = $('#postcard');
+    const on = pc.classList.toggle('past-on');
+    hl.setAttribute('aria-pressed', on ? 'true' : 'false');
+    hl.textContent = on ? 'Hide the highlights' : 'Highlight the past verbs';
+  });
+
+  /* transcript toggle */
+  const tb = $('#btn-transcript');
+  if(tb) tb.addEventListener('click', function(){
+    const tr = $('#transcript');
+    tr.hidden = !tr.hidden;
+    tb.textContent = tr.hidden ? 'Show transcript' : 'Hide transcript';
+    tb.setAttribute('aria-expanded', tr.hidden ? 'false' : 'true');
+  });
+
+  /* TTS buttons that read the transcript (device voice alternative to AUD-01) */
+  getTtsButtons().forEach(b=>{
+    b.dataset.label = b.textContent;
+    b.addEventListener('click', function(){
+      if(ttsActive){ stopSpeak(); return; }
+      const tr = $('#transcript');
+      if(tr) speak(tr.innerText.replace(/\s+/g, ' ').trim());
+    });
+  });
+  updateTtsButtons();
+
+  /* homework model text toggle */
+  const mb = $('#btn-model');
+  if(mb) mb.addEventListener('click', function(){
+    const mt = $('#model-text');
+    mt.hidden = !mt.hidden;
+    mb.textContent = mt.hidden ? 'Show model text' : 'Hide model text';
+    mb.setAttribute('aria-expanded', mt.hidden ? 'false' : 'true');
+  });
+
+  /* notes (textareas) and checkboxes persistence */
+  $$('textarea[data-note]').forEach(t=>{
+    const k = t.dataset.note;
+    if(state.notes && state.notes[k] !== undefined) t.value = state.notes[k];
+    let timer = null;
+    t.addEventListener('input', function(){
+      clearTimeout(timer);
+      timer = setTimeout(function(){ state.notes[k] = t.value; save(); }, 300);
+    });
+  });
+  $$('input[data-check]').forEach(cb=>{
+    const k = cb.dataset.check;
+    if(state.checks && state.checks[k] !== undefined) cb.checked = !!state.checks[k];
+    cb.addEventListener('change', function(){ state.checks[k] = cb.checked; save(); });
+  });
+
+  /* media fallbacks */
+  initImageFallbacks();
+  initAudioFallback();
+
+  /* restore all graded activities */
+  $$('[data-act]').forEach(act=>restoreActivity(act));
+
+  /* go to saved screen */
+  const valid = SCREENS.some(s=>s.id===state.screen) ? state.screen : 'screen-intro';
+  goTo(valid);
+});
+
+
+              </script>
+                        </body>
+                        </html>
+                    

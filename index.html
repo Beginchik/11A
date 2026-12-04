@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 11A — A New Life in the USA (A1 · Adult)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/nunito@latest/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/nunito@latest/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/nunito@latest/latin-800.css">
+<style>
+:root{
+  --navy:#1e3a5f; --navy-d:#14293f; --sky:#eff6ff; --sky2:#dbeafe;
+  --amber:#f59e0b; --amber-l:#fef3c7; --coral:#ef4444; --ok:#16a34a; --ok-l:#dcfce7;
+  --bad:#dc2626; --bad-l:#fee2e2; --ink:#0f172a; --muted:#64748b;
+  --card:#ffffff; --line:#e2e8f0; --r:16px;
+  --sh:0 4px 14px rgba(15,23,42,.08); --sh2:0 8px 24px rgba(15,23,42,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);line-height:1.5;min-height:100vh;
+  background:
+    radial-gradient(1100px 560px at 88% -8%, rgba(245,158,11,.16), transparent 62%),
+    radial-gradient(900px 520px at -12% 18%, rgba(59,130,246,.13), transparent 60%),
+    radial-gradient(760px 520px at 52% 112%, rgba(16,185,129,.09), transparent 60%),
+    var(--sky);
+  background-attachment:fixed;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(30,58,95,.055) 1px, transparent 1px);background-size:22px 22px}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:8px}
+/* ---- custom scrollbars in lesson palette ---- */
+*{scrollbar-width:thin;scrollbar-color:#1e3a5f #e3ecf7}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:#e3ecf7}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#1e3a5f,#3b82f6);border-radius:8px;border:3px solid #e3ecf7}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#f59e0b,#ef4444)}
+/* ---------- HEADER ---------- */
+#topbar{position:fixed;top:0;left:0;right:0;height:64px;background:linear-gradient(100deg,var(--navy-d),var(--navy) 55%,#274b78);color:#fff;display:flex;align-items:center;gap:12px;padding:0 16px;z-index:60;box-shadow:var(--sh2)}
+#topbar .ttl{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#topbar .lvl{background:var(--amber);color:var(--navy-d);font-weight:800;font-size:11px;border-radius:99px;padding:3px 10px;white-space:nowrap}
+#hw-top{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(120deg,#f59e0b,#ef4444);color:#fff;font-weight:800;font-size:12px;border-radius:99px;padding:7px 13px;text-decoration:none;white-space:nowrap;animation:hwtop 2s ease-in-out infinite}
+#hw-top:hover{filter:brightness(1.1)}
+@keyframes hwtop{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.55)}50%{box-shadow:0 0 0 7px rgba(245,158,11,0)}}
+#starbox{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:800;color:#fde68a;white-space:nowrap}
+#starbox .st{transition:transform .3s}
+#starbox .st.pop{transform:scale(1.6)}
+.iconbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;width:42px;height:42px;font-size:19px;display:flex;align-items:center;justify-content:center}
+.iconbtn:hover{background:rgba(255,255,255,.25)}
+#progresswrap{position:fixed;top:64px;left:0;right:0;height:6px;background:#cbd5e1;z-index:59}
+#progressbar{height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#fbbf24,#ef4444,#f59e0b);background-size:220% 100%;animation:shimmer 3.2s linear infinite;transition:width .35s}
+@keyframes shimmer{to{background-position:-220% 0}}
+/* ---------- MENU ---------- */
+#menu{position:fixed;top:70px;right:12px;width:300px;max-height:75vh;overflow:auto;background:#fff;border-radius:var(--r);box-shadow:var(--sh2);z-index:70;padding:10px;display:none}
+#menu.open{display:block}
+#menu button{display:flex;width:100%;gap:10px;align-items:center;background:none;border:none;padding:10px;border-radius:10px;text-align:left;font-size:14px;font-weight:700;color:var(--ink)}
+#menu button:hover{background:var(--sky)}
+#menu button .n{background:var(--sky2);color:var(--navy);border-radius:8px;min-width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+#menu button.cur{background:var(--amber-l)}
+#menu .hwlink{display:flex;gap:10px;align-items:center;margin-top:6px;padding:11px 10px;border-radius:10px;background:linear-gradient(120deg,#f59e0b,#ef4444);color:#fff;font-weight:800;font-size:14px;text-decoration:none}
+/* ---------- LAYOUT ---------- */
+main{max-width:980px;margin:0 auto;padding:94px 16px 96px;position:relative;z-index:1}
+section.screen{display:none}
+section.screen.active{display:block;animation:fadein .35s}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+section.screen.active>.card,section.screen.active>.bigcards,section.screen.active>.overview,section.screen.active>.heroimg{animation:rise .5s both}
+section.screen.active>*:nth-child(4){animation-delay:.05s}
+section.screen.active>*:nth-child(5){animation-delay:.1s}
+section.screen.active>*:nth-child(6){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.stage-tag{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 14px;margin-bottom:10px}
+.stage-tag.amber{background:var(--amber);color:var(--navy-d)}
+.stage-tag.green{background:var(--ok)}
+.stage-tag.coral{background:var(--coral)}
+h2.sec{font-size:clamp(22px,3.4vw,30px);font-weight:800;color:var(--navy);margin-bottom:6px}
+p.lead{color:var(--muted);font-size:16px;margin-bottom:18px;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px;margin-bottom:16px}
+.heroimg{width:100%;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);background:#fff;margin-bottom:16px}
+.heroimg img,.heroimg svg{display:block;width:100%;height:auto}
+.svg-fallback svg{display:block;width:100%;height:auto}
+/* ---------- OVERVIEW / BOXES ---------- */
+.overview{background:linear-gradient(135deg,var(--amber-l),#fff 70%);border:2px solid var(--amber);border-radius:var(--r);padding:18px 20px;font-size:17px;margin-bottom:18px}
+.notebox{background:var(--sky);border-left:5px solid var(--navy);border-radius:10px;padding:12px 16px;font-size:15px;margin:12px 0}
+.useful{background:#f0fdf4;border:1px dashed #86efac;border-radius:12px;padding:14px 16px;margin:14px 0}
+.useful h4{color:#15803d;font-size:14px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.useful li{margin-left:18px;font-size:15px;font-weight:700}
+.teacherbadge{display:inline-flex;align-items:center;gap:6px;background:#ede9fe;color:#5b21b6;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:800;margin-left:8px;vertical-align:middle}
+/* ---------- BIG CARDS ---------- */
+.bigcards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.bigcard{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:22px;font-size:18px;font-weight:800;color:var(--navy);display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;transition:.2s;box-shadow:var(--sh);min-height:110px}
+.bigcard .ic{font-size:28px}
+.bigcard small{font-weight:700;color:var(--muted);font-size:13px}
+.bigcard:hover,.bigcard:focus-visible{border-color:var(--amber);transform:translateY(-2px);outline:none}
+.bigcard.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bigcard.sel small{color:#cbd5e1}
+.refpanel{display:none;margin-bottom:16px}
+.refpanel.open{display:block;animation:fadein .25s}
+.vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.vchip{background:var(--sky);border:2px solid var(--sky2);border-radius:12px;padding:12px 10px;font-weight:800;font-size:15px;color:var(--navy);text-align:center;transition:.15s}
+button.vchip:hover,button.vchip:focus-visible{background:var(--amber-l);border-color:var(--amber);outline:none}
+.vchip.hidden-item{display:none}
+.vlist.expanded .vchip.hidden-item{display:block}
+.linkbtn{background:none;border:none;color:var(--navy);font-weight:800;font-size:14px;text-decoration:underline;padding:8px}
+/* ---------- GRAMMAR REF ---------- */
+.gtable{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+.gtable th{background:var(--navy);color:#fff;padding:9px;text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.gtable td{border:1px solid var(--line);padding:9px 10px;background:#fff;vertical-align:top}
+.formula{background:var(--sky);border-radius:10px;padding:10px 14px;font-weight:800;margin:6px 0}
+.ed{color:var(--coral);font-weight:800}
+.aux{color:#7c3aed;font-weight:800}
+.spellbox{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.spellbox span{background:var(--amber-l);border:1px solid var(--amber);border-radius:8px;padding:5px 10px;font-size:14px;font-weight:700}
+/* ---------- CLICKABLE WORDS / SPEAK ---------- */
+.cw{color:#1d4ed8;border-bottom:2px dotted #93c5fd;cursor:pointer;font-weight:700}
+.cw:hover{background:#dbeafe;border-radius:4px}
+.spk{border:none;background:var(--sky2);color:var(--navy);border-radius:99px;min-width:38px;height:38px;padding:0 12px;font-size:16px;font-weight:800;display:inline-flex;align-items:center;gap:6px;transition:.15s;vertical-align:middle}
+.spk:hover{background:var(--amber);color:var(--navy-d)}
+.spk.slow{background:#fce7f3;color:#9d174d}
+/* ---------- QUIZ ---------- */
+.quiz .qitem{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.quiz .qtext{font-size:17px;font-weight:700;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--sky2);background:var(--sky);border-radius:12px;padding:10px 16px;font-size:15px;font-weight:800;color:var(--navy);transition:.15s;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--amber);background:var(--amber-l)}
+.opt.picked{background:var(--navy);border-color:var(--navy);color:#fff}
+.opt.correct{background:var(--ok-l);border-color:var(--ok);color:#14532d}
+.opt.wrong{animation:shake .4s;background:var(--bad-l);border-color:var(--bad);color:#7f1d1d}
+.opt.reveal{background:var(--ok-l);border-color:var(--ok);color:#14532d;opacity:.8}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;font-size:14px;font-weight:800;display:none}
+.fb.show{display:block}
+.fb.good{color:var(--ok)}
+.fb.tryagain{color:#b45309}
+.fb.revealmsg{color:#7c3aed}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .4s}
+.abar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.abar .score{font-weight:800;color:var(--muted);font-size:14px}
+.btn-reset{background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:800;font-size:13px;color:var(--muted)}
+.btn-reset:hover{border-color:var(--coral);color:var(--coral)}
+.btn-main{background:var(--navy);color:#fff;border:none;border-radius:12px;padding:12px 22px;font-weight:800;font-size:15px;box-shadow:var(--sh);transition:.15s}
+.btn-main:hover{background:var(--navy-d)}
+.btn-main:disabled{opacity:.5;cursor:default}
+.btn-amber{background:var(--amber);color:var(--navy-d)}
+.btn-amber:hover{background:#d97706;color:#fff}
+.done-msg{display:none;background:var(--ok-l);border:2px solid var(--ok);color:#14532d;border-radius:12px;padding:12px 16px;font-weight:800;margin-top:10px}
+.done-msg.show{display:block;animation:fadein .3s}
+/* ---------- MATCH ---------- */
+.matchwrap{display:grid;grid-template-columns:200px 1fr;gap:16px}
+.matchchips{display:flex;flex-direction:column;gap:8px}
+.mchip{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;padding:12px;font-weight:800;font-size:15px;text-align:center;transition:.15s;min-height:48px}
+.mchip.sel{background:var(--navy);color:#fff;transform:scale(1.04)}
+.mchip.used{opacity:.35;pointer-events:none;border-style:dashed;text-decoration:line-through}
+.mtargets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mtarget{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px;text-align:center;cursor:pointer;transition:.15s;position:relative;min-height:130px;display:flex;flex-direction:column;justify-content:space-between}
+.mtarget:hover{border-color:var(--amber)}
+.mtarget img{width:100%;height:96px;object-fit:contain;pointer-events:none;border-radius:8px}
+.mtarget .svg-fallback svg{width:100%;height:96px;pointer-events:none}
+.mtarget.over{border-color:var(--amber);background:var(--amber-l)}
+.mtarget.matched{border-color:var(--ok);background:var(--ok-l);cursor:default}
+.mtarget.revealed{border-color:#7c3aed;background:#f5f3ff}
+.mtarget .ans{display:none;font-weight:800;color:#14532d;background:#fff;border-radius:8px;padding:5px;margin-top:6px;font-size:14px}
+.mtarget.matched .ans,.mtarget.revealed .ans{display:block}
+.mtarget .tick{position:absolute;top:6px;right:8px;font-size:18px;display:none}
+.mtarget.matched .tick{display:block;color:var(--ok)}
+.ptarget{min-height:56px;font-weight:800;color:var(--navy);display:flex;align-items:center;justify-content:center;padding:14px}
+/* ---------- SCRAMBLE ---------- */
+.sc-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.sc-slots{min-height:56px;border:2px dashed var(--sky2);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;background:var(--sky)}
+.sc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.wchip{background:var(--amber-l);border:2px solid var(--amber);color:var(--navy-d);border-radius:10px;padding:9px 14px;font-weight:800;font-size:15px;min-height:44px;transition:.15s}
+.wchip:hover{transform:translateY(-2px)}
+.wchip.placed{opacity:.3;pointer-events:none}
+.wchip.inslot{background:#fff}
+.sc-row{display:flex;gap:8px}
+/* ---------- SORT BINS ---------- */
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.bin{border:2px dashed var(--muted);border-radius:14px;padding:12px;min-height:150px;background:#fff;transition:.15s}
+.bin.over{border-color:var(--amber);background:var(--amber-l)}
+.bin h4{text-align:center;color:var(--navy);font-size:20px;margin-bottom:2px}
+.bin .sub{text-align:center;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:8px}
+.bin .dropzone{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.bin .dropzone .wchip.ok{background:var(--ok-l);border-color:var(--ok);color:#14532d}
+.bin .dropzone .wchip.rev{background:#f5f3ff;border-color:#7c3aed}
+.sortchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--sh)}
+/* ---------- SOUND CARDS ---------- */
+.soundgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.soundcard{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px;text-align:center;box-shadow:var(--sh)}
+.soundcard .big{font-size:26px;font-weight:800;color:var(--navy)}
+.soundcard p{font-size:13px;color:var(--muted);font-weight:700;margin:6px 0 10px}
+/* ---------- READING ---------- */
+.email{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:20px;font-size:17px;line-height:1.8;box-shadow:var(--sh)}
+.email .meta{font-weight:800;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em}
+.chatbub{background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:16px;font-size:17px;line-height:1.8;box-shadow:var(--sh)}
+/* ---------- SPEAKING ---------- */
+.qcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--sh)}
+.qcard .qq{font-weight:800;font-size:16px}
+.qcard .starter{color:var(--muted);font-size:14px;font-weight:700;margin-top:4px}
+.promptchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.promptchips span{background:var(--sky2);color:var(--navy);font-weight:800;border-radius:99px;padding:7px 14px;font-size:14px}
+textarea{width:100%;min-height:120px;border:2px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:15px;resize:vertical}
+textarea:focus{outline:none;border-color:var(--amber)}
+.check li{list-style:none;display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;font-weight:700;font-size:15px}
+.check input{width:22px;height:22px;accent-color:var(--ok);margin-top:2px}
+/* ---------- REVIEW ---------- */
+.scoreband{border-radius:14px;padding:18px;font-weight:800;font-size:18px;text-align:center;margin:14px 0;display:none}
+.scoreband.show{display:block;animation:fadein .3s}
+/* ---------- HOMEWORK CTA (blinking) ---------- */
+.hw-cta{position:relative;display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,#f59e0b,#ef4444 70%,#dc2626);color:#fff;border-radius:18px;padding:18px 22px;text-decoration:none;margin-bottom:18px;overflow:hidden;animation:hwglow 1.6s ease-in-out infinite;border:2px solid #fff}
+.hw-cta:hover{filter:brightness(1.07)}
+.hw-cta::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:hwsheen 2.6s ease-in-out infinite}
+@keyframes hwsheen{0%{left:-70%}55%,100%{left:130%}}
+@keyframes hwglow{0%,100%{box-shadow:0 6px 18px rgba(239,68,68,.35);transform:translateY(0)}50%{box-shadow:0 12px 36px rgba(245,158,11,.7);transform:translateY(-2px)}}
+.hw-cta .hw-ic{font-size:34px;line-height:1}
+.hw-cta .hw-txt{display:flex;flex-direction:column;gap:2px}
+.hw-cta .hw-txt b{font-size:19px}
+.hw-cta .hw-txt small{font-weight:700;opacity:.92;font-size:13px}
+.hw-cta .hw-arrow{margin-left:auto;font-size:26px;font-weight:800}
+.hw-badge{position:absolute;top:8px;right:12px;background:#fff;color:#dc2626;font-size:10px;font-weight:800;letter-spacing:.1em;border-radius:99px;padding:3px 9px;animation:hwblink 1.1s steps(2) infinite}
+@keyframes hwblink{50%{opacity:.25}}
+.hw-cta.mini{padding:13px 18px;margin-top:16px;margin-bottom:0}
+.hw-cta.mini .hw-ic{font-size:24px}
+.hw-cta.mini .hw-txt b{font-size:16px}
+/* ---------- NAV FOOTER ---------- */
+#botnav{position:fixed;bottom:0;left:0;right:0;height:70px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;z-index:60;box-shadow:0 -4px 14px rgba(15,23,42,.06)}
+#botnav .ctr{font-weight:800;color:var(--muted);font-size:13px;text-align:center}
+.navbtn{border:none;border-radius:12px;padding:13px 24px;font-weight:800;font-size:15px;min-height:48px}
+.navbtn.prev{background:var(--sky2);color:var(--navy)}
+.navbtn.next{background:var(--navy);color:#fff}
+.navbtn:disabled{opacity:.35;cursor:default}
+.navbtn.next:hover:not(:disabled){background:var(--amber);color:var(--navy-d)}
+/* ---------- MODAL ---------- */
+#overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+#overlay.open{display:flex}
+#vcard{background:#fff;border-radius:20px;max-width:460px;width:100%;max-height:88vh;overflow:auto;padding:22px;box-shadow:var(--sh2);animation:fadein .25s;position:relative}
+#vcard .closex{position:absolute;top:12px;right:12px;border:none;background:var(--sky);border-radius:99px;width:38px;height:38px;font-size:17px;font-weight:800;color:var(--navy);z-index:2}
+#vcard .vimg{width:100%;max-width:280px;margin:0 auto 10px;display:block}
+#vcard .vimg img{width:100%;height:auto;display:block;border-radius:12px}
+#vcard .vimg .svg-fallback svg{width:100%;height:auto;display:block}
+#vcard h3{color:var(--navy);font-size:26px}
+#vcard .pos{display:inline-block;background:var(--sky2);color:var(--navy);border-radius:99px;font-size:12px;font-weight:800;padding:3px 10px;margin-left:8px;vertical-align:middle}
+#vcard .ipa{font-size:18px;color:var(--muted);font-weight:700;margin:6px 0 10px;display:flex;align-items:center;gap:8px}
+#vcard .def{font-size:16px;font-weight:700;margin-bottom:10px}
+#vcard .exs{background:var(--sky);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+#vcard .exs p{font-size:15px;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start}
+#vcard .exs p:last-child{margin-bottom:0}
+.trbtn{width:100%;background:var(--amber);border:none;border-radius:12px;padding:12px;font-weight:800;font-size:15px;color:var(--navy-d)}
+.trbtn:hover{background:#d97706;color:#fff}
+.ruline{display:none;background:var(--amber-l);border-radius:12px;padding:12px 14px;font-weight:800;font-size:17px;color:var(--navy-d);margin-top:10px}
+.ruline.open{display:block}
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:768px){
+  main{padding:84px 12px 92px}
+  .bigcards{grid-template-columns:1fr}
+  .matchwrap{grid-template-columns:1fr}
+  .matchchips{flex-direction:row;flex-wrap:wrap}
+  .matchchips .mchip{flex:1 1 40%}
+  .bins{grid-template-columns:1fr}
+  .soundgrid{grid-template-columns:1fr}
+  .mchip,.opt,.wchip,.navbtn{min-height:48px}
+  #topbar .ttl{font-size:13px}
+  #hw-top span{display:none}
+  .hw-cta{flex-wrap:wrap}
+}
+@media (min-width:1600px){main{max-width:1150px}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="topbar">
+  <span class="lvl">A1 · Adult</span>
+  <span class="ttl">Lesson 11A — A New Life in the USA</span>
+  <a id="hw-top" href="homework11A.html" title="Open homework11A.html">📝 <span>Homework</span></a>
+  <div id="starbox"><span class="st" id="staricon">⭐</span><span id="starcount">0</span></div>
+  <button class="iconbtn" id="menubtn" aria-label="Sections menu">☰</button>
+</header>
+<div id="progresswrap"><div id="progressbar"></div></div>
+<nav id="menu" aria-label="Lesson sections"></nav>
+
+<main>
+
+<!-- ============ SECTION 1 — PREPARATION / INTRODUCTION & REFERENCE ============ -->
+<section class="screen active" id="s1">
+  <span class="stage-tag">Section 1 · Preparation step · ≈4 min</span>
+  <h2 class="sec">Lesson 11A — A New Life in the USA</h2>
+  <div class="heroimg" id="hero-holder" role="img" aria-label="A woman with suitcases looking at the New York skyline"></div>
+  <div class="overview">
+    In this lesson you will talk about <b>starting a new life in the USA</b> — like Elena, who moved to New York.
+    You will learn new verbs and the <b><i>Past Simple: regular verbs</i></b> (<i>worked, arrived, studied</i>).
+  </div>
+  <div class="bigcards">
+    <button class="bigcard" id="card-vocab" aria-expanded="false">
+      <span class="ic">📚</span> Vocabulary
+      <small>12 new verbs · tap a word to open its card</small>
+    </button>
+    <button class="bigcard" id="card-gram" aria-expanded="false">
+      <span class="ic">🧩</span> Grammar: Past Simple — regular verbs
+      <small>Form and use · theory and examples</small>
+    </button>
+  </div>
+
+  <div class="refpanel card" id="ref-vocab">
+    <h3 style="color:var(--navy);margin-bottom:10px">Vocabulary — verbs for a new life</h3>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:10px">Tap any word: picture · audio 🔊 · transcription · definition · examples · translation.</p>
+    <div class="vlist" id="vocab-list"></div>
+    <button class="linkbtn" id="showfull">▼ Show full list (12)</button>
+  </div>
+
+  <div class="refpanel card" id="ref-gram">
+    <h3 style="color:var(--navy);margin-bottom:8px">Past Simple — regular verbs</h3>
+    <p style="margin-bottom:10px"><b>Use:</b> for finished actions in the past. Signal words: <span class="cw" data-w="yesterday">yesterday</span>, <span class="cw" data-w="last">last</span> <span class="cw" data-w="week">week</span> / <span class="cw" data-w="month">month</span> / <span class="cw" data-w="year">year</span>, two days <span class="cw" data-w="ago">ago</span>, in May.</p>
+    <table class="gtable">
+      <tr><th style="width:90px">Form</th><th>Rule</th><th>Example</th></tr>
+      <tr>
+        <td><b style="color:var(--ok)">＋ Positive</b></td>
+        <td><div class="formula">I / you / we / they / he / she / it + verb<span class="ed">-ed</span></div></td>
+        <td>She <b>work<span class="ed">ed</span></b> in a café. <button class="spk spkbtn" data-say="She worked in a cafe.">🔊</button><br>They <b>arriv<span class="ed">ed</span></b> in May.</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--bad)">－ Negative</b></td>
+        <td><div class="formula">subject + <span class="aux">didn't</span> + verb <small>(no -ed!)</small></div></td>
+        <td>He <span class="aux">didn't</span> <b>cook</b> dinner. <button class="spk spkbtn" data-say="He didn't cook dinner.">🔊</button></td>
+      </tr>
+      <tr>
+        <td><b style="color:#7c3aed">？ Question</b></td>
+        <td><div class="formula"><span class="aux">Did</span> + subject + verb …?</div></td>
+        <td><span class="aux">Did</span> you <b>call</b> your family? <button class="spk spkbtn" data-say="Did you call your family?">🔊</button><br>— Yes, I <span class="aux">did</span>. / No, I <span class="aux">didn't</span>.</td>
+      </tr>
+    </table>
+    <p style="margin:10px 0 4px"><b>Spelling:</b></p>
+    <div class="spellbox">
+      <span>work → work<b class="ed">ed</b></span>
+      <span>live → live<b class="ed">d</b> <small>(e → just add -d)</small></span>
+      <span>study → stud<b class="ed">ied</b> <small>(y → i)</small></span>
+      <span>travel → travel<b class="ed">led</b> <small>(British English)</small></span>
+    </div>
+    <div class="notebox">🔈 <b>Pronunciation:</b> the ending <b>-ed</b> has three sounds: <b>/t/</b>, <b>/d/</b> and <b>/ɪd/</b>. We will practise them in Section 8.</div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2 — WARM-UP ============ -->
+<section class="screen" id="s2">
+  <span class="stage-tag amber">Section 2 · Warm-up · ≈6 min <span class="teacherbadge">🗣 with your teacher</span></span>
+  <h2 class="sec">Big city or small town?</h2>
+  <p class="lead">Look at the two pictures. Choose the place for a new life — and explain your choice to your teacher. There are no wrong answers here.</p>
+  <div class="bigcards">
+    <div class="card" style="text-align:center;margin:0">
+      <div class="heroimg" id="warm-city" role="img" aria-label="Busy American city street with taxis"></div>
+      <b style="color:var(--navy);font-size:17px">A big American city</b><br>
+      <button class="btn-main btn-amber choosebtn" data-c="city" style="margin-top:10px">I choose this 🏙</button>
+    </div>
+    <div class="card" style="text-align:center;margin:0">
+      <div class="heroimg" id="warm-town" role="img" aria-label="Cosy small town street"></div>
+      <b style="color:var(--navy);font-size:17px">A small town</b><br>
+      <button class="btn-main choosebtn" data-c="town" style="margin-top:10px">I choose this 🏡</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="color:var(--navy);margin-bottom:10px">Talk about the pictures:</h3>
+    <ol style="margin-left:22px;font-size:17px;font-weight:700;line-height:2.1">
+      <li>What can you see in the pictures?</li>
+      <li>Would you like to <span class="cw" data-w="live">live</span> in a big city in the USA? Why? / Why not?</li>
+      <li>What is <span class="cw" data-w="difficult">difficult</span> about a new city — the <span class="cw" data-w="language">language</span>, the people, or the food?</li>
+      <li>Do you know people who <span class="cw" data-w="move">moved</span> to another city or country? How was their new life?</li>
+    </ol>
+  </div>
+  <div class="useful">
+    <h4>💬 Useful language</h4>
+    <ul>
+      <li><button class="spk spkbtn" data-say="I can see">🔊</button> I can see …</li>
+      <li><button class="spk spkbtn" data-say="I think">🔊</button> I think …</li>
+      <li><button class="spk spkbtn" data-say="I prefer">🔊</button> I prefer …</li>
+      <li><button class="spk spkbtn" data-say="In my opinion">🔊</button> In my opinion, …</li>
+      <li><button class="spk spkbtn" data-say="It looks">🔊</button> It looks busy / quiet / friendly …</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SECTION 3 — REVISION OF PREVIOUS LESSON ============ -->
+<section class="screen" id="s3">
+  <span class="stage-tag green">Section 3 · Revision · ≈5 min</span>
+  <h2 class="sec">Welcome back! was / were · there was / there were</h2>
+  <p class="lead">Last lesson you learned <b>was / were</b> and <b>there was / there were</b>. Let's remember them — and their sounds.</p>
+  <div class="card">
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <div class="formula" style="flex:1;min-width:220px">I / he / she / it → <b>was</b> &nbsp;<button class="spk spkbtn" data-say="I was at home yesterday.">🔊</button><br><small style="color:var(--muted)">I was at home yesterday.</small></div>
+      <div class="formula" style="flex:1;min-width:220px">you / we / they → <b>were</b> &nbsp;<button class="spk spkbtn" data-say="They were in the park on Sunday.">🔊</button><br><small style="color:var(--muted)">They were in the park on Sunday.</small></div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <div class="formula" style="flex:1;min-width:220px"><b>There was</b> + one thing &nbsp;<button class="spk spkbtn" data-say="There was a big window in the room.">🔊</button><br><small style="color:var(--muted)">There was a big window in the room.</small></div>
+      <div class="formula" style="flex:1;min-width:220px"><b>There were</b> + two, three … things &nbsp;<button class="spk spkbtn" data-say="There were two trees in the street.">🔊</button><br><small style="color:var(--muted)">There were two trees in the street.</small></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="color:var(--navy);margin-bottom:6px">🔈 Sound check: strong &amp; weak forms <small style="color:var(--muted);font-weight:700">(you drilled these last time)</small></h3>
+    <p style="font-size:15px;margin-bottom:10px">In normal sentences <b>was / were</b> are short and weak: /wəz/, /wə/. We say them strong only to correct somebody.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="spk" data-say="Where were you yesterday? I was at home.">🔊 weak: “Where <b>were</b> you? I <b>was</b> at home.” /wə/ /wəz/</button>
+      <button class="spk" data-say="You were late! I WAS NOT late!">🔊 strong: “You <b>were</b> late! I <b>WASN'T</b> late!” /wɜː/ /wɒznt/</button>
+    </div>
+  </div>
+  <div class="abar"><b style="color:var(--navy)">Quick check — choose the correct word:</b></div>
+  <div class="quiz" id="quiz-rev"></div>
+</section>
+
+<!-- ============ SECTION 4 — VOCABULARY LEAD-IN ============ -->
+<section class="screen" id="s4">
+  <span class="stage-tag amber">Section 4 · Vocabulary · ≈8 min</span>
+  <h2 class="sec">Look, think and match</h2>
+  <p class="lead">These verbs help people start <span class="cw" data-w="life">a new life</span>. Match each word with the picture. <b>Drag a word</b> onto a picture — or <b>tap the word, then tap the picture</b>. Tap a selected word again to cancel.</p>
+  <div class="abar">
+    <span class="score" id="match-score">Matched: 0 / 8</span>
+    <button class="btn-reset" id="match-reset">↺ Try again</button>
+  </div>
+  <div class="matchwrap">
+    <div class="matchchips" id="match-chips"></div>
+    <div class="mtargets" id="match-targets"></div>
+  </div>
+  <div class="done-msg" id="match-done">🎉 Excellent! You matched all 8 words. Tap a word anywhere in the lesson to see its card.</div>
+</section>
+
+<!-- ============ SECTION 5 — VOCABULARY IN CONTEXT ============ -->
+<section class="screen" id="s5">
+  <span class="stage-tag amber">Section 5 · Vocabulary in context · ≈5 min</span>
+  <h2 class="sec">Make phrases, add time</h2>
+  <p class="lead">Verbs live in phrases. Match the verb with its ending (drag or tap), then look at the time phrases — you will need them for the Past Simple.</p>
+  <div class="abar">
+    <span class="score" id="phrase-score">Matched: 0 / 8</span>
+    <button class="btn-reset" id="phrase-reset">↺ Try again</button>
+  </div>
+  <div class="matchwrap">
+    <div class="matchchips" id="phrase-chips"></div>
+    <div class="mtargets" id="phrase-targets" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))"></div>
+  </div>
+  <div class="done-msg" id="phrase-done">✅ All phrases are ready!</div>
+  <div class="card">
+    <h3 style="color:var(--navy);margin-bottom:10px">⏰ Time phrases for the Past Simple</h3>
+    <div class="vlist" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
+      <div class="vchip"><button class="spk spkbtn" data-say="yesterday">🔊</button> <span class="cw" data-w="yesterday">yesterday</span><br><small style="color:var(--muted)">вчера</small></div>
+      <div class="vchip"><button class="spk spkbtn" data-say="last week">🔊</button> <span class="cw" data-w="last">last week</span><br><small style="color:var(--muted)">на прошлой неделе</small></div>
+      <div class="vchip"><button class="spk spkbtn" data-say="last year">🔊</button> <span class="cw" data-w="last">last year</span><br><small style="color:var(--muted)">в прошлом году</small></div>
+      <div class="vchip"><button class="spk spkbtn" data-say="two months ago">🔊</button> two months <span class="cw" data-w="ago">ago</span><br><small style="color:var(--muted)">два месяца назад</small></div>
+      <div class="vchip"><button class="spk spkbtn" data-say="in May">🔊</button> in May<br><small style="color:var(--muted)">в мае</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 6 — GRAMMAR DISCOVERY ============ -->
+<section class="screen" id="s6">
+  <span class="stage-tag">Section 6 · Grammar · ≈6 min</span>
+  <h2 class="sec">Elena's message — find the pattern</h2>
+  <p class="lead">Read Elena's message to her sister. Then answer the questions — you will discover the rule yourself.</p>
+  <div class="chatbub">
+    <button class="spk spkbtn" data-say="Elena moved to New York last year. She arrived in May. She studied English every evening. She didn't work on Sundays. Did she visit Central Park? Yes, she did!" style="margin-bottom:10px">🔊 Listen to the message</button>
+    <p>
+      “Elena <span class="cw" data-w="move">moved</span> to New York <span class="cw" data-w="last">last year</span>.
+      She <span class="cw" data-w="arrive">arrived</span> in May.
+      She <span class="cw" data-w="study">studied</span> <span class="cw" data-w="English">English</span> every <span class="cw" data-w="evening">evening</span>.
+      She <span class="aux">didn't</span> <span class="cw" data-w="work">work</span> on Sundays.
+      <span class="aux">Did</span> she <span class="cw" data-w="visit">visit</span> Central Park? Yes, she <span class="aux">did</span>!”
+    </p>
+  </div>
+  <div style="height:14px"></div>
+  <div class="quiz" id="quiz-discovery"></div>
+  <button class="btn-main btn-amber" id="showrule" style="width:100%;display:none">📘 Show the rule</button>
+  <div class="card" id="rulecard" style="display:none;margin-top:14px">
+    <h3 style="color:var(--navy);margin-bottom:8px">Past Simple — regular verbs</h3>
+    <div class="formula" style="background:var(--ok-l)">＋ &nbsp; verb<span class="ed">-ed</span>: She work<b class="ed">ed</b> in a café. &nbsp;<button class="spk spkbtn" data-say="She worked in a cafe.">🔊</button></div>
+    <div class="formula" style="background:var(--bad-l)">－ &nbsp; <span class="aux">didn't</span> + verb: She <span class="aux">didn't</span> work on Sunday. <small>(after <b>didn't</b> — no <b>-ed</b>!)</small> &nbsp;<button class="spk spkbtn" data-say="She didn't work on Sunday.">🔊</button></div>
+    <div class="formula" style="background:#ede9fe">？ &nbsp; <span class="aux">Did</span> + you / she / they + verb…? <span class="aux">Did</span> she visit Central Park? &nbsp;<button class="spk spkbtn" data-say="Did she visit Central Park?">🔊</button></div>
+    <div class="spellbox">
+      <span>study → studied</span><span>travel → travelled</span><span>live → lived</span><span>clean → cleaned</span>
+    </div>
+    <p style="color:var(--muted);font-size:14px;font-weight:700">Full reference: Section 1 → Grammar card.</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 7 — GRAMMAR CONTROLLED PRACTICE ============ -->
+<section class="screen" id="s7">
+  <span class="stage-tag">Section 7 · Grammar practice · ≈8 min</span>
+  <h2 class="sec">Practise the Past Simple</h2>
+  <p class="lead"><b>A.</b> Choose the correct form. Watch out for spelling traps! <b>B.</b> Put the words in the correct order.</p>
+  <div class="quiz" id="quiz-gram"></div>
+  <h3 style="color:var(--navy);margin:18px 0 10px">B · Build the sentences</h3>
+  <div id="scramble-area"></div>
+</section>
+
+<!-- ============ SECTION 8 — PRONUNCIATION ============ -->
+<section class="screen" id="s8">
+  <span class="stage-tag coral">Section 8 · Pronunciation · ≈6 min</span>
+  <h2 class="sec">-ed endings: /t/ · /d/ · /ɪd/</h2>
+  <p class="lead">The letters <b>-ed</b> can sound three different ways. Listen, then sort the words into the three boxes (drag or tap the word, then tap the box).</p>
+  <div class="soundgrid">
+    <div class="soundcard">
+      <div class="big">/t/</div>
+      <p>after <b>k, p, s, sh, ch, f</b> sounds</p>
+      <button class="spk spkbtn" data-say="worked">🔊 worked</button>
+      <button class="spk slow spkbtn" data-say="worked" data-rate="0.5">🐢 slow</button>
+    </div>
+    <div class="soundcard">
+      <div class="big">/d/</div>
+      <p>after <b>vowels</b> and voiced sounds (l, n, r, g, v, z, m)</p>
+      <button class="spk spkbtn" data-say="arrived">🔊 arrived</button>
+      <button class="spk slow spkbtn" data-say="arrived" data-rate="0.5">🐢 slow</button>
+    </div>
+    <div class="soundcard">
+      <div class="big">/ɪd/</div>
+      <p>after <b>t</b> and <b>d</b> — one extra syllable</p>
+      <button class="spk spkbtn" data-say="started">🔊 started</button>
+      <button class="spk slow spkbtn" data-say="started" data-rate="0.5">🐢 slow</button>
+    </div>
+  </div>
+  <div class="abar">
+    <span class="score" id="sort-score">Sorted: 0 / 12</span>
+    <button class="btn-reset" id="sort-reset">↺ Try again</button>
+  </div>
+  <div class="sortchips" id="sort-chips"></div>
+  <div class="bins">
+    <div class="bin" id="bin-t" data-bin="t"><h4>/t/</h4><div class="sub">worked</div><div class="dropzone"></div></div>
+    <div class="bin" id="bin-d" data-bin="d"><h4>/d/</h4><div class="sub">arrived</div><div class="dropzone"></div></div>
+    <div class="bin" id="bin-id" data-bin="id"><h4>/ɪd/</h4><div class="sub">started</div><div class="dropzone"></div></div>
+  </div>
+  <div class="done-msg" id="sort-done">🎧 Great listening! All 12 words are in the right boxes.</div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="color:var(--navy);margin-bottom:8px">🎯 Listen and choose the ending</h3>
+    <div class="quiz" id="quiz-endings"></div>
+  </div>
+  <div class="card">
+    <h3 style="color:var(--navy);margin-bottom:6px">🔁 Remember: was / were — weak forms</h3>
+    <p style="font-size:15px;margin-bottom:8px">Listen and repeat. <b>was/were</b> stay weak: /wəz/, /wə/.</p>
+    <p style="font-weight:700;font-size:16px;margin-bottom:8px">“Where were you yesterday?” — “I was at home.” &nbsp;<button class="spk spkbtn" data-say="Where were you yesterday? I was at home.">🔊</button> <button class="spk slow spkbtn" data-say="Where were you yesterday? I was at home." data-rate="0.55">🐢</button></p>
+    <p style="font-weight:700;font-size:16px">“Were they busy?” — “No, they weren't.” &nbsp;<button class="spk spkbtn" data-say="Were they busy? No, they weren't.">🔊</button> <button class="spk slow spkbtn" data-say="Were they busy? No, they weren't." data-rate="0.55">🐢</button></p>
+  </div>
+</section>
+
+<!-- ============ SECTION 9 — READING ============ -->
+<section class="screen" id="s9">
+  <span class="stage-tag">Section 9 · Reading · ≈7 min</span>
+  <h2 class="sec">An email from Elena</h2>
+  <p class="lead">Read Elena's first email from New York. Tap the blue words if you need help. Then decide: True or False?</p>
+  <div class="heroimg" id="read-img" style="max-width:420px;margin:0 auto 16px" role="img" aria-label="Elena in her small apartment with a big window"></div>
+  <div class="email">
+    <div class="meta">📧 From: Elena · To: Marina · Subject: Hello from New York!</div>
+    <p>
+      Hi Marina! How are you? I am in New York now! I <span class="cw" data-w="arrive">arrived</span> here two months <span class="cw" data-w="ago">ago</span>.
+      On the <span class="cw" data-w="first">first</span> <span class="cw" data-w="day">day</span> I <span class="cw" data-w="call">called</span> you, but you <b>were</b> at <span class="cw" data-w="work">work</span>.
+      My <span class="cw" data-w="apartment">apartment</span> <b>was</b> small, but <b>there was</b> a big <span class="cw" data-w="window">window</span>, and <b>there were</b> two <span class="cw" data-w="tree">trees</span> in the <span class="cw" data-w="street">street</span>.
+      <span class="cw" data-w="last">Last</span> <span class="cw" data-w="week">week</span> I <span class="cw" data-w="start">started</span> English <span class="cw" data-w="class">classes</span>. My <span class="cw" data-w="teacher">teacher</span> is very <span class="cw" data-w="friendly">friendly</span>.
+      <span class="cw" data-w="yesterday">Yesterday</span> I <span class="cw" data-w="clean">cleaned</span> the apartment, <span class="cw" data-w="cook">cooked</span> pizza and <span class="cw" data-w="watch">watched</span> a <span class="cw" data-w="film">film</span>.
+      I <span class="aux">didn't</span> work on Sunday — I <span class="cw" data-w="visit">visited</span> Central <span class="cw" data-w="park">Park</span> with my new <span class="cw" data-w="friend">friend</span> Anna. It <b>was</b> <span class="cw" data-w="great">great</span>!
+      Write soon! Elena
+    </p>
+    <button class="spk spkbtn" data-say="Hi Marina! How are you? I am in New York now! I arrived here two months ago. On the first day I called you, but you were at work. My apartment was small, but there was a big window, and there were two trees in the street. Last week I started English classes. My teacher is very friendly. Yesterday I cleaned the apartment, cooked pizza and watched a film. I didn't work on Sunday. I visited Central Park with my new friend Anna. It was great! Write soon! Elena" style="margin-top:12px">🔊 Listen to the email</button>
+  </div>
+  <div style="height:16px"></div>
+  <div class="quiz" id="quiz-reading"></div>
+</section>
+
+<!-- ============ SECTION 10 — LISTENING ============ -->
+<section class="screen" id="s10">
+  <span class="stage-tag">Section 10 · Listening · ≈5 min</span>
+  <h2 class="sec">Listen and choose</h2>
+  <p class="lead">Listen to each sentence (you can play it again) and choose the sentence you hear. Listen carefully to the <b>-ed</b> endings and to <b>didn't / did</b>!</p>
+  <div class="notebox" id="audio-note">🎧 Put on headphones if you can. Each sentence plays in a natural British voice.</div>
+  <div class="quiz" id="quiz-listen"></div>
+</section>
+
+<!-- ============ SECTION 11 — SPEAKING ============ -->
+<section class="screen" id="s11">
+  <span class="stage-tag coral">Section 11 · Speaking · ≈9 min <span class="teacherbadge">🗣 with your teacher</span></span>
+  <h2 class="sec">A new life — your story</h2>
+  <p class="lead">Now speak! Part A: answer your teacher's questions about your real life. Part B: tell a short story about an imaginary new life. Take your time — full sentences are better than fast sentences.</p>
+  <div class="card">
+    <h3 style="color:var(--navy);margin-bottom:10px">A · Your teacher asks, you answer</h3>
+    <div class="qcard"><div class="qq">1. Did you <span class="cw" data-w="travel">travel</span> last summer? Where did you travel?</div><div class="starter">💡 Last summer I travelled to … / No, I didn't travel. I …</div></div>
+    <div class="qcard"><div class="qq">2. What did you do last <span class="cw" data-w="weekend">weekend</span>?</div><div class="starter">💡 On Saturday I … and I … On Sunday I …</div></div>
+    <div class="qcard"><div class="qq">3. Did you <span class="cw" data-w="cook">cook</span> dinner <span class="cw" data-w="yesterday">yesterday</span>? What did you cook?</div><div class="starter">💡 Yesterday I cooked … / I didn't cook — I …</div></div>
+    <div class="qcard"><div class="qq">4. Did you <span class="cw" data-w="move">move</span> to a new city or a new home? When?</div><div class="starter">💡 Yes, I moved to … in … / No, I didn't. I lived in … all my life.</div></div>
+    <div class="qcard"><div class="qq">5. Who did you <span class="cw" data-w="call">call</span> yesterday or last week?</div><div class="starter">💡 I called my …</div></div>
+    <div class="qcard"><div class="qq">6. Did you <span class="cw" data-w="study">study</span> English last year? Was it <span class="cw" data-w="difficult">difficult</span> or <span class="cw" data-w="easy">easy</span>?</div><div class="starter">💡 Yes, I studied English. It was …</div></div>
+  </div>
+  <div class="card">
+    <h3 style="color:var(--navy);margin-bottom:6px">B · Story time: “My first month in New York”</h3>
+    <p style="margin-bottom:8px">Imagine: you arrived in New York two months ago. Tell your teacher 5–6 sentences about your first month. Use the prompts:</p>
+    <div class="promptchips">
+      <span>arrived ✈️</span><span>the apartment 🏠</span><span>the first day ☀️</span><span>a new job 💼</span><span>new friends 🤝</span><span>the food 🍕</span>
+    </div>
+    <div class="useful" style="margin-top:6px">
+      <h4>💬 Speaking support</h4>
+      <ul>
+        <li>I arrived in … two months ago.</li>
+        <li>On the first day, I …</li>
+        <li>My apartment was … There was … There were …</li>
+        <li>I didn't …</li>
+        <li>In the evening, I … It was …</li>
+      </ul>
+    </div>
+    <h4 style="color:var(--navy);margin:10px 0 6px">✅ Before you speak — your goals:</h4>
+    <ul class="check">
+      <li><input type="checkbox"> I used five or more new verbs in the Past Simple.</li>
+      <li><input type="checkbox"> I used <b>didn't</b> one or more times.</li>
+      <li><input type="checkbox"> I used <b>was / were</b> or <b>there was / there were</b> one or more times.</li>
+      <li><input type="checkbox"> I said my -ed endings clearly: /t/ /d/ /ɪd/.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SECTION 12 — REVIEW ============ -->
+<section class="screen" id="s12">
+  <span class="stage-tag green">Section 12 · Review · ≈5 min</span>
+  <h2 class="sec">Can you remember?</h2>
+  <p class="lead">A short mixed quiz: vocabulary, Past Simple and sounds. Then reflect with your teacher.</p>
+  <div class="quiz" id="quiz-review"></div>
+  <div class="scoreband" id="review-band"></div>
+  <div class="card">
+    <h3 style="color:var(--navy);margin-bottom:8px">🗣 Reflect with your teacher</h3>
+    <ol style="margin-left:22px;font-weight:700;line-height:2">
+      <li>Which new words can you remember without looking?</li>
+      <li>What can you talk about now?</li>
+      <li>Which form do you want to practise more: <b>-ed</b>, <b>didn't</b> or <b>Did …?</b></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ SECTION 13 — HOMEWORK ============ -->
+<section class="screen" id="s13">
+  <span class="stage-tag coral">Section 13 · Homework · ≈20 min at home</span>
+  <h2 class="sec">Homework</h2>
+
+  <!-- ★ REQUIRED: visible, blinking link to the Homework page (same folder) -->
+  <a class="hw-cta" href="homework11A.html" aria-label="Open the homework page homework11A.html">
+    <span class="hw-badge">HOMEWORK</span>
+    <span class="hw-ic">📝</span>
+    <span class="hw-txt">
+      <b>Open your Homework page →</b>
+      <small>homework11A.html · opens next to this lesson · do it after class</small>
+    </span>
+    <span class="hw-arrow">➜</span>
+  </a>
+
+  <p class="lead">Do the homework after the lesson — it helps you remember everything. The full homework is on the <b>Homework page</b> (button above). You can also warm up with the quick tasks below: Task 1 checks itself; for Tasks 2 and 3, use your notebook.</p>
+  <div class="card">
+    <h3 style="color:var(--navy);margin-bottom:4px">Task 1 · Complete the sentences <small style="color:var(--muted)">(choose the correct form, then press Check)</small></h3>
+    <div class="quiz" id="quiz-hw" style="margin-top:10px"></div>
+    <button class="btn-main" id="hw-check" style="width:100%">✔ Check my answers</button>
+    <div class="done-msg" id="hw-done"></div>
+  </div>
+  <div class="card">
+    <h3 style="color:var(--navy);margin-bottom:6px">Task 2 · Writing: “My last weekend”</h3>
+    <p style="margin-bottom:10px">Write <b>5–6 sentences</b> about your last weekend in your notebook (you can also type here first). Use the verbs from the lesson.</p>
+    <textarea id="hw-writing" placeholder="On Saturday I …"></textarea>
+    <h4 style="color:var(--navy);margin:12px 0 6px">✅ Checklist — tick when done:</h4>
+    <ul class="check">
+      <li><input type="checkbox"> I wrote 5–6 sentences.</li>
+      <li><input type="checkbox"> I used five or more verbs from this lesson.</li>
+      <li><input type="checkbox"> I used <b>didn't</b> one or more times.</li>
+      <li><input type="checkbox"> I checked my -ed spelling (<i>studied, travelled</i>).</li>
+      <li><input type="checkbox"> I read my sentences aloud with correct -ed sounds.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 style="color:var(--navy);margin-bottom:6px">Task 3 · Pronunciation: read aloud &amp; tick</h3>
+    <p style="margin-bottom:10px">Listen, then say each word aloud with the correct ending: /t/, /d/ or /ɪd/. Tick ✔ when you are happy.</p>
+    <div class="vlist" id="hw-pron" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))"></div>
+  </div>
+  <div class="notebox">📌 Bring your sentences to the next lesson — you will read them to your teacher.</div>
+
+  <a class="hw-cta mini" href="homework11A.html">
+    <span class="hw-ic">📝</span>
+    <span class="hw-txt"><b>Go to homework11A.html</b><small>the full homework page · same folder as this lesson</small></span>
+    <span class="hw-arrow">➜</span>
+  </a>
+
+  <a class="hw-cta mini" href="additional.html" aria-label="Open additional practice">
+    <span class="hw-ic">📚</span>
+    <span class="hw-txt"><b>Additional practice</b><small>open more practice activities · additional.html</small></span>
+    <span class="hw-arrow">➜</span>
+  </a>
+</section>
+
+</main>
+
+<!-- ================= FOOTER NAV ================= -->
+<nav id="botnav">
+  <button class="navbtn prev" id="btn-prev">← Back</button>
+  <div class="ctr" id="nav-ctr">Section 1 of 13</div>
+  <button class="navbtn next" id="btn-next">Next →</button>
+</nav>
+
+<!-- ================= VOCAB MODAL ================= -->
+<div id="overlay" role="dialog" aria-modal="true" aria-label="Word card">
+  <div id="vcard"></div>
+</div>
+
+<script>
+/* =================================================================
+   LESSON 11A — A NEW LIFE IN THE USA · A1 · Adult
+   Images: assets/images/*.png (required paths) with inline-SVG
+   fallback if a file is missing. Audio: Web Speech API (en-GB).
+   Homework page: homework11A.html (same directory).
+   ================================================================= */
+
+/* ---------------- INLINE SVG FALLBACKS (used only if PNG missing) ---------------- */
+const SVGC = {
+hero:`<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfdbfe"/><stop offset="1" stop-color="#fef3c7"/></linearGradient></defs><rect width="800" height="400" fill="url(#sk1)"/><circle cx="648" cy="84" r="44" fill="#fbbf24"/><ellipse cx="180" cy="70" rx="60" ry="18" fill="#fff" opacity=".85"/><g fill="#1e3a5f"><rect x="30" y="200" width="55" height="130"/><rect x="95" y="155" width="45" height="175"/><rect x="150" y="220" width="60" height="110"/><rect x="220" y="140" width="50" height="190"/><rect x="430" y="180" width="60" height="150"/><rect x="500" y="150" width="45" height="180"/><rect x="555" y="215" width="55" height="115"/><rect x="620" y="170" width="50" height="160"/><rect x="680" y="225" width="60" height="105"/></g><g fill="#fde68a"><rect x="40" y="215" width="8" height="10"/><rect x="105" y="175" width="8" height="10"/><rect x="232" y="160" width="8" height="10"/><rect x="442" y="200" width="8" height="10"/><rect x="512" y="170" width="8" height="10"/><rect x="632" y="190" width="8" height="10"/></g><rect x="0" y="330" width="800" height="70" fill="#60a5fa"/><g><rect x="305" y="318" width="72" height="14" fill="#64748b"/><rect x="316" y="252" width="50" height="66" fill="#94a3b8"/><rect x="326" y="188" width="30" height="64" rx="6" fill="#34d399"/><circle cx="341" cy="176" r="13" fill="#34d399"/><line x1="352" y1="196" x2="372" y2="140" stroke="#34d399" stroke-width="8" stroke-linecap="round"/><rect x="364" y="118" width="14" height="20" rx="3" fill="#78350f"/><circle cx="371" cy="110" r="8" fill="#f97316"/></g><g><circle cx="716" cy="248" r="17" fill="#f5c9a6"/><rect x="700" y="266" width="32" height="52" rx="10" fill="#ef4444"/><rect x="703" y="318" width="10" height="30" rx="4" fill="#1e3a5f"/><rect x="719" y="318" width="10" height="30" rx="4" fill="#1e3a5f"/><rect x="744" y="300" width="42" height="34" rx="6" fill="#1e3a5f"/><rect x="666" y="312" width="30" height="24" rx="5" fill="#f59e0b"/></g></svg>`,
+city:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#dbeafe"/><circle cx="340" cy="50" r="26" fill="#fbbf24"/><g fill="#334155"><rect x="10" y="70" width="70" height="170"/><rect x="160" y="90" width="80" height="150"/><rect x="320" y="100" width="70" height="140"/></g><g fill="#1e3a5f"><rect x="90" y="35" width="60" height="205"/><rect x="250" y="55" width="60" height="185"/></g><g fill="#fde68a"><rect x="20" y="85" width="9" height="11"/><rect x="100" y="50" width="9" height="11"/><rect x="175" y="105" width="9" height="11"/><rect x="262" y="70" width="9" height="11"/><rect x="335" y="120" width="9" height="11"/></g><rect x="0" y="240" width="400" height="60" fill="#475569"/><g fill="#f8fafc"><rect x="60" y="266" width="34" height="8"/><rect x="120" y="266" width="34" height="8"/><rect x="180" y="266" width="34" height="8"/><rect x="240" y="266" width="34" height="8"/><rect x="300" y="266" width="34" height="8"/></g><g><rect x="55" y="243" width="86" height="20" rx="6" fill="#fbbf24"/><rect x="75" y="230" width="46" height="14" rx="4" fill="#fbbf24"/><circle cx="75" cy="265" r="8" fill="#111827"/><circle cx="122" cy="265" r="8" fill="#111827"/></g></svg>`,
+town:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#fef3c7"/><circle cx="60" cy="50" r="24" fill="#fbbf24"/><rect x="0" y="240" width="400" height="60" fill="#d6c7a1"/><g><rect x="30" y="150" width="100" height="90" fill="#fca5a5"/><polygon points="20,150 80,105 140,150" fill="#b91c1c"/><rect x="66" y="195" width="26" height="45" rx="3" fill="#78350f"/><rect x="42" y="165" width="20" height="20" fill="#bfdbfe" stroke="#fff" stroke-width="3"/></g><g><rect x="160" y="160" width="110" height="80" fill="#fde68a"/><rect x="160" y="160" width="110" height="16" fill="#f87171"/><rect x="185" y="192" width="60" height="34" fill="#bfdbfe" stroke="#b45309" stroke-width="3"/></g><g><rect x="310" y="180" width="14" height="60" fill="#92400e"/><circle cx="317" cy="160" r="38" fill="#22c55e"/></g><g fill="#78350f"><rect x="285" y="228" width="46" height="6" rx="3"/><rect x="292" y="234" width="5" height="12"/><rect x="319" y="234" width="5" height="12"/></g></svg>`,
+move:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#eff6ff"/><rect x="0" y="240" width="400" height="60" fill="#cbd5e1"/><g><rect x="20" y="120" width="120" height="120" fill="#e2e8f0"/><polygon points="10,120 80,65 150,120" fill="#dc2626"/><rect x="64" y="180" width="30" height="60" rx="3" fill="#78350f"/></g><g><rect x="180" y="105" width="150" height="105" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="4"/><rect x="330" y="140" width="52" height="70" rx="8" fill="#ef4444"/><circle cx="220" cy="222" r="18" fill="#1f2937"/><circle cx="300" cy="222" r="18" fill="#1f2937"/><circle cx="362" cy="222" r="15" fill="#1f2937"/></g><g><circle cx="158" cy="128" r="12" fill="#f5c9a6"/><rect x="146" y="140" width="24" height="42" rx="8" fill="#2563eb"/><rect x="132" y="150" width="32" height="26" rx="3" fill="#d97706"/></g></svg>`,
+arrive:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#eff6ff"/><g><rect x="40" y="90" width="320" height="150" rx="6" fill="#e2e8f0"/><rect x="160" y="130" width="40" height="110" fill="#bfdbfe" stroke="#64748b" stroke-width="4"/><rect x="204" y="130" width="40" height="110" fill="#bfdbfe" stroke="#64748b" stroke-width="4"/></g><ellipse cx="300" cy="45" rx="52" ry="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><polygon points="290,42 250,20 268,45" fill="#ef4444"/><rect x="0" y="240" width="400" height="60" fill="#cbd5e1"/><g><circle cx="130" cy="165" r="14" fill="#f5c9a6"/><rect x="117" y="179" width="26" height="46" rx="9" fill="#0ea5e9"/><rect x="152" y="205" width="34" height="28" rx="5" fill="#1e3a5f"/></g></svg>`,
+start:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#f0fdf4"/><rect x="0" y="235" width="400" height="65" fill="#e2e8f0"/><rect x="90" y="185" width="220" height="14" rx="4" fill="#b45309"/><rect x="165" y="115" width="84" height="58" rx="5" fill="#1f2937"/><rect x="172" y="122" width="70" height="44" rx="3" fill="#93c5fd"/><g><circle cx="70" cy="140" r="15" fill="#f5c9a6"/><rect x="56" y="155" width="28" height="46" rx="9" fill="#f59e0b"/></g><g><circle cx="352" cy="130" r="15" fill="#e8b48c"/><rect x="338" y="145" width="28" height="48" rx="9" fill="#2563eb"/><line x1="340" y1="155" x2="322" y2="118" stroke="#2563eb" stroke-width="9" stroke-linecap="round"/></g></svg>`,
+travel:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#eff6ff"/><rect x="60" y="195" width="280" height="80" rx="6" fill="#bbf7d0" stroke="#86efac" stroke-width="3"/><path d="M110 215 Q200 70 290 238" stroke="#1e3a5f" stroke-width="4" stroke-dasharray="10 10" fill="none"/><circle cx="110" cy="215" r="7" fill="#ef4444"/><circle cx="290" cy="238" r="7" fill="#ef4444"/><g transform="translate(190 92) rotate(18)"><ellipse cx="0" cy="0" rx="46" ry="11" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><polygon points="-8,-4 -40,-30 -18,-2" fill="#ef4444"/></g><rect x="40" y="238" width="46" height="36" rx="6" fill="#1e3a5f"/></svg>`,
+visit:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#eff6ff"/><rect x="0" y="220" width="400" height="80" fill="#bbf7d0"/><g><ellipse cx="200" cy="252" rx="86" ry="18" fill="#93c5fd"/><rect x="192" y="176" width="16" height="72" fill="#94a3b8"/><ellipse cx="200" cy="176" rx="40" ry="11" fill="#cbd5e1"/><path d="M172 176 q-6 30 -18 46" stroke="#60a5fa" stroke-width="4" fill="none"/><path d="M228 176 q6 30 18 46" stroke="#60a5fa" stroke-width="4" fill="none"/></g><g><circle cx="88" cy="160" r="14" fill="#f5c9a6"/><rect x="75" y="174" width="26" height="44" rx="8" fill="#7c3aed"/><rect x="100" y="160" width="26" height="18" rx="4" fill="#1f2937"/></g><g><circle cx="312" cy="162" r="14" fill="#e8b48c"/><rect x="299" y="176" width="26" height="44" rx="8" fill="#f59e0b"/></g></svg>`,
+call:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#fdf2e9"/><g><rect x="140" y="170" width="140" height="80" rx="16" fill="#f59e0b"/><rect x="150" y="120" width="120" height="60" rx="14" fill="#fbbf24"/></g><g><circle cx="210" cy="120" r="17" fill="#f5c9a6"/><rect x="195" y="137" width="30" height="44" rx="10" fill="#10b981"/><line x1="226" y1="150" x2="252" y2="130" stroke="#10b981" stroke-width="9" stroke-linecap="round"/></g><g transform="rotate(12 262 116)"><rect x="248" y="92" width="28" height="50" rx="5" fill="#1f2937"/><rect x="252" y="97" width="20" height="38" rx="3" fill="#bfdbfe"/><circle cx="258" cy="108" r="4" fill="#f5c9a6"/><circle cx="267" cy="108" r="4" fill="#e8b48c"/></g><path d="M300 80 c-6 -8 -18 -4 -18 6 c0 8 10 14 18 20 c8 -6 18 -12 18 -20 c0 -10 -12 -14 -18 -6z" fill="#ef4444" transform="scale(.7) translate(130 20)"/></svg>`,
+study:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#eff6ff"/><rect x="70" y="190" width="260" height="14" rx="4" fill="#b45309"/><g><path d="M140 188 L185 160 L185 175 L148 197z" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><path d="M230 188 L185 160 L185 175 L222 197z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/></g><g><rect x="96" y="90" width="10" height="80" fill="#475569"/><path d="M70 90 L132 90 L118 60 L84 60z" fill="#f59e0b"/></g><g><circle cx="270" cy="115" r="16" fill="#f5c9a6"/><rect x="255" y="131" width="30" height="50" rx="10" fill="#6366f1"/></g></svg>`,
+work:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#fff7ed"/><g><rect x="230" y="170" width="150" height="75" rx="4" fill="#b45309"/><rect x="300" y="112" width="56" height="52" rx="6" fill="#64748b"/><circle cx="352" cy="96" r="15" fill="#e8b48c"/><rect x="338" y="120" width="28" height="40" fill="#22c55e"/></g><g><rect x="40" y="185" width="140" height="12" rx="4" fill="#b45309"/><circle cx="105" cy="130" r="15" fill="#f5c9a6"/><rect x="91" y="145" width="28" height="44" rx="9" fill="#0ea5e9"/><polygon points="70,185 140,185 132,170 78,170" fill="#1f2937"/></g></svg>`,
+clean:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#f0f9ff"/><g><rect x="40" y="60" width="100" height="100" rx="4" fill="#bfdbfe" stroke="#78350f" stroke-width="8"/><line x1="90" y1="60" x2="90" y2="160" stroke="#78350f" stroke-width="6"/></g><g><circle cx="215" cy="110" r="16" fill="#f5c9a6"/><rect x="200" y="126" width="30" height="56" rx="10" fill="#38bdf8"/><line x1="230" y1="140" x2="268" y2="160" stroke="#38bdf8" stroke-width="9" stroke-linecap="round"/></g><line x1="268" y1="158" x2="308" y2="242" stroke="#78350f" stroke-width="7" stroke-linecap="round"/><rect x="292" y="238" width="34" height="12" rx="5" fill="#60a5fa"/><path d="M80 226 h44 l-6 34 h-32z" fill="#ef4444"/><path d="M330 90 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3 z" fill="#fbbf24"/></svg>`,
+cook:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#fff7ed"/><g><rect x="220" y="150" width="150" height="95" rx="6" fill="#334155"/><rect x="246" y="108" width="76" height="44" rx="8" fill="#ef4444"/><rect x="240" y="100" width="88" height="12" rx="6" fill="#b91c1c"/><path d="M262 92 q-5 -12 3 -20" stroke="#cbd5e1" stroke-width="4" fill="none"/><path d="M284 88 q-5 -14 3 -24" stroke="#cbd5e1" stroke-width="4" fill="none"/></g><g><circle cx="140" cy="120" r="16" fill="#f5c9a6"/><rect x="125" y="136" width="30" height="58" rx="10" fill="#ec4899"/><line x1="155" y1="152" x2="228" y2="128" stroke="#f5c9a6" stroke-width="9" stroke-linecap="round"/></g><circle cx="60" cy="190" r="11" fill="#ef4444"/><polygon points="95,178 105,200 85,200" fill="#f97316"/></svg>`,
+walk:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#f0fdf4"/><polygon points="120,300 280,300 230,160 170,160" fill="#e7d8b7"/><g><rect x="52" y="130" width="16" height="90" fill="#92400e"/><circle cx="60" cy="105" r="42" fill="#22c55e"/></g><g><circle cx="200" cy="120" r="14" fill="#f5c9a6"/><rect x="188" y="134" width="26" height="44" rx="9" fill="#6366f1"/><line x1="192" y1="178" x2="178" y2="215" stroke="#1e3a5f" stroke-width="9" stroke-linecap="round"/><line x1="210" y1="178" x2="226" y2="212" stroke="#1e3a5f" stroke-width="9" stroke-linecap="round"/><line x1="213" y1="148" x2="248" y2="170" stroke="#6366f1" stroke-width="8" stroke-linecap="round"/></g><line x1="248" y1="170" x2="286" y2="200" stroke="#475569" stroke-width="3"/><g><ellipse cx="300" cy="210" rx="26" ry="14" fill="#b45309"/><circle cx="326" cy="198" r="11" fill="#b45309"/><rect x="284" y="220" width="6" height="14" fill="#92400e"/><rect x="308" y="220" width="6" height="14" fill="#92400e"/></g></svg>`,
+watch:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#eef2ff"/><g><rect x="150" y="110" width="100" height="72" rx="6" fill="#111827"/><rect x="157" y="117" width="86" height="58" rx="3" fill="#60a5fa"/><rect x="140" y="205" width="120" height="12" rx="4" fill="#1f2937"/></g><g><rect x="90" y="222" width="220" height="46" rx="14" fill="#ef4444"/><rect x="100" y="196" width="200" height="34" rx="12" fill="#dc2626"/></g><circle cx="160" cy="188" r="15" fill="#f5c9a6"/><circle cx="240" cy="188" r="15" fill="#e8b48c"/><g><path d="M330 220 l26 0 l-5 32 h-16z" fill="#fff" stroke="#ef4444" stroke-width="4"/><circle cx="336" cy="214" r="5" fill="#fef3c7"/><circle cx="344" cy="210" r="5" fill="#fef3c7"/></g></svg>`,
+elena:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="#fff7ed"/><g><rect x="45" y="45" width="190" height="180" rx="6" fill="#bfdbfe" stroke="#78350f" stroke-width="10"/><line x1="140" y1="45" x2="140" y2="225" stroke="#78350f" stroke-width="6"/><circle cx="205" cy="75" r="16" fill="#fbbf24"/><g fill="#1e3a5f"><rect x="58" y="160" width="22" height="65"/><rect x="86" y="145" width="18" height="80"/><rect x="150" y="150" width="20" height="75"/><rect x="208" y="155" width="18" height="70"/></g><circle cx="72" cy="205" r="14" fill="#16a34a"/></g><g><rect x="255" y="205" width="120" height="12" rx="4" fill="#b45309"/><circle cx="310" cy="140" r="17" fill="#f5c9a6"/><rect x="294" y="157" width="32" height="50" rx="11" fill="#10b981"/><rect x="272" y="185" width="18" height="16" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/></g></svg>`
+};
+
+/* ---------------- REQUIRED ASSET PATHS ---------------- */
+const ASSETS={
+  hero:'assets/images/new_life_usa_hero.png',
+  city:'assets/images/big_American_city.png',
+  town:'assets/images/small_town.png',
+  elena:'assets/images/elena_email.png',
+  move:'assets/images/move.png', arrive:'assets/images/arrive.png',
+  start:'assets/images/start.png', travel:'assets/images/travel.png',
+  visit:'assets/images/visit.png', call:'assets/images/call.png',
+  study:'assets/images/study.png', work:'assets/images/work.png',
+  clean:'assets/images/clean.png', cook:'assets/images/cook.png',
+  walk:'assets/images/walk.png', watch:'assets/images/watch.png'
+};
+window.__imgFallback=function(el,key){
+  const wrap=document.createElement('div');
+  wrap.className='svg-fallback';
+  wrap.innerHTML=SVGC[key]||SVGC.hero;
+  el.replaceWith(wrap);
+};
+function imgTag(key,alt,eager){
+  return '<img src="'+ASSETS[key]+'" alt="'+alt+'"'+(eager?'':' loading="lazy"')+' onerror="window.__imgFallback(this,\''+key+'\')">';
+}
+
+/* ---------------- VOCAB DATA ---------------- */
+const VOCAB=[
+{id:'move',w:'move',pos:'verb',ipa:'/muːv/',ru:'переезжать',def:'to go and live in a new place',ex:['Elena moved to the USA last year.','I moved to a new city in 2020.']},
+{id:'arrive',w:'arrive',pos:'verb',ipa:'/əˈraɪv/',ru:'прибывать, приезжать',def:'to come to a place',ex:['We arrived in New York in the morning.','She arrived at the airport at six.']},
+{id:'start',w:'start',pos:'verb',ipa:'/stɑːt/',ru:'начинать',def:'to begin something',ex:['Maria started a new job on Monday.','I started English classes last week.']},
+{id:'travel',w:'travel',pos:'verb',ipa:'/ˈtrævl/',ru:'путешествовать',def:'to go to places, often far away',ex:['They travelled to Boston by train.','Did you travel last summer?']},
+{id:'visit',w:'visit',pos:'verb',ipa:'/ˈvɪzɪt/',ru:'посещать, навещать',def:'to go and see a person or a place',ex:['On Sunday we visited Central Park.','I visited my friend Anna yesterday.']},
+{id:'call',w:'call',pos:'verb',ipa:'/kɔːl/',ru:'звонить',def:'to phone somebody',ex:['I called my mum yesterday evening.','On the first day I called you.']},
+{id:'study',w:'study',pos:'verb',ipa:'/ˈstʌdi/',ru:'учиться, изучать',def:'to learn about something',ex:['He studied English for two years.','She studied every evening.']},
+{id:'work',w:'work',pos:'verb',ipa:'/wɜːk/',ru:'работать',def:'to do a job',ex:['My brother worked in a café last summer.','I didn\u2019t work on Sunday.']},
+{id:'clean',w:'clean',pos:'verb',ipa:'/kliːn/',ru:'убирать, чистить',def:'to make something not dirty',ex:['I cleaned my new apartment on Saturday.','Yesterday I cleaned the apartment.']},
+{id:'cook',w:'cook',pos:'verb',ipa:'/kʊk/',ru:'готовить (еду)',def:'to make food',ex:['She cooked dinner for her friends.','Yesterday I cooked pizza.']},
+{id:'walk',w:'walk',pos:'verb',ipa:'/wɔːk/',ru:'ходить пешком, гулять',def:'to go somewhere on foot',ex:['We walked to work yesterday.','In the evening I walked in the park.']},
+{id:'watch',w:'watch',pos:'verb',ipa:'/wɒtʃ/',ru:'смотреть',def:'to look at something for some time',ex:['They watched a film about New York.','Yesterday I watched TV.']}
+];
+const VOCABMAP={};VOCAB.forEach(v=>VOCABMAP[v.id]=v);
+
+/* ---------------- SUPPORT DICTIONARY ---------------- */
+const DICT={
+'life':{pos:'noun',ipa:'/laɪf/',ru:'жизнь',def:'the time when you live',ex:['She started a new life in the USA.']},
+'new':{pos:'adjective',ipa:'/njuː/',ru:'новый',def:'not old; first time',ex:['I have a new apartment.']},
+'job':{pos:'noun',ipa:'/dʒɒb/',ru:'работа (место, должность)',def:'work that you do for money',ex:['He started a new job on Monday.']},
+'apartment':{pos:'noun',ipa:'/əˈpɑːtmənt/',ru:'квартира',def:'rooms to live in, inside a building',ex:['Her apartment is small but nice.']},
+'suitcase':{pos:'noun',ipa:'/ˈsuːtkeɪs/',ru:'чемодан',def:'a bag for clothes when you travel',ex:['I arrived with two suitcases.']},
+'airport':{pos:'noun',ipa:'/ˈeəpɔːt/',ru:'аэропорт',def:'a place where planes start and finish trips',ex:['We were at the airport at six.']},
+'city':{pos:'noun',ipa:'/ˈsɪti/',ru:'(большой) город',def:'a very big town',ex:['New York is a big city.']},
+'country':{pos:'noun',ipa:'/ˈkʌntri/',ru:'страна',def:'a nation with its own government',ex:['Did you visit another country?']},
+'friend':{pos:'noun',ipa:'/frend/',ru:'друг',def:'a person you like and spend time with',ex:['I visited Central Park with my new friend Anna.']},
+'family':{pos:'noun',ipa:'/ˈfæməli/',ru:'семья',def:'your parents, children, brothers and sisters',ex:['Did you call your family?']},
+'dinner':{pos:'noun',ipa:'/ˈdɪnə/',ru:'ужин',def:'the evening meal',ex:['Maria cooked dinner yesterday.']},
+'film':{pos:'noun',ipa:'/fɪlm/',ru:'фильм',def:'a story you watch on TV or at the cinema',ex:['We watched a good film last night.']},
+'train':{pos:'noun',ipa:'/treɪn/',ru:'поезд',def:'transport that runs on rails',ex:['They travelled to Boston by train.']},
+'park':{pos:'noun',ipa:'/pɑːk/',ru:'парк',def:'a green place in a city for walking',ex:['We walked in the park on Sunday.']},
+'teacher':{pos:'noun',ipa:'/ˈtiːtʃə/',ru:'учитель',def:'a person who teaches',ex:['My teacher is very friendly.']},
+'English':{pos:'noun / adjective',ipa:'/ˈɪŋɡlɪʃ/',ru:'английский (язык)',def:'the language of the UK and the USA',ex:['I studied English every evening.']},
+'window':{pos:'noun',ipa:'/ˈwɪndəʊ/',ru:'окно',def:'an opening in a wall with glass',ex:['There was a big window in my room.']},
+'street':{pos:'noun',ipa:'/striːt/',ru:'улица',def:'a road in a city or town',ex:['There were two trees in the street.']},
+'tree':{pos:'noun',ipa:'/triː/',ru:'дерево',def:'a big tall plant',ex:['There were two trees in the street.']},
+'yesterday':{pos:'adverb',ipa:'/ˈjestədeɪ/',ru:'вчера',def:'on the day before today',ex:['Yesterday I cleaned the apartment.']},
+'last':{pos:'adjective',ipa:'/lɑːst/',ru:'прошлый',def:'before this one',ex:['Last week I started English classes.']},
+'week':{pos:'noun',ipa:'/wiːk/',ru:'неделя',def:'seven days',ex:['Last week was busy.']},
+'month':{pos:'noun',ipa:'/mʌnθ/',ru:'месяц',def:'about thirty days',ex:['I arrived two months ago.']},
+'year':{pos:'noun',ipa:'/jɪə/',ru:'год',def:'twelve months',ex:['Elena moved to New York last year.']},
+'ago':{pos:'adverb',ipa:'/əˈɡəʊ/',ru:'назад, тому назад',def:'before now',ex:['I arrived two months ago.']},
+'first':{pos:'adjective',ipa:'/fɜːst/',ru:'первый',def:'number one in order',ex:['On the first day I called you.']},
+'day':{pos:'noun',ipa:'/deɪ/',ru:'день',def:'twenty-four hours; the time when it is light',ex:['On the first day I was happy.']},
+'often':{pos:'adverb',ipa:'/ˈɒfn/',ru:'часто',def:'many times',ex:['I often walk in the park.']},
+'friendly':{pos:'adjective',ipa:'/ˈfrendli/',ru:'дружелюбный',def:'kind and nice to people',ex:['My teacher is very friendly.']},
+'great':{pos:'adjective',ipa:'/ɡreɪt/',ru:'замечательный',def:'very good',ex:['It was great!']},
+'difficult':{pos:'adjective',ipa:'/ˈdɪfɪkəlt/',ru:'трудный',def:'not easy',ex:['English was difficult at first.']},
+'easy':{pos:'adjective',ipa:'/ˈiːzi/',ru:'лёгкий',def:'not difficult',ex:['This exercise is easy.']},
+'question':{pos:'noun',ipa:'/ˈkwestʃən/',ru:'вопрос',def:'you say it to get an answer',ex:['Answer the questions, please.']},
+'answer':{pos:'noun / verb',ipa:'/ˈɑːnsə/',ru:'ответ; отвечать',def:'you say it after a question',ex:['Choose the correct answer.']},
+'rule':{pos:'noun',ipa:'/ruːl/',ru:'правило',def:'it says what is correct',ex:['Read the rule again.']},
+'example':{pos:'noun',ipa:'/ɪɡˈzɑːmpl/',ru:'пример',def:'one thing that shows the rule',ex:['Look at the examples.']},
+'sound':{pos:'noun',ipa:'/saʊnd/',ru:'звук',def:'what you hear',ex:['The ending -ed has three sounds.']},
+'verb':{pos:'noun',ipa:'/vɜːb/',ru:'глагол',def:'an action word: work, cook, call',ex:['Add -ed to regular verbs.']},
+'ending':{pos:'noun',ipa:'/ˈendɪŋ/',ru:'окончание',def:'the last letters of a word',ex:['The ending is -ed.']},
+'listen':{pos:'verb',ipa:'/ˈlɪsn/',ru:'слушать',def:'to hear carefully',ex:['Listen and repeat.']},
+'repeat':{pos:'verb',ipa:'/rɪˈpiːt/',ru:'повторять',def:'to say again',ex:['Listen and repeat after the audio.']},
+'check':{pos:'verb',ipa:'/tʃek/',ru:'проверять',def:'to look to see if something is correct',ex:['Check your answers.']},
+'correct':{pos:'adjective',ipa:'/kəˈrekt/',ru:'правильный',def:'right; no mistakes',ex:['Choose the correct form.']},
+'wrong':{pos:'adjective',ipa:'/rɒŋ/',ru:'неправильный',def:'not correct',ex:['This answer is wrong.']},
+'weekend':{pos:'noun',ipa:'/ˌwiːkˈend/',ru:'выходные',def:'Saturday and Sunday',ex:['What did you do last weekend?']},
+'morning':{pos:'noun',ipa:'/ˈmɔːnɪŋ/',ru:'утро',def:'the early part of the day',ex:['We arrived in the morning.']},
+'evening':{pos:'noun',ipa:'/ˈiːvnɪŋ/',ru:'вечер',def:'the last part of the day',ex:['I called my mum yesterday evening.']},
+'class':{pos:'noun',ipa:'/klɑːs/',ru:'занятие, урок',def:'a lesson with a teacher and students',ex:['Last week I started English classes.']},
+'busy':{pos:'adjective',ipa:'/ˈbɪzi/',ru:'занятой',def:'having a lot to do',ex:['Were they busy yesterday?']},
+'late':{pos:'adjective',ipa:'/leɪt/',ru:'опоздавший, поздний',def:'after the correct time',ex:['You were late!']},
+'language':{pos:'noun',ipa:'/ˈlæŋɡwɪdʒ/',ru:'язык',def:'words people speak: English, Russian',ex:['The language was difficult at first.']},
+'live':{pos:'verb',ipa:'/lɪv/',ru:'жить',def:'to have your home in a place',ex:['Would you like to live in a big city?']}
+};
+
+/* ---------------- TTS AUDIO ---------------- */
+let GBVOICE=null;
+function pickVoice(){
+  if(!window.speechSynthesis)return;
+  const vs=speechSynthesis.getVoices();
+  GBVOICE=vs.find(v=>v.lang==='en-GB')||vs.find(v=>v.lang&&v.lang.startsWith('en'))||null;
+}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+else{document.getElementById('audio-note').innerHTML='🔇 Audio is not available in this browser. Use the transcription and the examples — the tasks still work.';}
+function speak(text,rate){
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-GB'; if(GBVOICE)u.voice=GBVOICE;
+  u.rate=rate||0.85; u.pitch=1;
+  speechSynthesis.speak(u);
+}
+
+/* ---------------- STARS ---------------- */
+let stars=0;
+function addStar(){
+  stars++;
+  document.getElementById('starcount').textContent=stars;
+  const ic=document.getElementById('staricon');ic.classList.add('pop');setTimeout(()=>ic.classList.remove('pop'),300);
+}
+
+/* ---------------- NAVIGATION ---------------- */
+const SECTIONS=[
+ {id:'s1',n:'1. Preparation — Vocabulary & Grammar'},
+ {id:'s2',n:'2. Warm-up — Big city or small town?'},
+ {id:'s3',n:'3. Revision — was / were, there was / there were'},
+ {id:'s4',n:'4. Vocabulary — Look, think and match'},
+ {id:'s5',n:'5. Vocabulary — Make phrases, add time'},
+ {id:'s6',n:'6. Grammar — Elena\u2019s message'},
+ {id:'s7',n:'7. Grammar practice — Past Simple'},
+ {id:'s8',n:'8. Pronunciation — -ed /t/ /d/ /ɪd/'},
+ {id:'s9',n:'9. Reading — An email from Elena'},
+ {id:'s10',n:'10. Listening — Listen and choose'},
+ {id:'s11',n:'11. Speaking — A new life, your story'},
+ {id:'s12',n:'12. Review — Can you remember?'},
+ {id:'s13',n:'13. Homework'}
+];
+let cur=0;
+function go(i){
+  if(i<0||i>=SECTIONS.length)return;
+  cur=i;
+  document.querySelectorAll('section.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(SECTIONS[i].id).classList.add('active');
+  document.getElementById('nav-ctr').textContent='Section '+(i+1)+' of 13';
+  document.getElementById('btn-prev').disabled=(i===0);
+  document.getElementById('btn-next').disabled=(i===SECTIONS.length-1);
+  document.getElementById('progressbar').style.width=((i+1)/SECTIONS.length*100)+'%';
+  document.querySelectorAll('#menu button').forEach((b,j)=>b.classList.toggle('cur',j===i));
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('btn-next').addEventListener('click',()=>go(cur+1));
+document.getElementById('btn-prev').addEventListener('click',()=>go(cur-1));
+(function buildMenu(){
+  const m=document.getElementById('menu');
+  SECTIONS.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.innerHTML='<span class="n">'+(i+1)+'</span><span>'+s.n+'</span>';
+    b.addEventListener('click',()=>{go(i);m.classList.remove('open');});
+    m.appendChild(b);
+  });
+  const hw=document.createElement('a');
+  hw.className='hwlink';hw.href='homework11A.html';
+  hw.innerHTML='📝 <span>Homework page — homework11A.html</span>';
+  m.appendChild(hw);
+  document.getElementById('menubtn').addEventListener('click',e=>{e.stopPropagation();m.classList.toggle('open');});
+  document.addEventListener('click',e=>{if(!m.contains(e.target))m.classList.remove('open');});
+})();
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeCard();return;}
+  if(document.getElementById('overlay').classList.contains('open'))return;
+  const t=e.target.tagName;
+  if(t==='TEXTAREA'||t==='INPUT')return;
+  if(e.key==='ArrowRight')go(cur+1);
+  if(e.key==='ArrowLeft')go(cur-1);
+});
+
+/* ---------------- VOCAB MODAL ---------------- */
+const overlay=document.getElementById('overlay');
+const vcard=document.getElementById('vcard');
+function openCard(key){
+  const v=VOCABMAP[key], d=DICT[key];
+  if(!v&&!d)return;
+  let html='<button class="closex" aria-label="Close">✕</button>';
+  if(v){
+    html+='<div class="vimg">'+imgTag(v.id,v.w+' — illustration',true)+'</div>';
+    html+='<h3>'+v.w+' <span class="pos">'+v.pos+'</span></h3>';
+    html+='<div class="ipa">'+v.ipa+' <button class="spk spkbtn" data-say="'+v.w+'">🔊</button></div>';
+    html+='<div class="def">'+v.def+'</div>';
+    html+='<div class="exs">'+v.ex.map(x=>'<p><button class="spk spkbtn" data-say="'+x.replace(/’/g,"'")+'">🔊</button><span>'+x+'</span></p>').join('')+'</div>';
+    html+='<button class="trbtn">👁 View translation</button><div class="ruline">'+v.ru+'</div>';
+  }else{
+    html+='<div style="height:8px"></div>';
+    html+='<h3>'+key+' <span class="pos">'+d.pos+'</span></h3>';
+    html+='<div class="ipa">'+d.ipa+' <button class="spk spkbtn" data-say="'+key+'">🔊</button></div>';
+    html+='<div class="def">'+d.def+'</div>';
+    html+='<div class="exs">'+d.ex.map(x=>'<p><button class="spk spkbtn" data-say="'+x+'">🔊</button><span>'+x+'</span></p>').join('')+'</div>';
+    html+='<button class="trbtn">👁 View translation</button><div class="ruline">'+d.ru+'</div>';
+  }
+  vcard.innerHTML=html;
+  overlay.classList.add('open');
+  vcard.querySelector('.closex').addEventListener('click',closeCard);
+  vcard.querySelector('.trbtn').addEventListener('click',function(){
+    const open=vcard.querySelector('.ruline').classList.toggle('open');
+    this.textContent=open?'🙈 Hide translation':'👁 View translation';
+  });
+}
+function closeCard(){overlay.classList.remove('open');}
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeCard();});
+
+/* ---------------- GLOBAL DELEGATION ---------------- */
+document.addEventListener('click',e=>{
+  const cw=e.target.closest('.cw');
+  if(cw){openCard(cw.dataset.w);return;}
+  const sp=e.target.closest('.spkbtn');
+  if(sp){speak(sp.dataset.say,parseFloat(sp.dataset.rate||'0.85'));}
+});
+
+/* ---------------- SECTION 1: reference panels ---------------- */
+(function(){
+  const cv=document.getElementById('card-vocab'),cg=document.getElementById('card-gram');
+  const pv=document.getElementById('ref-vocab'),pg=document.getElementById('ref-gram');
+  function activate(which){
+    if(which==='v'){cv.classList.add('sel');cg.classList.remove('sel');pv.classList.add('open');pg.classList.remove('open');cv.setAttribute('aria-expanded','true');cg.setAttribute('aria-expanded','false');}
+    else{cg.classList.add('sel');cv.classList.remove('sel');pg.classList.add('open');pv.classList.remove('open');cg.setAttribute('aria-expanded','true');cv.setAttribute('aria-expanded','false');}
+  }
+  cv.addEventListener('click',()=>activate('v'));
+  cg.addEventListener('click',()=>activate('g'));
+  const list=document.getElementById('vocab-list');
+  VOCAB.forEach((v,i)=>{
+    const b=document.createElement('button');
+    b.className='vchip'+(i>=8?' hidden-item':'');
+    b.innerHTML=v.w+' <small style="color:var(--muted);font-weight:700">'+v.ipa+'</small>';
+    b.addEventListener('click',()=>openCard(v.id));
+    list.appendChild(b);
+  });
+  const sf=document.getElementById('showfull');
+  sf.addEventListener('click',()=>{
+    const exp=list.classList.toggle('expanded');
+    sf.textContent=exp?'▲ Show less':'▼ Show full list (12)';
+  });
+})();
+
+/* ---------------- IMAGE HOLDERS (required asset paths) ---------------- */
+document.getElementById('hero-holder').innerHTML=imgTag('hero','A woman with suitcases looking at the New York skyline',true);
+document.getElementById('warm-city').innerHTML=imgTag('city','Busy American city street with taxis',true);
+document.getElementById('warm-town').innerHTML=imgTag('town','Cosy small town street',true);
+document.getElementById('read-img').innerHTML=imgTag('elena','Elena in her small apartment with a big window');
+
+document.querySelectorAll('.choosebtn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.choosebtn').forEach(x=>x.classList.remove('btn-amber'));
+    b.classList.add('btn-amber');
+    b.textContent=b.dataset.c==='city'?'Great! Tell your teacher why 🏙 ✓':'Great! Tell your teacher why 🏡 ✓';
+  });
+});
+
+/* ---------------- CHOICE QUIZ ENGINE ---------------- */
+function buildQuiz(mountId,items,opts){
+  opts=opts||{};
+  const mount=document.getElementById(mountId);
+  const state={firstTry:0,answered:0};
+  function render(){
+    mount.innerHTML='';state.answered=0;state.firstTry=0;
+    items.forEach((it,qi)=>{
+      const q=document.createElement('div');q.className='qitem';
+      q.innerHTML='<div class="qtext">'+(items.length>1?(qi+1)+'. ':'')+it.q+'</div>';
+      const orow=document.createElement('div');orow.className='opts';
+      const fb=document.createElement('div');fb.className='fb';
+      let attempts=0,locked=false;
+      it.options.forEach((op,oi)=>{
+        const b=document.createElement('button');
+        b.className='opt';b.innerHTML=op;
+        b.addEventListener('click',()=>{
+          if(locked)return;
+          if(oi===it.a){
+            locked=true;b.classList.add('correct');
+            orow.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+            fb.className='fb show good';fb.textContent='✓ Correct!'+(attempts===0?' Great job!':'');
+            state.answered++;if(attempts===0){state.firstTry++;addStar();}
+            if(it.why){fb.innerHTML+=' <span style="color:var(--muted);font-weight:700">'+it.why+'</span>';}
+            if(opts.onDone&&state.answered===items.length)opts.onDone(state);
+          }else{
+            attempts++;
+            b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);
+            if(attempts===1){fb.className='fb show tryagain';fb.textContent='✗ Not quite — try again!';}
+            else{
+              locked=true;
+              orow.querySelectorAll('.opt')[it.a].classList.add('reveal');
+              orow.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+              fb.className='fb show revealmsg';
+              fb.textContent='💡 The correct answer is highlighted. '+(it.why||'');
+              state.answered++;
+              if(opts.onDone&&state.answered===items.length)opts.onDone(state);
+            }
+          }
+        });
+        orow.appendChild(b);
+      });
+      q.appendChild(orow);q.appendChild(fb);mount.appendChild(q);
+    });
+  }
+  render();
+  return{reset:render};
+}
+
+/* ---------------- SECTION 3: revision quiz ---------------- */
+buildQuiz('quiz-rev',[
+{q:'I ___ at home <span class="cw" data-w="yesterday">yesterday</span>.',options:['was','were'],a:0,why:'I / he / she / it → was.'},
+{q:'They ___ in the <span class="cw" data-w="park">park</span> on Sunday.',options:['was','were'],a:1,why:'you / we / they → were.'},
+{q:'___ you at <span class="cw" data-w="work">work</span> on Monday?',options:['Was','Were'],a:1,why:'With you → Were you …?'},
+{q:'There ___ a big <span class="cw" data-w="window">window</span> in the room.',options:['was','were'],a:0,why:'There was + one thing (singular).'},
+{q:'There ___ two <span class="cw" data-w="tree">trees</span> in the <span class="cw" data-w="street">street</span>.',options:['was','were'],a:1,why:'There were + two trees (plural).'},
+{q:'We ___ at the <span class="cw" data-w="airport">airport</span> at six o\u2019clock.',options:['was','were'],a:1,why:'we → were.'}
+]);
+
+/* ---------------- MATCH ENGINE (drag + tap) ---------------- */
+function buildMatch(chipsId,targetsId,scoreId,doneId,pairs,resetBtn){
+  const chipsEl=document.getElementById(chipsId),targetsEl=document.getElementById(targetsId);
+  const scoreEl=document.getElementById(scoreId),doneEl=document.getElementById(doneId);
+  let selected=null,matched=0,attempts={},dragId=null;
+  function shuffle(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+  function render(){
+    selected=null;matched=0;attempts={};
+    chipsEl.innerHTML='';targetsEl.innerHTML='';
+    doneEl.classList.remove('show');
+    shuffle(pairs).forEach(p=>{
+      const c=document.createElement('button');
+      c.className='mchip';c.textContent=p.chip;c.dataset.id=p.id;c.draggable=true;
+      c.addEventListener('click',()=>{
+        if(c.classList.contains('used'))return;
+        if(selected===c){c.classList.remove('sel');selected=null;return;}
+        if(selected)selected.classList.remove('sel');
+        selected=c;c.classList.add('sel');
+      });
+      c.addEventListener('dragstart',e=>{dragId=p.id;e.dataTransfer.setData('text/plain',p.id);});
+      chipsEl.appendChild(c);
+    });
+    shuffle(pairs).forEach(p=>{
+      const t=document.createElement('div');
+      t.className='mtarget'+(p.img?'':' ptarget');t.dataset.id=p.id;t.tabIndex=0;
+      t.innerHTML=(p.img?imgTag(p.img,p.chip+' — picture'):'<span>'+p.label+'</span>')+'<span class="tick">✔</span><span class="ans">'+p.chip+'</span>';
+      function tryMatch(){
+        if(t.classList.contains('matched')||t.classList.contains('revealed'))return;
+        const wantId=dragId||(selected&&selected.dataset.id);
+        dragId=null;
+        const chip=wantId?chipsEl.querySelector('.mchip[data-id="'+wantId+'"]'):null;
+        if(!chip||chip.classList.contains('used'))return;
+        if(chip.dataset.id===p.id){
+          t.classList.add('matched');chip.classList.add('used');chip.classList.remove('sel');
+          if(selected===chip)selected=null;
+          matched++;scoreEl.textContent='Matched: '+matched+' / '+pairs.length;
+          if(matched===pairs.length){doneEl.classList.add('show');addStar();}
+        }else{
+          t.classList.add('shake');setTimeout(()=>t.classList.remove('shake'),450);
+          attempts[p.id]=(attempts[p.id]||0)+1;
+          if(attempts[p.id]>=2){
+            const rightChip=chipsEl.querySelector('.mchip[data-id="'+p.id+'"]');
+            t.classList.add('revealed');rightChip.classList.add('used');rightChip.classList.remove('sel');
+            if(selected===rightChip)selected=null;
+            matched++;scoreEl.textContent='Matched: '+matched+' / '+pairs.length;
+            if(matched===pairs.length)doneEl.classList.add('show');
+          }
+          chip.classList.remove('sel');if(selected===chip)selected=null;
+        }
+      }
+      t.addEventListener('click',tryMatch);
+      t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tryMatch();}});
+      t.addEventListener('dragover',e=>{e.preventDefault();t.classList.add('over');});
+      t.addEventListener('dragleave',()=>t.classList.remove('over'));
+      t.addEventListener('drop',e=>{e.preventDefault();t.classList.remove('over');dragId=e.dataTransfer.getData('text/plain');tryMatch();});
+      targetsEl.appendChild(t);
+    });
+    scoreEl.textContent='Matched: 0 / '+pairs.length;
+  }
+  document.getElementById(resetBtn).addEventListener('click',render);
+  render();
+}
+
+/* Section 4 — word↔picture (assets/images/move.png, travel.png, visit.png, …) */
+buildMatch('match-chips','match-targets','match-score','match-done',[
+{id:'move',chip:'move',img:'move'},{id:'arrive',chip:'arrive',img:'arrive'},
+{id:'travel',chip:'travel',img:'travel'},{id:'visit',chip:'visit',img:'visit'},
+{id:'call',chip:'call',img:'call'},{id:'study',chip:'study',img:'study'},
+{id:'clean',chip:'clean',img:'clean'},{id:'cook',chip:'cook',img:'cook'}
+],'match-reset');
+
+/* Section 5 — verb↔phrase */
+buildMatch('phrase-chips','phrase-targets','phrase-score','phrase-done',[
+{id:'p1',chip:'move',label:'… to a new <span class="cw" data-w="city">city</span>'},
+{id:'p2',chip:'arrive',label:'… in New York'},
+{id:'p3',chip:'start',label:'… a new <span class="cw" data-w="job">job</span>'},
+{id:'p4',chip:'study',label:'… <span class="cw" data-w="English">English</span>'},
+{id:'p5',chip:'cook',label:'… <span class="cw" data-w="dinner">dinner</span>'},
+{id:'p6',chip:'clean',label:'… the <span class="cw" data-w="apartment">apartment</span>'},
+{id:'p7',chip:'call',label:'… my <span class="cw" data-w="family">family</span>'},
+{id:'p8',chip:'walk',label:'… in the <span class="cw" data-w="park">park</span>'}
+],'phrase-reset');
+
+/* ---------------- SECTION 6: discovery ---------------- */
+buildQuiz('quiz-discovery',[
+{q:'Look at: <b>moved, arrived, studied</b>. What <span class="cw" data-w="ending">ending</span> do the <span class="cw" data-w="verb">verbs</span> have?',options:['-ed','-ing','-s'],a:0,why:'Regular Past Simple verbs end in -ed.'},
+{q:'Which word makes the sentence negative: “She ___ work on Sundays.”?',options:['don\u2019t','didn\u2019t','isn\u2019t'],a:1,why:'didn\u2019t + verb (no -ed!).'},
+{q:'Which word starts a Past Simple <span class="cw" data-w="question">question</span>?',options:['Do','Was','Did'],a:2,why:'Did + you / she / they + verb …?'},
+{q:'When did these actions finish?',options:['in the past','now','in the future'],a:0,why:'Past Simple = finished actions in the past.'}
+],{onDone:()=>{document.getElementById('showrule').style.display='block';}});
+document.getElementById('showrule').addEventListener('click',()=>{
+  document.getElementById('rulecard').style.display='block';
+  document.getElementById('rulecard').scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+/* ---------------- SECTION 7A ---------------- */
+buildQuiz('quiz-gram',[
+{q:'Last <span class="cw" data-w="year">year</span> Ivan ___ to Chicago.',options:['moves','moved','move'],a:1,why:'last year → Past Simple: move → moved.'},
+{q:'We ___ at the <span class="cw" data-w="airport">airport</span> at seven o\u2019clock.',options:['arrive','arrived','arrives'],a:1},
+{q:'Anna ___ <span class="cw" data-w="English">English</span> last summer.',options:['studyed','studys','studied'],a:2,why:'study → studied (y → i + ed). Careful with spelling!'},
+{q:'They ___ TV <span class="cw" data-w="yesterday">yesterday</span>.',options:['didn\u2019t watched','not watch','didn\u2019t watch'],a:2,why:'didn\u2019t + verb — no -ed after didn\u2019t.'},
+{q:'___ you <span class="cw" data-w="call">call</span> your mum last night?',options:['Were','Do','Did'],a:2,why:'Did + you + verb …?'},
+{q:'He ___ his <span class="cw" data-w="apartment">apartment</span> on Saturday.',options:['cleaneded','cleaned','cleaning'],a:1,why:'clean → cleaned. Just add -ed.'},
+{q:'Maria ___ <span class="cw" data-w="dinner">dinner</span> <span class="cw" data-w="yesterday">yesterday</span>.',options:['didn\u2019t cook','didn\u2019t cooked','doesn\u2019t cook'],a:0},
+{q:'Did she ___ Central <span class="cw" data-w="park">Park</span> last <span class="cw" data-w="month">month</span>?',options:['visited','visits','visit'],a:2,why:'After Did, use the verb without -ed.'}
+]);
+
+/* ---------------- SECTION 7B: scramble ---------------- */
+(function(){
+  const area=document.getElementById('scramble-area');
+  const items=[
+    {words:['Elena','moved','to','New','York'],note:'Elena moved to New York'},
+    {words:['We','didn\u2019t','travel','yesterday'],note:'We didn\u2019t travel yesterday'},
+    {words:['Did','you','call','your','family','?'],note:'Did you call your family?'}
+  ];
+  function shuffle(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+  items.forEach(it=>{
+    const box=document.createElement('div');box.className='sc-item';
+    box.innerHTML='<div class="sc-slots"></div><div class="sc-chips"></div>'+
+      '<div class="sc-row"><button class="btn-main btn-checksc">✔ Check</button><button class="btn-reset btn-resetsc">↺ Reset</button></div><div class="fb"></div>';
+    area.appendChild(box);
+    const slots=box.querySelector('.sc-slots'),chipRow=box.querySelector('.sc-chips'),fb=box.querySelector('.fb');
+    const checkBtn=box.querySelector('.btn-checksc');
+    function build(){
+      slots.innerHTML='';chipRow.innerHTML='';fb.className='fb';fb.textContent='';checkBtn.disabled=false;
+      shuffle(it.words).forEach(w=>{
+        const c=document.createElement('button');c.className='wchip';c.textContent=w;
+        c.addEventListener('click',()=>{
+          const s=document.createElement('button');s.className='wchip inslot';s.textContent=w;
+          s.addEventListener('click',()=>{s.remove();c.classList.remove('placed');});
+          slots.appendChild(s);c.classList.add('placed');
+        });
+        chipRow.appendChild(c);
+      });
+    }
+    checkBtn.addEventListener('click',()=>{
+      const built=[...slots.children].map(x=>x.textContent).join(' ');
+      if(built===it.words.join(' ')){
+        fb.className='fb show good';fb.textContent='✓ Perfect! “'+it.note+'”';addStar();checkBtn.disabled=true;
+      }else{
+        fb.className='fb show tryagain';fb.textContent='✗ Not yet — check the word order and try again.';
+      }
+    });
+    box.querySelector('.btn-resetsc').addEventListener('click',build);
+    build();
+  });
+})();
+
+/* ---------------- SECTION 8: sorting ---------------- */
+(function(){
+  const chipsEl=document.getElementById('sort-chips');
+  const bins={t:document.querySelector('#bin-t .dropzone'),d:document.querySelector('#bin-d .dropzone'),id:document.querySelector('#bin-id .dropzone')};
+  const binEls=document.querySelectorAll('.bin');
+  const words=[
+    {w:'worked',b:'t'},{w:'watched',b:'t'},{w:'walked',b:'t'},{w:'cooked',b:'t'},
+    {w:'arrived',b:'d'},{w:'cleaned',b:'d'},{w:'called',b:'d'},{w:'moved',b:'d'},{w:'studied',b:'d'},{w:'travelled',b:'d'},
+    {w:'started',b:'id'},{w:'visited',b:'id'}
+  ];
+  const scoreEl=document.getElementById('sort-score'),doneEl=document.getElementById('sort-done');
+  let selected=null,placed=0,attempts={},dragW=null;
+  function shuffle(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+  function render(){
+    chipsEl.innerHTML='';Object.values(bins).forEach(b=>b.innerHTML='');
+    selected=null;placed=0;attempts={};doneEl.classList.remove('show');
+    scoreEl.textContent='Sorted: 0 / 12';
+    shuffle(words).forEach(item=>{
+      const c=document.createElement('button');
+      c.className='wchip';c.innerHTML=item.w+' 🔈';c.draggable=true;c._item=item;
+      c.addEventListener('click',e=>{
+        e.stopPropagation();
+        speak(item.w,0.7);
+        if(c.classList.contains('placed2'))return;
+        if(selected===c){c.style.outline='';selected=null;return;}
+        if(selected)selected.style.outline='';
+        selected=c;c.style.outline='3px solid var(--navy)';
+      });
+      c.addEventListener('dragstart',e=>{dragW=item.w;e.dataTransfer.setData('text/plain',item.w);});
+      chipsEl.appendChild(c);
+    });
+    binEls.forEach(bin=>{
+      const key=bin.dataset.bin;
+      function tryPlace(wordStr){
+        const chip=[...chipsEl.children].find(x=>x.textContent.replace(' 🔈','')===wordStr&&!x.classList.contains('placed2'));
+        if(!chip)return;
+        const item=chip._item;
+        if(item.b===key){
+          chip.classList.add('placed2','ok');chip.style.outline='';bins[key].appendChild(chip);
+          if(selected===chip)selected=null;
+          placed++;scoreEl.textContent='Sorted: '+placed+' / 12';
+          if(placed===12){doneEl.classList.add('show');addStar();}
+        }else{
+          chip.classList.add('shake');setTimeout(()=>chip.classList.remove('shake'),450);
+          attempts[item.w]=(attempts[item.w]||0)+1;
+          if(attempts[item.w]>=2){
+            chip.classList.add('placed2','rev');chip.style.outline='';bins[item.b].appendChild(chip);
+            if(selected===chip)selected=null;
+            placed++;scoreEl.textContent='Sorted: '+placed+' / 12';
+            if(placed===12)doneEl.classList.add('show');
+          }else{
+            chip.style.outline='';if(selected===chip)selected=null;
+          }
+        }
+      }
+      bin.addEventListener('click',()=>{if(selected)tryPlace(selected.textContent.replace(' 🔈',''));});
+      bin.addEventListener('dragover',e=>{e.preventDefault();bin.classList.add('over');});
+      bin.addEventListener('dragleave',()=>bin.classList.remove('over'));
+      bin.addEventListener('drop',e=>{e.preventDefault();bin.classList.remove('over');tryPlace(e.dataTransfer.getData('text/plain')||dragW);dragW=null;});
+    });
+  }
+  document.getElementById('sort-reset').addEventListener('click',render);
+  render();
+})();
+
+buildQuiz('quiz-endings',[
+{q:'<button class="spk spkbtn" data-say="cleaned">🔊 Play</button> <button class="spk slow spkbtn" data-say="cleaned" data-rate="0.5">🐢 slow</button> — What is the sound of <b>-ed</b> in this word?',options:['/t/','/d/','/ɪd/'],a:1,why:'cleaned → /d/ (after n).'},
+{q:'<button class="spk spkbtn" data-say="watched">🔊 Play</button> <button class="spk slow spkbtn" data-say="watched" data-rate="0.5">🐢 slow</button> — What is the sound of <b>-ed</b>?',options:['/t/','/d/','/ɪd/'],a:0,why:'watched → /t/ (after ch).'},
+{q:'<button class="spk spkbtn" data-say="visited">🔊 Play</button> <button class="spk slow spkbtn" data-say="visited" data-rate="0.5">🐢 slow</button> — What is the sound of <b>-ed</b>?',options:['/t/','/d/','/ɪd/'],a:2,why:'visited → /ɪd/ (after t).'},
+{q:'<button class="spk spkbtn" data-say="travelled">🔊 Play</button> <button class="spk slow spkbtn" data-say="travelled" data-rate="0.5">🐢 slow</button> — What is the sound of <b>-ed</b>?',options:['/t/','/d/','/ɪd/'],a:1,why:'travelled → /d/ (after l).'}
+]);
+
+/* ---------------- SECTION 9 ---------------- */
+buildQuiz('quiz-reading',[
+{q:'Elena arrived in New York two months <span class="cw" data-w="ago">ago</span>.',options:['True ✓','False ✗'],a:0},
+{q:'On the <span class="cw" data-w="first">first</span> <span class="cw" data-w="day">day</span> Elena called Marina, and Marina <b>was</b> at home.',options:['True ✓','False ✗'],a:1,why:'Marina was at work.'},
+{q:'<b>There were</b> two trees in the <span class="cw" data-w="street">street</span>.',options:['True ✓','False ✗'],a:0},
+{q:'Elena started English <span class="cw" data-w="class">classes</span> last <span class="cw" data-w="month">month</span>.',options:['True ✓','False ✗'],a:1,why:'She started classes last week.'},
+{q:'Elena <b>didn\u2019t</b> work on Sunday.',options:['True ✓','False ✗'],a:0,why:'She visited Central Park with Anna.'}
+]);
+
+/* ---------------- SECTION 10 ---------------- */
+buildQuiz('quiz-listen',[
+{q:'<button class="spk spkbtn" data-say="Maria cooked dinner yesterday.">🔊 Play</button> <button class="spk slow spkbtn" data-say="Maria cooked dinner yesterday." data-rate="0.6">🐢 slow</button> — Which sentence do you hear?',options:['Maria cooked <b>dinner</b> yesterday.','Maria cooked <b>breakfast</b> yesterday.'],a:0},
+{q:'<button class="spk spkbtn" data-say="We walked to the park on Sunday.">🔊 Play</button> <button class="spk slow spkbtn" data-say="We walked to the park on Sunday." data-rate="0.6">🐢 slow</button> — Which sentence do you hear?',options:['We <b>worked</b> at the park on Sunday.','We <b>walked</b> to the park on Sunday.'],a:1,why:'walked /wɔːkt/ ≠ worked /wɜːkt/.'},
+{q:'<button class="spk spkbtn" data-say="He didn\u0027t call his family last week.">🔊 Play</button> <button class="spk slow spkbtn" data-say="He didn\u0027t call his family last week." data-rate="0.6">🐢 slow</button> — Which sentence do you hear?',options:['He <b>didn\u2019t call</b> his family last week.','He <b>called</b> his family last week.'],a:0},
+{q:'<button class="spk spkbtn" data-say="They arrived in Boston in the evening.">🔊 Play</button> <button class="spk slow spkbtn" data-say="They arrived in Boston in the evening." data-rate="0.6">🐢 slow</button> — Which sentence do you hear?',options:['They <b>travelled</b> to Boston in the evening.','They <b>arrived</b> in Boston in the evening.'],a:1},
+{q:'<button class="spk spkbtn" data-say="Did you study English yesterday?">🔊 Play</button> <button class="spk slow spkbtn" data-say="Did you study English yesterday?" data-rate="0.6">🐢 slow</button> — Which <span class="cw" data-w="question">question</span> do you hear?',options:['<b>Did you study</b> English yesterday?','<b>Did you start</b> English yesterday?'],a:0}
+]);
+
+/* ---------------- SECTION 12 ---------------- */
+const band=document.getElementById('review-band');
+buildQuiz('quiz-review',[
+{q:'What is the Past Simple of <b>study</b>?',options:['studied','studyed','studieds'],a:0,why:'y → i + ed.'},
+{q:'We ___ to work <span class="cw" data-w="yesterday">yesterday</span>.',options:['walk','walked','walks'],a:1},
+{q:'Find the <span class="cw" data-w="wrong">wrong</span> part: “He <u>didn\u2019t cleaned</u> the room.”',options:['didn\u2019t clean','didn\u2019t cleaned is correct','He not cleaned'],a:0,why:'didn\u2019t + verb (no -ed!).'},
+{q:'What is the sound of <b>-ed</b> in <b>visited</b>? <button class="spk spkbtn" data-say="visited">🔊</button>',options:['/t/','/d/','/ɪd/'],a:2},
+{q:'___ you arrive at seven o\u2019clock?',options:['Were','Do','Did'],a:2},
+{q:'There ___ two trees in the <span class="cw" data-w="street">street</span>.',options:['was','were','is'],a:1,why:'two trees → plural → there were.'},
+{q:'Which word means «переезжать»?',options:['move','visit','watch'],a:0},
+{q:'What is the sound of <b>-ed</b> in <b>worked</b>? <button class="spk spkbtn" data-say="worked">🔊</button>',options:['/d/','/t/','/ɪd/'],a:1}
+],{onDone:st=>{
+  band.classList.add('show');
+  if(st.firstTry>=7){band.style.background='var(--ok-l)';band.style.color='#14532d';band.textContent='🌟 '+st.firstTry+'/8 correct on the first try — fantastic! You can talk about a new life in the past.';}
+  else if(st.firstTry>=5){band.style.background='var(--amber-l)';band.style.color='#78350f';band.textContent='👍 '+st.firstTry+'/8 on the first try — good work! Look at the Grammar card in Section 1 again.';}
+  else{band.style.background='var(--sky2)';band.style.color='var(--navy)';band.textContent='💪 '+st.firstTry+'/8 on the first try — good try! Review Sections 6–8, then do the homework.';}
+}});
+
+/* ---------------- SECTION 13: homework Task 1 ---------------- */
+(function(){
+  const items=[
+    {q:'Yesterday I ___ (cook) dinner.',options:['cooked','cook','cooking'],a:0},
+    {q:'We ___ (not travel) last <span class="cw" data-w="week">week</span>.',options:['not travelled','didn\u2019t travelled','didn\u2019t travel'],a:2},
+    {q:'___ you visit your <span class="cw" data-w="family">family</span> on Sunday?',options:['Were','Did','Do'],a:1},
+    {q:'She ___ (start) English <span class="cw" data-w="class">classes</span> in March.',options:['started','startes','starting'],a:0},
+    {q:'I ___ at home in the <span class="cw" data-w="evening">evening</span>. (be)',options:['were','am','was'],a:2},
+    {q:'They ___ (watch) a good <span class="cw" data-w="film">film</span> last night.',options:['watch','watching','watched'],a:2}
+  ];
+  const mount=document.getElementById('quiz-hw');
+  const chosen={};
+  items.forEach((it,i)=>{
+    const q=document.createElement('div');q.className='qitem';q.dataset.qi=i;
+    q.innerHTML='<div class="qtext">'+(i+1)+'. '+it.q+'</div>';
+    const row=document.createElement('div');row.className='opts';
+    const fb=document.createElement('div');fb.className='fb';
+    it.options.forEach((op,oi)=>{
+      const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+      b.addEventListener('click',()=>{
+        row.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked','correct','wrong','reveal'));
+        b.classList.add('picked');chosen[i]=oi;fb.className='fb';
+      });
+      row.appendChild(b);
+    });
+    q.appendChild(row);q.appendChild(fb);mount.appendChild(q);
+  });
+  document.getElementById('hw-check').addEventListener('click',()=>{
+    let good=0;
+    items.forEach((it,i)=>{
+      const q=mount.querySelector('[data-qi="'+i+'"]');
+      const fb=q.querySelector('.fb');
+      const btns=q.querySelectorAll('.opt');
+      btns.forEach(x=>x.classList.remove('picked','correct','wrong','reveal'));
+      if(chosen[i]===undefined){fb.className='fb show tryagain';fb.textContent='— choose an answer, please';return;}
+      if(chosen[i]===it.a){good++;btns[it.a].classList.add('correct');fb.className='fb show good';fb.textContent='✓ Correct!';}
+      else{btns[chosen[i]].classList.add('wrong');btns[it.a].classList.add('reveal');fb.className='fb show revealmsg';fb.textContent='✗ The correct answer is: '+it.options[it.a];}
+    });
+    const done=document.getElementById('hw-done');
+    done.classList.add('show');
+    done.textContent='Your result: '+good+' / 6. '+(good===6?'Perfect — well done! 🌟 Now open the Homework page above.':'Check the mistakes, open the Grammar card in Section 1, then continue on the Homework page above.');
+  });
+})();
+
+/* Section 13 — Task 3 */
+(function(){
+  const el=document.getElementById('hw-pron');
+  ['worked','arrived','started','cleaned','watched','visited'].forEach(w=>{
+    const d=document.createElement('div');d.className='vchip';
+    d.innerHTML='<b>'+w+'</b><br><button class="spk spkbtn" data-say="'+w+'">🔊</button> <button class="spk slow spkbtn" data-say="'+w+'" data-rate="0.5">🐢</button> <button class="spk btn-tick" style="background:var(--ok-l);color:#14532d">I said it ✔</button>';
+    el.appendChild(d);
+  });
+  el.addEventListener('click',e=>{
+    const t=e.target.closest('.btn-tick');
+    if(t){t.textContent='said ✔✓';t.style.background='var(--ok)';t.style.color='#fff';}
+  });
+})();
+
+/* ---------------- INIT ---------------- */
+go(0);
+</script>
+</body>
+</html>
