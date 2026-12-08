@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Past Simple Lab · A1 Interactive Lesson</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/nunito@latest/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/nunito@latest/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/nunito@latest/800.css">
+<style>
+  :root{
+    --ink:#1e1b4b;
+    --mut:#6b7280;
+    --paper:#f6f4ff;
+    --surface:#ffffff;
+    --line:#e6e3f5;
+    --dom:#4f46e5;
+    --dom2:#2563eb;
+    --teal:#0d9488;
+    --teal2:#14b8a6;
+    --amber:#f59e0b;
+    --rose:#e11d48;
+    --ok:#16a34a;
+    --bad:#dc2626;
+    --warn:#b45309;
+    --soft:#eef2ff;
+    --soft2:#f3f1fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;background:var(--paper);}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    color:var(--ink);
+    background:transparent;
+    min-height:100vh;
+    padding-bottom:112px;
+    overflow-x:hidden;
+  }
+  *{scrollbar-width:thin;scrollbar-color:var(--dom) #ece9fb;}
+  ::-webkit-scrollbar{width:12px;height:12px;}
+  ::-webkit-scrollbar-track{background:#ece9fb;}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--dom),var(--teal));border-radius:99px;border:3px solid #ece9fb;}
+  ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--dom2),var(--teal2));}
+
+  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(79,70,229,.16), transparent 60%),
+    radial-gradient(900px 500px at 90% 0%, rgba(13,148,136,.14), transparent 60%),
+    linear-gradient(180deg,#f6f4ff,#eef2ff 60%,#f8f7ff);}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 18s ease-in-out infinite alternate;}
+  .b1{width:420px;height:420px;left:-120px;top:120px;background:rgba(79,70,229,.28);}
+  .b2{width:360px;height:360px;right:-100px;top:260px;background:rgba(20,184,166,.24);animation-delay:-6s;}
+  .b3{width:300px;height:300px;left:35%;bottom:-120px;background:rgba(245,158,11,.18);animation-delay:-12s;}
+  @keyframes drift{from{transform:translate3d(0,0,0) scale(1);}to{transform:translate3d(40px,-30px,0) scale(1.08);}}
+
+  header.topbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    padding:12px 18px;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;}
+  .brand small{color:var(--mut);font-weight:700;}
+  .logo{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,var(--dom),var(--teal));box-shadow:0 8px 18px rgba(79,70,229,.28);}
+  .top-actions{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:1;max-width:560px;min-width:240px;}
+  .sound-btn{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font:800 13px 'Nunito';color:var(--dom);cursor:pointer;transition:.2s;white-space:nowrap;}
+  .sound-btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(30,27,75,.08);}
+  .sound-btn.off{color:var(--mut);background:#f3f1fc;}
+  .progresswrap{display:flex;align-items:center;gap:10px;flex:1;min-width:180px;}
+  .bar{flex:1;height:12px;background:#e9e6f7;border-radius:99px;overflow:hidden;border:1px solid var(--line);}
+  #barFill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--dom),var(--teal),var(--amber));transition:width .5s ease;}
+  #barText{font-weight:800;font-size:13px;min-width:44px;text-align:right;}
+  #saveBadge{font-size:12px;color:var(--ok);font-weight:800;opacity:0;transition:opacity .3s;white-space:nowrap;}
+  #saveBadge.flash{opacity:1;}
+
+  nav.dots{display:flex;gap:8px;padding:14px 18px 0;max-width:1180px;margin:0 auto;overflow-x:auto;}
+  nav.dots button{
+    flex:none;border:1px solid var(--line);background:rgba(255,255,255,.85);
+    border-radius:99px;padding:8px 14px;font:800 13px 'Nunito';color:var(--mut);
+    cursor:pointer;display:flex;gap:8px;align-items:center;transition:.2s;
+  }
+  nav.dots button .n{width:22px;height:22px;border-radius:50%;background:#ece9fb;display:grid;place-items:center;font-size:12px;}
+  nav.dots button:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(30,27,75,.08);}
+  nav.dots button.cur{border-color:transparent;background:linear-gradient(135deg,var(--dom),var(--dom2));color:#fff;box-shadow:0 10px 24px rgba(79,70,229,.28);}
+  nav.dots button.cur .n{background:rgba(255,255,255,.22);color:#fff;}
+  nav.dots button.done .n{background:var(--ok);color:#fff;}
+
+  main{max-width:1180px;margin:0 auto;padding:18px;position:relative;z-index:1;}
+  .screen{display:none;}
+  .screen.active{display:block;animation:fadeUp .45s ease;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+  @keyframes shk{0%,100%{transform:none;}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+  .shake{animation:shk .4s;}
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    padding:24px;margin-bottom:18px;box-shadow:0 18px 40px rgba(30,27,75,.08);
+    position:relative;
+  }
+  h1{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:10px 0;font-weight:800;}
+  h2{font-size:24px;font-weight:800;margin-bottom:8px;}
+  h2 .tag{color:var(--dom);}
+  .lead{color:var(--mut);font-size:15px;margin-bottom:14px;line-height:1.55;}
+  .eyebrow{display:inline-block;background:var(--soft);color:var(--dom);border-radius:99px;padding:5px 12px;font:800 12px 'Nunito';letter-spacing:.4px;}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;}
+  .hero-art img{width:100%;height:auto;display:block;}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;}
+  .primary{border:0;background:linear-gradient(135deg,var(--dom),var(--dom2));color:#fff;border-radius:14px;padding:12px 22px;font:800 15px 'Nunito';cursor:pointer;box-shadow:0 12px 26px rgba(79,70,229,.3);transition:.2s;}
+  .primary:hover{transform:translateY(-2px);}
+  .ghost{border:1px solid var(--line);background:#fff;color:var(--dom);border-radius:14px;padding:12px 18px;font:800 15px 'Nunito';cursor:pointer;transition:.2s;}
+  .ghost:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(30,27,75,.08);}
+  .hint{font-size:13px;color:var(--mut);margin-top:12px;}
+
+  .vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;}
+  .vitem{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;transition:.2s;}
+  .vitem.open{border-color:var(--dom);box-shadow:0 0 0 3px rgba(79,70,229,.12);}
+  .wbtn{width:100%;border:0;background:transparent;padding:14px 16px;font:800 16px 'Nunito';color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;transition:.2s;}
+  .wbtn:hover{background:#f6f4ff;}
+  .vmark{width:22px;height:22px;border-radius:50%;background:#ece9fb;color:transparent;display:grid;place-items:center;font-size:12px;flex:none;}
+  .vitem.viewed .vmark{background:var(--ok);color:#fff;}
+  .wdetail{display:none;padding:0 16px 16px;border-top:1px dashed var(--line);}
+  .vitem.open .wdetail{display:block;animation:fadeUp .25s ease;}
+  .ipaline{display:flex;align-items:center;gap:10px;margin:12px 0 8px;flex-wrap:wrap;}
+  .ipa{font-size:15px;color:var(--dom);font-weight:800;background:var(--soft);padding:4px 10px;border-radius:10px;}
+  .exs{list-style:none;margin:8px 0 12px;}
+  .exs li{font-size:14px;color:#374151;padding:5px 0;display:flex;gap:8px;align-items:center;}
+  .exs li span{flex:1;}
+  .exs li::before{content:"•";color:var(--teal);font-weight:800;}
+  .speak{border:0;background:var(--soft);color:var(--dom);border-radius:10px;padding:6px 10px;cursor:pointer;font:800 13px 'Nunito';transition:.15s;flex:none;}
+  .speak:hover{background:#e0e7ff;transform:translateY(-1px);}
+  .speak.mini{padding:3px 8px;font-size:12px;}
+  .trbtn{border:1px solid #fcd34d;background:#fffbeb;color:var(--warn);border-radius:10px;padding:7px 12px;font:800 13px 'Nunito';cursor:pointer;transition:.2s;}
+  .trbtn:hover{transform:translateY(-1px);}
+  .rutr{margin-top:10px;font-weight:800;color:var(--warn);background:#fffbeb;border:1px dashed #fcd34d;border-radius:10px;padding:10px 12px;font-size:15px;}
+  .hidden{display:none;}
+
+  .gramcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px;}
+  .gcard{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fbfaff;}
+  .gcard h4{font-size:16px;margin-bottom:8px;}
+  .gcard p{font-size:14px;color:#374151;margin-bottom:8px;line-height:1.5;}
+  .gcard.wide{grid-column:1/-1;}
+  .edtable{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;}
+  .edcol{border-radius:14px;padding:12px;background:#fff;border:1px solid var(--line);}
+  .edcol h5{font-size:20px;margin-bottom:8px;}
+  .edcol button{display:block;width:100%;margin:4px 0;border:0;background:var(--soft2);border-radius:10px;padding:6px;font:800 13px 'Nunito';cursor:pointer;color:#374151;transition:.15s;}
+  .edcol button:hover{background:#e0e7ff;}
+
+  .chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px;}
+  .bank{background:var(--soft);color:#3730a3;border:1px dashed #a5b4fc;border-radius:99px;padding:6px 14px;font:800 14px 'Nunito';}
+  .bank.used{text-decoration:line-through;opacity:.5;}
+  .exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;}
+  .exitem{border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff;transition:.2s;}
+  .exitem:hover{box-shadow:0 14px 30px rgba(30,27,75,.08);}
+  .pic{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:12px;background:#edeff2;}
+  .sent{font-size:15px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;line-height:1.5;}
+  .num{font-weight:800;color:var(--mut);min-width:20px;}
+  input.ans{
+    border:0;border-bottom:2px solid #c7c3e0;background:transparent;
+    font:800 15px 'Nunito';color:var(--dom);padding:4px 8px;min-width:120px;flex:1;max-width:240px;
+    outline:none;transition:.2s;border-radius:8px;
+  }
+  input.ans:focus{border-color:var(--dom);background:#f6f4ff;}
+  input.ans.ok{border-color:var(--ok);color:var(--ok);background:#f0fdf4;}
+  input.ans.bad{border-color:var(--bad);color:var(--bad);background:#fef2f2;}
+  input.ans:disabled{opacity:.95;}
+  input.ans.wide{max-width:none;width:100%;}
+  .rowline{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff;margin-bottom:12px;}
+  .prompt{font-size:15px;line-height:1.6;}
+  .prompt .br{color:var(--dom);font-weight:800;}
+  .wordchip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font:800 14px 'Nunito';cursor:pointer;color:#374151;margin:2px;transition:.15s;}
+  .wordchip:hover{background:#e0e7ff;border-color:var(--dom);transform:translateY(-1px);}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chips button{border:1px solid var(--line);background:#f8f7ff;border-radius:99px;padding:6px 14px;font:800 14px 'Nunito';cursor:pointer;color:#374151;transition:.15s;}
+  .chips button:hover{background:#e0e7ff;border-color:var(--dom);transform:translateY(-1px);}
+  .chips button.sel{background:linear-gradient(135deg,var(--dom),var(--dom2));color:#fff;border-color:transparent;}
+  .chips.locked button{pointer-events:none;opacity:.85;}
+  .qline{display:flex;gap:10px;align-items:center;}
+  .mini{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font:800 12px 'Nunito';cursor:pointer;color:var(--mut);transition:.15s;}
+  .mini:hover{color:var(--bad);border-color:var(--bad);}
+  .exbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px;}
+  .checkbtn{border:0;background:linear-gradient(135deg,var(--dom),var(--dom2));color:#fff;border-radius:14px;padding:12px 24px;font:800 15px 'Nunito';cursor:pointer;box-shadow:0 12px 26px rgba(79,70,229,.28);transition:.2s;}
+  .checkbtn:hover{transform:translateY(-2px);}
+  .fb{font-weight:800;font-size:14px;}
+  .fb.good{color:var(--ok);}
+  .fb.mid{color:var(--warn);}
+  .fb.badf{color:var(--bad);}
+  .rvlink{background:none;border:none;color:var(--mut);text-decoration:underline;cursor:pointer;font:800 13px 'Nunito';}
+  .rvlink:hover{color:var(--bad);}
+  .given{color:var(--ok);font-weight:800;border-bottom:2px solid var(--ok);padding:0 6px;}
+  .example{color:var(--mut);font-style:italic;font-size:14px;}
+
+  .player{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:#fbfaff;border-radius:18px;padding:14px 18px;margin:14px 0;}
+  .playbtn{border:0;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;width:48px;height:48px;border-radius:50%;font-size:18px;cursor:pointer;flex:none;box-shadow:0 10px 22px rgba(13,148,136,.28);transition:.2s;}
+  .playbtn:hover{transform:scale(1.05);}
+  .pnote{font-size:13px;color:var(--mut);}
+  .perr{color:var(--bad);font-weight:800;font-size:13px;}
+
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 20px;}
+  .stat{background:var(--soft);color:#3730a3;border-radius:14px;padding:12px 18px;font:800 14px 'Nunito';}
+  .stat.g{background:#f0fdf4;color:#166534;}
+  .stat.r{background:#fef2f2;color:#991b1b;}
+  .mcard{border:1px solid var(--line);border-left:6px solid var(--bad);border-radius:18px;padding:16px 18px;background:#fff;margin-bottom:14px;}
+  .mtag{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+  .mrow{font-size:15px;padding:8px 12px;border-radius:12px;margin:6px 0;line-height:1.5;}
+  .mrow.bad{background:#fef2f2;color:#991b1b;text-decoration:line-through;}
+  .mrow.good{background:#f0fdf4;color:#166534;font-weight:800;}
+  .mexp{margin-top:10px;font-size:14px;color:#374151;background:#fffbeb;border:1px dashed #fcd34d;border-radius:12px;padding:10px 14px;line-height:1.55;}
+  .bigwin{text-align:center;padding:36px;}
+  .bigwin .emo{font-size:64px;}
+
+  footer.navbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:rgba(255,255,255,.9);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);padding:14px 18px;
+    display:flex;align-items:center;gap:14px;
+  }
+  footer.navbar button{border:0;border-radius:14px;padding:12px 24px;font:800 15px 'Nunito';cursor:pointer;transition:.2s;}
+  #backBtn{background:#ece9fb;color:#374151;}
+  #nextBtn{background:linear-gradient(135deg,var(--dom),var(--dom2));color:#fff;margin-left:auto;box-shadow:0 12px 26px rgba(79,70,229,.3);}
+  #nextBtn:hover{transform:translateY(-2px);}
+  #nextBtn:disabled{background:#c7c3e0;box-shadow:none;cursor:not-allowed;transform:none;}
+  #backBtn:disabled{opacity:.4;cursor:not-allowed;}
+  #screenTitle{font-weight:800;color:var(--mut);font-size:14px;}
+
+  .toast{
+    position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);
+    background:#1e1b4b;color:#fff;padding:12px 18px;border-radius:14px;font:800 14px 'Nunito';
+    opacity:0;pointer-events:none;transition:.25s;z-index:100;max-width:90vw;text-align:center;
+    box-shadow:0 18px 40px rgba(30,27,75,.3);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;}
+    .brand{font-size:15px;}
+    .brand small{display:none;}
+    nav.dots button .lb{display:none;}
+    .exgrid{grid-template-columns:1fr;}
+    #screenTitle{display:none;}
+    body{padding-bottom:92px;}
+    .card{padding:18px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+<header class="topbar">
+  <div class="brand"><span class="logo">⏱</span><span>Past Simple Lab <small>· regular verbs · A1</small></span></div>
+  <div class="top-actions">
+    <button id="soundToggle" class="sound-btn" aria-pressed="true">🔊 Sound on</button>
+    <div class="progresswrap">
+      <div class="bar"><div id="barFill"></div></div>
+      <span id="barText">0%</span>
+      <span id="saveBadge">💾 saved</span>
+    </div>
+  </div>
+</header>
+
+<nav class="dots" id="dots" aria-label="Lesson screens"></nav>
+
+<main id="main">
+  <section class="screen active" id="screen1">
+    <div class="card hero">
+      <div>
+        <span class="eyebrow">UNIT 11 · A1 · RUSSIAN SUPPORT</span>
+        <h1>Past simple: regular verbs</h1>
+        <p class="lead">Review the lesson words, hear British pronunciation, check the grammar, then practise. Your progress saves automatically — and you can move between screens at any time.</p>
+        <div class="hero-cta">
+          <button class="primary" id="startPractice">Start practice →</button>
+          <button class="ghost" id="openFirstWord">Explore words</button>
+        </div>
+        <p class="hint">Tip: click a word below → transcription, audio, examples, and a hidden Russian translation.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="assets/images/small_town.png" alt="">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag">1 ·</span> Word & phrase explorer</h2>
+      <p class="lead">Click a word or phrase. Read the British transcription, press 🔊, study the examples, then reveal the Russian translation only when you need it.</p>
+      <p class="lead">Words reviewed: <b id="vCounter">0 / 26</b> <span id="vDoneMsg" class="hidden" style="color:var(--ok);font-weight:800;">— all reviewed!</span></p>
+      <div id="vocabList" class="vocab-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag">✏️</span> Grammar mini-guide</h2>
+      <div class="gramcards">
+        <div class="gcard">
+          <h4>✅ Past simple (+)</h4>
+          <p>verb + <b>-ed</b>: walk → walk<b>ed</b>, play → play<b>ed</b></p>
+          <p>stop → stopp<b>ed</b> · study → stud<b>ied</b> · like → lik<b>ed</b></p>
+          <button class="speak" data-say="We walked in the park on Sunday.">🔊 We walked in the park on Sunday.</button>
+        </div>
+        <div class="gcard">
+          <h4>❌ Negative</h4>
+          <p><b>didn’t</b> + verb (without -ed!)</p>
+          <p>We <b>didn’t travel</b> by taxi.</p>
+          <button class="speak" data-say="We didn't travel by taxi.">🔊 We didn’t travel by taxi.</button>
+        </div>
+        <div class="gcard">
+          <h4>❓ Questions</h4>
+          <p><b>Did</b> + person + verb</p>
+          <p><b>Did</b> you <b>walk</b> to school yesterday?</p>
+          <button class="speak" data-say="Did you walk to school yesterday?">🔊 Did you walk to school yesterday?</button>
+        </div>
+        <div class="gcard wide">
+          <h4>🗣 Three sounds of -ed</h4>
+          <div class="edtable">
+            <div class="edcol"><h5>/d/</h5>
+              <button class="speak" data-say="arrived">arriv<b>ed</b></button>
+              <button class="speak" data-say="listened">listen<b>ed</b></button>
+              <button class="speak" data-say="travelled">travel<b>led</b></button>
+              <button class="speak" data-say="played">play<b>ed</b></button>
+              <button class="speak" data-say="phoned">phon<b>ed</b></button>
+            </div>
+            <div class="edcol"><h5>/t/</h5>
+              <button class="speak" data-say="booked">book<b>ed</b></button>
+              <button class="speak" data-say="stopped">stop<b>ped</b></button>
+              <button class="speak" data-say="talked">talk<b>ed</b></button>
+              <button class="speak" data-say="watched">watch<b>ed</b></button>
+              <button class="speak" data-say="worked">work<b>ed</b></button>
+            </div>
+            <div class="edcol"><h5>/ɪd/</h5>
+              <button class="speak" data-say="started">start<b>ed</b></button>
+              <button class="speak" data-say="waited">wait<b>ed</b></button>
+              <button class="speak" data-say="wanted">want<b>ed</b></button>
+              <button class="speak" data-say="decided">decid<b>ed</b></button>
+              <button class="speak" data-say="needed">need<b>ed</b></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen2"></section>
+  <section class="screen" id="screen3"></section>
+  <section class="screen" id="screen4"></section>
+  <section class="screen" id="screen5"></section>
+  <section class="screen" id="screen6"></section>
+  <section class="screen" id="screen7"></section>
+  <section class="screen" id="screen8"></section>
+</main>
+
+<footer class="navbar">
+  <button id="backBtn">← Back</button>
+  <span id="screenTitle"></span>
+  <button id="nextBtn">Next →</button>
+</footer>
+
+<div id="toast" class="toast" role="status"></div>
+<audio id="aud111" src="audios/11.1.mp3" preload="none"></audio>
+<audio id="aud112" src="audios/11.2.mp3" preload="none"></audio>
+
+<script>
+/* ================= DATA ================= */
+const VOCAB = [
+  {w:"decide", ipa:"/dɪˈsaɪd/", ex:["We decided to go to the USA.","She decided to study English."], ru:"решать, принимать решение"},
+  {w:"invite", ipa:"/ɪnˈvaɪt/", ex:["They invited friends to dinner.","Did you invite your classmates?"], ru:"приглашать"},
+  {w:"miss", ipa:"/mɪs/", ex:["I miss my friends and family.","He missed the bus this morning."], ru:"скучать; опаздывать / пропускать"},
+  {w:"offer", ipa:"/ˈɒfə(r)/", ex:["They offered him a job.","She offered me a cup of tea."], ru:"предлагать"},
+  {w:"pick", ipa:"/pɪk/", ex:["We picked fruit in the garden.","Pick the right answer, please."], ru:"собирать (ягоды, фрукты); выбирать"},
+  {w:"return", ipa:"/rɪˈtɜːn/", ex:["She returned to her country in June.","Return the book to the library, please."], ru:"возвращаться"},
+  {w:"visit", ipa:"/ˈvɪzɪt/", ex:["We visited a beautiful park.","My grandma visited us on Sunday."], ru:"посещать, навещать"},
+  {w:"arrive", ipa:"/əˈraɪv/", ex:["They arrived in Hawaii yesterday.","What time did you arrive in Japan?"], ru:"прибывать, приезжать"},
+  {w:"stop", ipa:"/stɒp/", ex:["The car stopped at the red light.","We stopped and looked at the map."], ru:"останавливаться"},
+  {w:"cry", ipa:"/kraɪ/", ex:["Cara cried a lot during the film.","Don’t cry – everything is fine!"], ru:"плакать"},
+  {w:"during", ipa:"/ˈdjʊərɪŋ/", ex:["She cried during the film.","Don’t talk during the lesson."], ru:"во время (чего-то)"},
+  {w:"book a ticket", ipa:"/bʊk ə ˈtɪkɪt/", ex:["Selena booked a ticket to Madrid.","We booked a ticket online."], ru:"бронировать билет"},
+  {w:"travel by bus", ipa:"/ˈtrævl baɪ bʌs/", ex:["We travelled by bus.","They didn’t travel by bus."], ru:"путешествовать на автобусе"},
+  {w:"abroad", ipa:"/əˈbrɔːd/", ex:["She wants to live abroad.","They went travelling abroad last year."], ru:"за границей, за границу"},
+  {w:"blueberries", ipa:"/ˈbluːbəriz/", ex:["Blueberries are my favourite fruit.","We picked some blueberries in the forest."], ru:"черника, голубика"},
+  {w:"public transport", ipa:"/ˌpʌblɪk ˈtrænspɔːt/", ex:["I use public transport because I don’t have a car.","Public transport is cheap in my city."], ru:"общественный транспорт"},
+  {w:"National Park", ipa:"/ˌnæʃnəl ˈpɑːk/", ex:["We went walking in the mountains in a beautiful National Park.","The National Park is open all year."], ru:"национальный парк"},
+  {w:"sports club", ipa:"/ˈspɔːts klʌb/", ex:["Helen and Jerry play tennis at the new sports club.","Our sports club has a big pool."], ru:"спортивный клуб"},
+  {w:"trumpet", ipa:"/ˈtrʌmpɪt/", ex:["Nasser is learning to play the trumpet.","He plays the trumpet in a band."], ru:"труба (музыкальный инструмент)"},
+  {w:"yesterday", ipa:"/ˈjestədeɪ/", ex:["Did you walk to school yesterday?","I watched TV yesterday evening."], ru:"вчера"},
+  {w:"last night", ipa:"/lɑːst naɪt/", ex:["Clara didn’t arrive last night.","I watched a film last night."], ru:"вчера вечером; прошлой ночью"},
+  {w:"last year", ipa:"/lɑːst jɪə(r)/", ex:["Where did you work last year?","We travelled abroad last year."], ru:"в прошлом году"},
+  {w:"red light", ipa:"/red laɪt/", ex:["The car stopped at the red light.","Don’t cross at the red light."], ru:"красный свет светофора"},
+  {w:"watch TV", ipa:"/wɒtʃ ˌtiː ˈviː/", ex:["I watched TV yesterday.","Did you watch TV last night?"], ru:"смотреть телевизор"},
+  {w:"study", ipa:"/ˈstʌdi/", ex:["Where did you study French?","She decided to study economics."], ru:"изучать, учиться"},
+  {w:"help", ipa:"/help/", ex:["Did you help Eva with her homework?","I helped in the house yesterday."], ru:"помогать"}
+];
+
+
+const FIELDS = {
+  e2:{label:"Vocabulary · picture 2", correct:"decide", explain:"«decide to go to the USA» — девушка мечтает поехать в США: decide = решить."},
+  e3:{label:"Vocabulary · picture 3", correct:"offer", explain:"«offer someone a job» — на картинке предлагают работу: offer = предлагать."},
+  e4:{label:"Vocabulary · picture 4", correct:"pick", explain:"«pick fruit» — собирают фрукты с дерева: pick = собирать."},
+  e5:{label:"Vocabulary · picture 5", correct:"visit", explain:"«visit a beautiful park» — любуются красивым парком: visit = посещать."},
+  e6:{label:"Vocabulary · picture 6", correct:"miss", explain:"«miss your friends and family» — мужчина грустит и думает о близких: miss = скучать."},
+  e7:{label:"Vocabulary · picture 7", correct:"return", explain:"«return to your country» — люди с багажом в аэропорту: return = возвращаться."},
+  g2:{label:"Grammar A · sentence 2", correct:"arrived", explain:"Правильный глагол: arrive + -ed = arrived (прибыли вчера)."},
+  g3:{label:"Grammar A · sentence 3", correct:"started", explain:"Правильный глагол: start + -ed = started."},
+  g4:{label:"Grammar A · sentence 4", correct:"stopped", explain:"stop → stopped: удваиваем согласную (короткий гласный + одна согласная)."},
+  g5:{label:"Grammar A · sentence 5", correct:"cried", explain:"cry → cried: согласная + y → меняем y на -ied."},
+  g6:{label:"Grammar A · sentence 6", correct:"liked", explain:"like → liked: после немой -e добавляем только -d."},
+  b2:{label:"Grammar B · sentence 2", correct:"Clara didn't arrive last night.", explain:"Отрицание: didn't + начальная форма глагола (didn't arrive). Время из скобок — last night."},
+  b3:{label:"Grammar B · sentence 3", correct:"They didn't open the window.", explain:"didn't + open (без -ed!). По смыслу из скобок — окно (the window), а не дверь."},
+  b4:{label:"Grammar B · sentence 4", correct:"Leo didn't look at his watch.", explain:"didn't + look. Из скобок: на часы (his watch), а не на телефон."},
+  b5:{label:"Grammar B · sentence 5", correct:"We didn't travel by taxi.", explain:"didn't + travel (глагол БЕЗ -ed после didn't!). Из скобок: by taxi."},
+  b6:{label:"Grammar B · sentence 6", correct:"The film didn't start at 7.50.", explain:"didn't + start. Время из скобок: 7.50 (а не 8.20)."},
+  b7:{label:"Grammar B · sentence 7", correct:"Max didn't cook meat for dinner.", explain:"didn't + cook. Из скобок: мясо (meat), а не рыба."},
+  b8:{label:"Grammar B · sentence 8", correct:"Selena didn't book a ticket to Barcelona.", explain:"didn't + book. Из скобок: в Барселону (Barcelona), а не в Мадрид."},
+  c2:{label:"Grammar C · question 2", correct:"Did you walk to school yesterday?", explain:"Общий вопрос: Did + подлежащее + глагол + остальные слова: Did you walk to school yesterday?"},
+  c3:{label:"Grammar C · question 3", correct:"When did you arrive in Japan?", explain:"Спец. вопрос: Wh-слово + did + подлежащее + глагол: When did you arrive in Japan?"},
+  c4:{label:"Grammar C · question 4", correct:"Where did you work last year?", explain:"Where + did + you + work + last year? Порядок слов строго такой."},
+  c5:{label:"Grammar C · question 5", correct:"Did Joe close the door?", explain:"Общий вопрос: Did + Joe (подлежащее) + close the door?"},
+  c6:{label:"Grammar C · question 6", correct:"What did you study yesterday?", explain:"What + did + you + study + yesterday?"},
+  c7:{label:"Grammar C · question 7", correct:"Did they talk to the teacher?", explain:"Did + they + talk to the teacher? Устойчивое сочетание: talk TO the teacher."},
+  c8:{label:"Grammar C · question 8", correct:"What time did your class start?", explain:"What time — «в котором часу»: What time + did + your class + start?"},
+  c9:{label:"Grammar C · question 9", correct:"Did you help Eva with her homework?", explain:"Did + you + help Eva with her homework? help sb WITH sth."},
+  c10:{label:"Grammar C · question 10", correct:"When did you decide to study economics?", explain:"When + did + you + decide to study economics? decide TO do something."},
+  p1:{label:"Pronunciation · /ɪd/ words", correctSet:["decided","needed","rented"], correct:"decided, needed, rented", explain:"-ed читается /ɪd/ только после звуков /t/ и /d/: decidED, needED, rentED."},
+  w2:{label:"Words & phrases · sentence 2", correct:"Blueberries", explain:"blueberries — ягоды (черника): «Blueberries are my favourite fruit.»"},
+  w3:{label:"Words & phrases · sentence 3", correct:"trumpet", explain:"trumpet — труба: play the trumpet = играть на трубе (музыкальный инструмент)."},
+  w4:{label:"Words & phrases · sentence 4", correct:"National Park", explain:"National Park — национальный парк: горы и природа Канады."},
+  w5:{label:"Words & phrases · sentence 5", correct:"abroad", explain:"abroad — за границей: live abroad = жить в другой стране."},
+  w6:{label:"Words & phrases · sentence 6", correct:"public transport", explain:"public transport — общественный транспорт (автобус, метро), если нет машины."}
+};
+const EX_FIELDS = {
+  ex1:["e2","e3","e4","e5","e6","e7"],
+  ga:["g2","g3","g4","g5","g6"],
+  gb:["b2","b3","b4","b5","b6","b7","b8"],
+  gc:["c2","c3","c4","c5","c6","c7","c8","c9","c10"],
+  pron:["p1"],
+  wp:["w2","w3","w4","w5","w6"]
+};
+const SCREEN_EX = {2:"ex1",3:"ga",4:"gb",5:"gc",6:"pron",7:"wp"};
+const SCREENS = [{n:1,t:"Review"},{n:2,t:"Vocabulary"},{n:3,t:"Grammar A"},{n:4,t:"Grammar B"},{n:5,t:"Grammar C"},{n:6,t:"Sounds"},{n:7,t:"Phrases"},{n:8,t:"Results"}];
+const TOTAL_UNITS = VOCAB.length + Object.keys(FIELDS).length;
+
+/* ================= STATE ================= */
+const KEY = "pastSimpleLab_progress_v2";
+let state = {screen:1, viewed:{}, answers:{}, solved:{}, pronSel:[], mistakes:[], soundOn:true};
+try{
+  const raw = localStorage.getItem(KEY);
+  if(raw){
+    const s = JSON.parse(raw);
+    if(s && typeof s==="object"){
+      state.screen = Number(s.screen)||1;
+      state.viewed = s.viewed||{};
+      state.answers = s.answers||{};
+      state.solved = s.solved||{};
+      state.pronSel = Array.isArray(s.pronSel)?s.pronSel:[];
+      state.mistakes = Array.isArray(s.mistakes)?s.mistakes:[];
+      state.soundOn = s.soundOn!==false;
+    }
+  }
+}catch(e){}
+function save(){
+  try{localStorage.setItem(KEY, JSON.stringify(state));}catch(e){}
+  const b=document.getElementById("saveBadge");
+  b.classList.add("flash");
+  setTimeout(()=>b.classList.remove("flash"),900);
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function norm(s){
+  return (s||"").toLowerCase()
+    .replace(/[\u2018\u2019`]/g,"'")
+    .replace(/\bdid not\b/g,"didn't")
+    .replace(/:/g,".")
+    .replace(/[^a-z0-9'.\- ]/g,"")
+    .replace(/\s+/g," ")
+    .replace(/[.!?]+$/,"")
+    .trim();
+}
+const solvedCount=()=>Object.keys(state.solved).filter(k=>state.solved[k]).length;
+const viewedCount=()=>Object.keys(state.viewed).filter(k=>state.viewed[k]).length;
+const taskSolvedCount=()=>Object.keys(FIELDS).filter(f=>state.solved[f]).length;
+
+let toastTimer=null;
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+/* ================= SOUND ================= */
+let gbVoice=null;
+function pickVoice(){
+  if(!("speechSynthesis" in window)) return;
+  const vs=speechSynthesis.getVoices();
+  gbVoice=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;
+}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function speak(text){
+  if(!state.soundOn){toast("Sound is muted. Turn it on above.");return;}
+  if(!("speechSynthesis" in window)){toast("Voice is not available in this browser.");return;}
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="en-GB";
+    if(gbVoice) u.voice=gbVoice;
+    u.rate=0.85;
+    speechSynthesis.speak(u);
+  }catch(e){toast("Voice is not available in this browser.");}
+}
+function syncSound(){
+  const btn=document.getElementById("soundToggle");
+  btn.textContent=state.soundOn?"🔊 Sound on":"🔇 Sound off";
+  btn.classList.toggle("off",!state.soundOn);
+  btn.setAttribute("aria-pressed",String(state.soundOn));
+  ["aud111","aud112"].forEach(id=>{document.getElementById(id).muted=!state.soundOn;});
+}
+
+/* ================= SCREEN 1 ================= */
+function renderVocab(){
+  const box=document.getElementById("vocabList");
+  box.innerHTML=VOCAB.map((v,i)=>`
+    <div class="vitem" data-i="${i}">
+      <button class="wbtn" type="button"><span>${esc(v.w)}</span><span class="vmark">✓</span></button>
+      <div class="wdetail">
+        <div class="ipaline"><span class="ipa">${esc(v.ipa)}</span><button class="speak" type="button" data-say="${esc(v.w)}">🔊 hear it</button></div>
+        <ul class="exs">${v.ex.map(e=>`<li><span>${esc(e)}</span><button class="speak mini" type="button" data-say="${esc(e)}">🔊</button></li>`).join("")}</ul>
+        <button class="trbtn" type="button">🇷🇺 Show translation</button>
+        <div class="rutr hidden">${esc(v.ru)}</div>
+      </div>
+    </div>`).join("");
+  VOCAB.forEach((v,i)=>{if(state.viewed[i]) box.querySelector(`.vitem[data-i="${i}"]`).classList.add("viewed");});
+}
+
+/* ================= EXERCISE SCREENS ================= */
+function exbar(ex){
+  return `<div class="exbar">
+    <button class="checkbtn" type="button" data-ex="${ex}">✔ Check</button>
+    <span class="fb" id="fb-${ex}"></span>
+    <button class="rvlink hidden" type="button" id="rv-${ex}" data-ex="${ex}">Show answers</button>
+  </div>`;
+}
+function build2(){
+  const items=[
+    {n:1,img:"invite_friends",given:"invite",rest:"friends"},
+    {n:2,img:"decide",fid:"e2",rest:"to go to the USA"},
+    {n:3,img:"offer_job",fid:"e3",rest:"someone a job"},
+    {n:4,img:"pick_fruit",fid:"e4",rest:"fruit"},
+    {n:5,img:"visit_park",fid:"e5",rest:"a beautiful park"},
+    {n:6,img:"miss",fid:"e6",rest:"your friends and family"},
+    {n:7,img:"return",fid:"e7",rest:"to your country"}
+  ];
+  document.getElementById("screen2").innerHTML=`<div class="card">
+    <h2><span class="tag">2 ·</span> Vocabulary: write the verbs</h2>
+    <p class="lead">Write the verbs from the box under the pictures.</p>
+    <div class="chiprow">${["decide","invite","miss","offer","pick","return","visit"].map(w=>`<span class="bank">${w}</span>`).join("")}</div>
+    <div class="exgrid">${items.map(it=>`
+      <div class="exitem"><img class="pic" src="assets/images/${it.img}.png" alt="">
+        <div class="sent"><span class="num">${it.n}</span>
+          ${it.given?`<span class="given">${it.given}</span>`:`<input class="ans" data-fid="${it.fid}" autocomplete="off" spellcheck="false" placeholder="…">`}
+          <span>${it.rest}</span>
+        </div>
+      </div>`).join("")}
+    </div>
+    ${exbar("ex1")}
+  </div>`;
+}
+function build3(){
+  const items=[
+    {n:1,img:"walk",given:"walked",rest:"in the park on Sunday.",v:"walk"},
+    {n:2,img:"arrive",fid:"g2",rest:"in Hawaii yesterday.",v:"arrive"},
+    {n:3,img:"start",fid:"g3",rest:"work early today.",v:"start"},
+    {n:4,img:"stop",fid:"g4",rest:"at the red light.",v:"stop"},
+    {n:5,img:"cry",fid:"g5",rest:"a lot during the film.",v:"cry"},
+    {n:6,img:"like",fid:"g6",rest:"the fish.",v:"like"}
+  ];
+  document.getElementById("screen3").innerHTML=`<div class="card">
+    <h2><span class="tag">3 ·</span> Grammar A: past simple</h2>
+    <p class="lead">Complete the sentences with the past simple form of the verb in brackets.</p>
+    <div class="exgrid">${items.map(it=>`
+      <div class="exitem"><img class="pic" src="assets/images/${it.img}.png" alt="">
+        <div class="sent"><span class="num">${it.n}</span>
+          ${it.given?`<span class="given">${it.given}</span>`:`<input class="ans" data-fid="${it.fid}" autocomplete="off" spellcheck="false" placeholder="…">`}
+          <span>${it.rest} <b class="br">(${it.v})</b></span>
+        </div>
+      </div>`).join("")}
+    </div>
+    ${exbar("ga")}
+  </div>`;
+}
+function build4(){
+  const rows=[
+    {n:1,given:"Robert didn’t talk to Tony.",prompt:"Robert talked to Bill. <span class=\"br\">(Tony)</span>"},
+    {n:2,fid:"b2",prompt:"Clara arrived this morning. <span class=\"br\">(last night)</span>"},
+    {n:3,fid:"b3",prompt:"They opened the door. <span class=\"br\">(the window)</span>"},
+    {n:4,fid:"b4",prompt:"Leo looked at his phone. <span class=\"br\">(his watch)</span>"},
+    {n:5,fid:"b5",prompt:"We travelled by bus. <span class=\"br\">(taxi)</span>"},
+    {n:6,fid:"b6",prompt:"The film started at 8.20. <span class=\"br\">(7.50)</span>"},
+    {n:7,fid:"b7",prompt:"Max cooked fish for dinner. <span class=\"br\">(meat)</span>"},
+    {n:8,fid:"b8",prompt:"Selena booked a ticket to Madrid. <span class=\"br\">(Barcelona)</span>"}
+  ];
+  document.getElementById("screen4").innerHTML=`<div class="card">
+    <h2><span class="tag">4 ·</span> Grammar B: negative sentences</h2>
+    <p class="lead">Write negative sentences (−). Use the words in brackets. <span class="example">Example: Robert didn’t talk to Tony.</span></p>
+    ${rows.map(r=>`<div class="rowline">
+      <div class="prompt"><span class="num">${r.n}</span> ${r.prompt}</div>
+      ${r.given?`<div class="example">${r.given}</div>`:`<div class="qline"><input class="ans wide" data-fid="${r.fid}" autocomplete="off" spellcheck="false" placeholder="Write the negative sentence…"></div>`}
+    </div>`).join("")}
+    ${exbar("gb")}
+  </div>`;
+}
+function build5(){
+  const rows=[
+    {n:1,given:"Where did you study French?"},
+    {n:2,fid:"c2",words:["you","school","did","to","yesterday","walk"]},
+    {n:3,fid:"c3",words:["in","Japan","you","did","when","arrive"]},
+    {n:4,fid:"c4",words:["work","where","last","year","you","did"]},
+    {n:5,fid:"c5",words:["the","door","did","close","Joe"]},
+    {n:6,fid:"c6",words:["what","study","you","did","yesterday"]},
+    {n:7,fid:"c7",words:["they","to","talk","did","the","teacher"]},
+    {n:8,fid:"c8",words:["start","your","class","what","time","did"]},
+    {n:9,fid:"c9",words:["Eva","her","help","with","homework","you","did"]},
+    {n:10,fid:"c10",words:["decide","you","study","did","when","to","economics"]}
+  ];
+  document.getElementById("screen5").innerHTML=`<div class="card">
+    <h2><span class="tag">5 ·</span> Grammar C: questions</h2>
+    <p class="lead">Re-order the words to make questions. Tip: click the words in the right order — or type yourself.</p>
+    ${rows.map(r=>`<div class="rowline">
+      <div class="prompt"><span class="num">${r.n}</span>
+        ${r.words?r.words.map(w=>`<button type="button" class="wordchip" data-add="${r.fid}" data-w="${esc(w)}">${esc(w)}</button>`).join(""):`<span class="example">${r.given}</span>`}
+      </div>
+      ${r.fid?`<div class="qline"><input class="ans wide" data-fid="${r.fid}" autocomplete="off" spellcheck="false" placeholder="Write the question… ?"><button class="mini" type="button" data-clear="${r.fid}">✕ clear</button></div>`:""}
+    </div>`).join("")}
+    ${exbar("gc")}
+  </div>`;
+}
+function build6(){
+  const list=["answered","asked","decided","liked","looked","needed","phoned","played","rented","watched","worked"];
+  document.getElementById("screen6").innerHTML=`<div class="card">
+    <h2><span class="tag">6 ·</span> Pronunciation: -ed endings</h2>
+    <p class="lead"><b>a)</b> Listen and repeat the words. Practise the past simple endings.</p>
+    <div class="player">
+      <button class="playbtn" type="button" data-aud="aud111">▶</button>
+      <div><b>Audio 11.1</b> — listen and repeat<br><span class="pnote" id="note-aud111">file: audios/11.1.mp3</span></div>
+    </div>
+    <div class="gramcards" style="grid-template-columns:repeat(3,1fr);">
+      <div class="edcol"><h5>/d/ <button class="speak mini" type="button" data-say="dog">🔊 dog</button></h5>
+        ${["arrived","listened","travelled"].map(w=>`<button class="speak" type="button" data-say="${w}" style="width:100%;margin:3px 0;">${w}</button>`).join("")}</div>
+      <div class="edcol"><h5>/t/ <button class="speak mini" type="button" data-say="tie">🔊 tie</button></h5>
+        ${["booked","stopped","talked"].map(w=>`<button class="speak" type="button" data-say="${w}" style="width:100%;margin:3px 0;">${w}</button>`).join("")}</div>
+      <div class="edcol"><h5>/ɪd/</h5>
+        ${["started","waited","wanted"].map(w=>`<button class="speak" type="button" data-say="${w}" style="width:100%;margin:3px 0;">${w}</button>`).join("")}</div>
+    </div>
+    <p class="lead" style="margin-top:16px;"><b>b)</b> Choose <b>three</b> past simple endings where <b>-ed</b> is pronounced <b>/ɪd/</b>. Click 3 words:</p>
+    <div class="chips" id="pronChips">${list.map(w=>`<button type="button" data-pw="${w}">${w}</button>`).join("")}</div>
+    ${exbar("pron")}
+    <p class="lead" style="margin-top:16px;"><b>c)</b> Listen and check. Then listen again and repeat the words.</p>
+    <div class="player">
+      <button class="playbtn" type="button" data-aud="aud112">▶</button>
+      <div><b>Audio 11.2</b> — listen and check<br><span class="pnote" id="note-aud112">file: audios/11.2.mp3</span></div>
+    </div>
+  </div>`;
+}
+function build7(){
+  const rows=[
+    {n:1,given:"sports club",text:"Helen and Jerry play tennis every weekend at the new ______."},
+    {n:2,fid:"w2",text:"______ are my favourite fruit."},
+    {n:3,fid:"w3",text:"Nasser loves music. He’s learning to play the ______."},
+    {n:4,fid:"w4",text:"We went travelling in Canada last year. We went walking in the mountains in a beautiful ______."},
+    {n:5,fid:"w5",text:"My sister’s looking for a job in another country because she wants to live ______."},
+    {n:6,fid:"w6",text:"I usually use ______ because I don’t have a car."}
+  ];
+  document.getElementById("screen7").innerHTML=`<div class="card">
+    <h2><span class="tag">7 ·</span> Words and phrases to learn</h2>
+    <p class="lead">Complete the sentences with the words from the list.</p>
+    <div class="chiprow">${["abroad","blueberries","public transport","National Park","sports club","trumpet"].map(w=>`<span class="bank${w==="sports club"?" used":""}">${w}</span>`).join("")}</div>
+    ${rows.map(r=>`<div class="rowline">
+      <div class="prompt"><span class="num">${r.n}</span> ${r.text.replace("______", r.given?`<span class="given">${r.given}</span>`:`<input class="ans" data-fid="${r.fid}" autocomplete="off" spellcheck="false" placeholder="…" style="max-width:180px;">`)}</div>
+    </div>`).join("")}
+    ${exbar("wp")}
+  </div>`;
+}
+
+/* ================= CHECK / REVEAL / MISTAKES ================= */
+function logMistake(fid,student){
+  const m=FIELDS[fid];
+  const found=state.mistakes.find(x=>x.fid===fid);
+  if(found){found.student=student;}
+  else{state.mistakes.push({fid,label:m.label,student,correct:m.correct,explain:m.explain});}
+}
+function markSolved(fid){
+  const el=document.querySelector(`[data-fid="${fid}"]`);
+  if(el&&el.tagName==="INPUT"){el.classList.remove("bad");el.classList.add("ok");el.disabled=true;}
+  if(fid==="p1"){const c=document.getElementById("pronChips");if(c)c.classList.add("locked");}
+}
+function markWrong(fid){
+  const el=document.querySelector(`[data-fid="${fid}"]`);
+  if(el&&el.tagName==="INPUT"){el.classList.add("bad","shake");setTimeout(()=>el.classList.remove("shake"),450);}
+  if(fid==="p1"){const c=document.getElementById("pronChips");if(c){c.classList.add("shake");setTimeout(()=>c.classList.remove("shake"),450);}}
+}
+function checkEx(ex){
+  const fids=EX_FIELDS[ex];let ok=0;
+  fids.forEach(fid=>{
+    if(state.solved[fid]){ok++;return;}
+    const m=FIELDS[fid];
+    if(fid==="p1"){
+      const good=m.correctSet.every(w=>state.pronSel.includes(w))&&state.pronSel.length===3;
+      if(good){state.solved[fid]=true;ok++;markSolved(fid);}
+      else{markWrong(fid);logMistake(fid,state.pronSel.length?state.pronSel.join(", "):"—");}
+    }else{
+      const inp=document.querySelector(`input[data-fid="${fid}"]`);
+      const val=inp?inp.value:"";
+      if(norm(val)===norm(m.correct)){state.solved[fid]=true;ok++;markSolved(fid);}
+      else{markWrong(fid);logMistake(fid,val.trim()||"—");}
+    }
+  });
+  const fb=document.getElementById("fb-"+ex);
+  fb.textContent=ok===fids.length?`✔ ${ok}/${fids.length} — well done!`:`${ok}/${fids.length} correct — try again!`;
+  fb.className="fb "+(ok===fids.length?"good":(ok>0?"mid":"badf"));
+  save();updateAll();
+}
+function revealEx(ex){
+  EX_FIELDS[ex].forEach(fid=>{
+    if(state.solved[fid])return;
+    const m=FIELDS[fid];
+    if(fid==="p1"){state.pronSel=m.correctSet.slice();syncPronChips();}
+    else{const inp=document.querySelector(`input[data-fid="${fid}"]`);if(inp){inp.value=m.correct;state.answers[fid]=m.correct;}}
+    state.solved[fid]=true;markSolved(fid);
+    if(!state.mistakes.find(x=>x.fid===fid))logMistake(fid,"—");
+  });
+  const fb=document.getElementById("fb-"+ex);
+  fb.textContent="Answers shown — read them and remember!";
+  fb.className="fb mid";
+  save();updateAll();
+}
+
+/* ================= RESULTS ================= */
+function renderResults(){
+  const M=state.mistakes;
+  const tasks=taskSolvedCount();
+  const totalTasks=Object.keys(FIELDS).length;
+  const box=document.getElementById("screen8");
+  const incomplete=tasks<totalTasks;
+  box.innerHTML=`<div class="card">
+    <h2><span class="tag">8 ·</span> Your results & mistake work</h2>
+    <div class="stats">
+      <span class="stat g">Progress: ${Math.min(100,Math.round((viewedCount()+solvedCount())/TOTAL_UNITS*100))}%</span>
+      <span class="stat">Words reviewed: ${viewedCount()} / ${VOCAB.length}</span>
+      <span class="stat">Tasks completed: ${tasks} / ${totalTasks}</span>
+      <span class="stat ${M.length?"r":"g"}">Mistakes made: ${M.length}</span>
+    </div>
+    ${M.length===0?`
+      <div class="bigwin"><div class="emo">${incomplete?"📝":"🏆"}</div>
+      <h3>${incomplete?"No mistakes recorded yet":"Perfect! No mistakes at all!"}</h3>
+      <p class="lead">${incomplete?"Complete the practice screens to build your full mistake report.":"You know the past simple of regular verbs very well."}</p>
+      ${incomplete?`<button class="primary" type="button" id="goPracticeBtn">Go to practice →</button>`:""}
+      </div>`
+      :`<p class="lead">These are <b>your mistakes — corrected and explained</b>. Read them and remember!</p>`+
+        M.map(m=>`<div class="mcard">
+          <div class="mtag">${esc(m.label)}</div>
+          <div class="mrow bad">✗ Your answer: ${esc(m.student)}</div>
+          <div class="mrow good">✓ Correct: ${esc(m.correct)}</div>
+          <div class="mexp">💡 ${esc(m.explain)}</div>
+        </div>`).join("")}
+    <div class="exbar">
+      <button class="checkbtn" type="button" id="restartBtn" style="background:linear-gradient(135deg,#dc2626,#e11d48);">🔄 Start the lesson again</button>
+      <button class="checkbtn" type="button" id="toReviewBtn" style="background:#6b7280;">⬅ Back to review</button>
+    </div>
+  </div>`;
+  document.getElementById("restartBtn").onclick=()=>{if(confirm("Delete all progress and start again?")){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}};
+  document.getElementById("toReviewBtn").onclick=()=>goScreen(1);
+  const gp=document.getElementById("goPracticeBtn");
+  if(gp)gp.onclick=()=>goScreen(2);
+}
+
+/* ================= NAV / PROGRESS ================= */
+function screenDone(sc){
+  if(sc===1)return viewedCount()===VOCAB.length;
+  if(sc===8)return taskSolvedCount()===Object.keys(FIELDS).length;
+  const ex=SCREEN_EX[sc];
+  return ex?EX_FIELDS[ex].every(f=>state.solved[f]):false;
+}
+function buildDots(){
+  document.getElementById("dots").innerHTML=SCREENS.map(s=>`<button type="button" data-s="${s.n}" title="${s.t}"><span class="n">${s.n}</span><span class="lb">${s.t}</span></button>`).join("");
+}
+function updateAll(){
+  const done=viewedCount()+solvedCount();
+  const pct=Math.min(100,Math.round(done/TOTAL_UNITS*100));
+  document.getElementById("barFill").style.width=pct+"%";
+  document.getElementById("barText").textContent=pct+"%";
+  document.getElementById("vCounter").textContent=`${viewedCount()} / ${VOCAB.length}`;
+  document.getElementById("vDoneMsg").classList.toggle("hidden",viewedCount()!==VOCAB.length);
+  document.querySelectorAll("#dots button").forEach(b=>{
+    const s=+b.dataset.s;
+    b.classList.toggle("cur",s===state.screen);
+    b.classList.toggle("done",screenDone(s)&&s!==state.screen);
+  });
+  document.getElementById("backBtn").disabled=state.screen===1;
+  const nx=document.getElementById("nextBtn");
+  nx.style.display=state.screen===8?"none":"";
+  nx.disabled=state.screen===8;
+  nx.textContent=state.screen===1?"Start practice →":(state.screen===7?"See my results →":"Next →");
+  document.getElementById("screenTitle").textContent=`Screen ${state.screen} / 8 · ${SCREENS[state.screen-1].t}`;
+  Object.keys(EX_FIELDS).forEach(ex=>{
+    const link=document.getElementById("rv-"+ex);
+    if(link)link.classList.toggle("hidden",!state.mistakes.some(m=>EX_FIELDS[ex].includes(m.fid))||EX_FIELDS[ex].every(f=>state.solved[f]));
+  });
+}
+function goScreen(n){
+  n=Math.min(8,Math.max(1,n));
+  state.screen=n;
+  save();
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById("screen"+n).classList.add("active");
+  if(n===8)renderResults();
+  updateAll();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ================= RESTORE ================= */
+function syncPronChips(){
+  document.querySelectorAll("#pronChips button").forEach(b=>b.classList.toggle("sel",state.pronSel.includes(b.dataset.pw)));
+  if(state.solved["p1"]){const c=document.getElementById("pronChips");if(c)c.classList.add("locked");}
+}
+function restore(){
+  Object.keys(state.answers).forEach(fid=>{
+    const el=document.querySelector(`input[data-fid="${fid}"]`);
+    if(el)el.value=state.answers[fid];
+  });
+  Object.keys(state.solved).forEach(fid=>{if(state.solved[fid])markSolved(fid);});
+  syncPronChips();
+  syncSound();
+}
+
+/* ================= EVENTS ================= */
+document.addEventListener("click",e=>{
+  const t=e.target;
+  const sp=t.closest(".speak");if(sp){speak(sp.dataset.say);return;}
+  const pb=t.closest(".playbtn");if(pb){
+    if(!state.soundOn){toast("Sound is muted. Turn it on above.");return;}
+    const a=document.getElementById(pb.dataset.aud);
+    const note=document.getElementById("note-"+pb.dataset.aud);
+    if(a.paused){
+      a.play().then(()=>{pb.textContent="⏸";}).catch(()=>{
+        if(note)note.innerHTML=`<span class="perr">⚠ Cannot play ${a.getAttribute("src")} — put the audio files into the “audios” folder next to this page.</span>`;
+      });
+    }else{a.pause();pb.textContent="▶";}
+    return;
+  }
+  const wb=t.closest(".wbtn");if(wb){
+    const item=wb.closest(".vitem");const i=item.dataset.i;
+    const wasOpen=item.classList.contains("open");
+    document.querySelectorAll(".vitem.open").forEach(x=>x.classList.remove("open"));
+    if(!wasOpen){
+      item.classList.add("open");
+      if(!state.viewed[i]){state.viewed[i]=true;item.classList.add("viewed");save();}
+    }
+    updateAll();return;
+  }
+  const tr=t.closest(".trbtn");if(tr){
+    const r=tr.closest(".wdetail").querySelector(".rutr");
+    r.classList.toggle("hidden");
+    tr.textContent=r.classList.contains("hidden")?"🇷🇺 Show translation":"🙈 Hide translation";
+    return;
+  }
+  const add=t.closest("[data-add]");if(add){
+    const inp=document.querySelector(`input[data-fid="${add.dataset.add}"]`);
+    if(inp&&!inp.disabled){inp.value=(inp.value.trim()?inp.value.trim()+" ":"")+add.dataset.w;inp.dispatchEvent(new Event("input"));}
+    return;
+  }
+  const cl=t.closest("[data-clear]");if(cl){
+    const inp=document.querySelector(`input[data-fid="${cl.dataset.clear}"]`);
+    if(inp&&!inp.disabled){inp.value="";inp.dispatchEvent(new Event("input"));}
+    return;
+  }
+  const pw=t.closest("[data-pw]");if(pw){
+    if(state.solved["p1"])return;
+    const w=pw.dataset.pw;
+    if(state.pronSel.includes(w))state.pronSel=state.pronSel.filter(x=>x!==w);
+    else if(state.pronSel.length<3)state.pronSel.push(w);
+    syncPronChips();save();return;
+  }
+  const cb=t.closest(".checkbtn[data-ex]");if(cb){checkEx(cb.dataset.ex);return;}
+  const rv=t.closest(".rvlink[data-ex]");if(rv){revealEx(rv.dataset.ex);return;}
+  const dt=t.closest("#dots button");if(dt){goScreen(+dt.dataset.s);return;}
+});
+document.addEventListener("input",e=>{
+  const inp=e.target.closest("input.ans");if(!inp)return;
+  state.answers[inp.dataset.fid]=inp.value;
+  inp.classList.remove("bad");
+  save();
+});
+document.getElementById("backBtn").onclick=()=>goScreen(state.screen-1);
+document.getElementById("nextBtn").onclick=()=>goScreen(state.screen+1);
+document.getElementById("startPractice").onclick=()=>goScreen(2);
+document.getElementById("openFirstWord").onclick=()=>{
+  const first=document.querySelector(".vitem");
+  if(first){first.scrollIntoView({behavior:"smooth",block:"center"});first.querySelector(".wbtn").click();}
+};
+document.getElementById("soundToggle").onclick=()=>{
+  state.soundOn=!state.soundOn;
+  if(!state.soundOn&&"speechSynthesis" in window)speechSynthesis.cancel();
+  syncSound();save();
+  toast(state.soundOn?"Sound on":"Sound muted");
+};
+["aud111","aud112"].forEach(id=>{
+  const a=document.getElementById(id);
+  a.addEventListener("ended",()=>{const b=document.querySelector(`.playbtn[data-aud="${id}"]`);if(b)b.textContent="▶";});
+});
+
+/* ================= INIT ================= */
+renderVocab();
+build2();build3();build4();build5();build6();build7();
+buildDots();
+restore();
+goScreen(state.screen);
+</script>
+</body>
